@@ -9,7 +9,7 @@
 <meta property="og:description" content="IGCSE, O Level and A Level Computer Science — notes, past papers, recorded lectures and admissions.">
 <meta property="og:url" content="https://www.ruknuddin.com/">
 <meta name="theme-color" content="#1F3864">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231F3864'/><text x='32' y='43' font-family='Arial' font-weight='800' font-size='28' fill='%23E36C0A' text-anchor='middle'>IP</text></svg>">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAA+ElEQVR4Xu3bPQrCQBiE4cQ/JNot6bxM7uFdbL2MnVXAxsZmG0+QPYApJAgi4orFBlkFrXfe6VJ+s8+UyTLx5OH+7WG/G94uy3JWntu2zY0xPsVuuq4rqqo6fdy23qwWKR4cp2ma6dc7vfdjhQKstcX7nYPwUR/riUIBcfoCzD3Nzf9KX4BqKED15UMoAAHiQYA4AAQggAmIBwHiABCAACYgHgSIA0AAApiAeBAgDgABCGAC4kGAOAAEIIAJiAcB4gAQgAAmIB4EiANAAAKYgHgQIA4AAQhgAuJBQABgjHkoYIjvHIWjnXNza23yIpxzr19nrwqP/VeePFMo7Yz1sMkAAAAASUVORK5CYII="><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAACmklEQVR4Xu3aMW7VQBRA0bHJ5xNBRFoaWva/H6D8JRWF48JGJAtAoJGQbs5ZwJPHviNPMct5nueAiDWyDngmaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KXezVvP12228v/8w1jfbeHz8OGsscfu+j4eHh2mrnBb09x+3cf30dny5fB7X63XaA9K2rnMPCdOm3b/7OZbtNi6X4/kLnMM1a/7sOF56mWWZdsH/93NN2x68Fk9PT1P/6NMS3PZtHOfc3QZ/a1rQy7KMdZk2Dv6JAkkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSpgW9rtNG8YrM7uZu1rvbtm0cxzFrHK/Evu/jcrlMW+1ynuc5bRr8Z84JpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEn5BTqnM1kgoVRGAAAAAElFTkSuQmCC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -53,6 +53,8 @@ h2{font-size:clamp(1.85rem,3.6vw,2.7rem);font-weight:800;margin:.5rem 0 .9rem}
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .brand{display:flex;align-items:center;gap:12px}
+.logo-img{width:48px;height:auto;display:block;flex-shrink:0}
+footer .logo-img{background:#fff;border-radius:10px;padding:4px;width:52px}
 .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,var(--navy-l),var(--navy));display:grid;place-items:center;color:var(--orange-l);font-weight:800;font-size:1.05rem;box-shadow:inset 0 -3px 0 var(--orange)}
 .brand b{display:block;color:var(--navy);font-size:1.05rem;line-height:1.2}
 .brand small{color:var(--muted);font-size:.78rem;font-weight:600}
@@ -342,8 +344,8 @@ footer a:hover{color:#fff}
 @media (max-width:900px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.award{grid-template-columns:minmax(0,1fr)}.photo-frame{inset:0 20px}}
 @media (max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.gal button.w{grid-column:span 2}.code-chip{display:none}.f1{top:-22px}.lb{padding:60px 10px}.scene{height:420px}}
 
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
+.anim .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.anim .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{animation:none!important;transition:none!important}}
 
 @media (max-width:1024px){
@@ -378,6 +380,18 @@ footer a:hover{color:#fff}
   .formbox iframe{height:720px}
 }
 </style>
+<script>
+/* fade-in on scroll: content is visible by default; animation only runs if supported, and everything is shown after 2s no matter what */
+(function(){try{
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('anim');
+  const showAll=()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  const start=()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));};
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start();
+  setTimeout(showAll,2000);
+}catch(e){document.documentElement.classList.remove('anim')}})();
+</script>
 </head>
 <body>
 
@@ -390,7 +404,7 @@ footer a:hover{color:#fff}
 
 <header>
   <div class="wrap nav">
-    <a href="#top" class="brand"><div class="logo">IP</div><div><b>Inqilab Patel</b><small>The CompSci Master</small></div></a>
+    <a href="#top" class="brand"><img class="logo-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMTIgMjI0IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjU0MSI+PGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdCb2FyZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdjYzBmYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRmOWVlZiIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdTa3VsbCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNiODhkYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJhNmZjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdCb2R5IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZhNTNkIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNmMjg0MWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMzZjMGEiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJnSGVhZCIgY3g9Ii4zOCIgY3k9Ii4zNSIgcj0iLjciPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjI1NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U4NzYwZiIvPjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz48Zz4KIDwhLS0gYm9keSAtLT4KIDxwYXRoIGZpbGw9InVybCgjZ0JvZHkpIiBkPSJNMTIsNjEgQzQ2LDY5IDg2LDk5IDExMiwxMzMgQzEyMCwxNDMgMTMwLDE0NyAxNDAsMTQ2IEMxNTUsMTQ0IDE2NiwxMzEgMTc0LDExMyBDMTczLDE0MiAxNjEsMTcxIDE0MSwxOTIgQzEyNiwyMDcgMTA3LDIxNSA4NiwyMjAgQzk3LDIwMCA5OSwxNzYgOTMsMTUzIEM4MiwxMjEgNDcsODEgMTIsNjEgWiIvPgogPCEtLSBoZWFkIC0tPgogPGNpcmNsZSBjeD0iMTM0LjUiIGN5PSIxMDguNSIgcj0iMTkuNSIgZmlsbD0idXJsKCNnSGVhZCkiLz4KIDwhLS0gY2FwIHNrdWxsIC0tPgogPHBhdGggZmlsbD0idXJsKCNnU2t1bGwpIiBkPSJNNTMsMzMgQzQ4LDQ1IDQyLDU1IDM0LDY0IEM2MCw2MCA4NCw2NyAxMDAsODYgQzExNiw2OSAxNDEsNTkgMTcxLDYwIEMxNjUsNTIgMTYwLDQ0IDE1NywzNCBaIi8+CiA8IS0tIGNhcCBib2FyZCAtLT4KIDxwYXRoIGZpbGw9InVybCgjZ0JvYXJkKSIgZD0iTTQsMjUgTDExMyw0IEwyMDcsMjMgTDExOSw0NSBaIi8+CiA8cGF0aCBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIGQ9Ik00LDI1IEwxMTMsNCBMMjA3LDIzIEwxMTMsMTAgWiIvPgogPCEtLSB0YXNzZWwgY29yZCAtLT4KIDxwYXRoIGQ9Ik0xMTMsMTQgQzE0MCwxOCAxNjgsMjQgMTg1LDM1IEwxODYsNDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzNmMwYSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KIDxjaXJjbGUgY3g9IjExMyIgY3k9IjE0IiByPSIzLjQiIGZpbGw9IiNlMzZjMGEiLz4KIDwhLS0gdGFzc2VsIC0tPgogPHBhdGggZmlsbD0iI2YyODQxYSIgZD0iTTE4MCw0NiBRMTg2LDQzIDE5Miw0NiBMMTk2LDgwIFExODcsODQgMTc4LDgwIFoiLz4KIDxnIHN0cm9rZT0iI2UzNmMwYSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTE4MCw4MCBMMTc5LDkyIi8+PHBhdGggZD0iTTE4NCw4MSBMMTg0LDk1Ii8+PHBhdGggZD0iTTE4OCw4MSBMMTg5LDkzIi8+PHBhdGggZD0iTTE5Myw4MCBMMTk1LDkwIi8+PC9nPgo8L2c+PC9zdmc+" alt="Inqilab Patel – The CompSci Master logo" width="48" height="51"><div><b>Inqilab Patel</b><small>The CompSci Master</small></div></a>
     <button class="burger" aria-label="Open menu" aria-expanded="false" id="burger">☰</button>
     <nav class="links" id="links">
       <a href="#levels">Courses</a>
@@ -677,7 +691,7 @@ footer a:hover{color:#fff}
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><a href="#top" class="brand"><div class="logo">IP</div><div><b style="color:#fff">Inqilab Patel</b><small style="color:#8e9bb8">The CompSci Master</small></div></a><p style="margin-top:14px;max-width:320px">IGCSE, O Level and A Level Computer Science teaching, notes and past papers.</p></div>
+      <div><a href="#top" class="brand"><img class="logo-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMTIgMjI0IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjU0MSI+PGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdCb2FyZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdjYzBmYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRmOWVlZiIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdTa3VsbCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNiODhkYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJhNmZjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdCb2R5IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZhNTNkIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNmMjg0MWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMzZjMGEiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJnSGVhZCIgY3g9Ii4zOCIgY3k9Ii4zNSIgcj0iLjciPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjI1NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U4NzYwZiIvPjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz48Zz4KIDwhLS0gYm9keSAtLT4KIDxwYXRoIGZpbGw9InVybCgjZ0JvZHkpIiBkPSJNMTIsNjEgQzQ2LDY5IDg2LDk5IDExMiwxMzMgQzEyMCwxNDMgMTMwLDE0NyAxNDAsMTQ2IEMxNTUsMTQ0IDE2NiwxMzEgMTc0LDExMyBDMTczLDE0MiAxNjEsMTcxIDE0MSwxOTIgQzEyNiwyMDcgMTA3LDIxNSA4NiwyMjAgQzk3LDIwMCA5OSwxNzYgOTMsMTUzIEM4MiwxMjEgNDcsODEgMTIsNjEgWiIvPgogPCEtLSBoZWFkIC0tPgogPGNpcmNsZSBjeD0iMTM0LjUiIGN5PSIxMDguNSIgcj0iMTkuNSIgZmlsbD0idXJsKCNnSGVhZCkiLz4KIDwhLS0gY2FwIHNrdWxsIC0tPgogPHBhdGggZmlsbD0idXJsKCNnU2t1bGwpIiBkPSJNNTMsMzMgQzQ4LDQ1IDQyLDU1IDM0LDY0IEM2MCw2MCA4NCw2NyAxMDAsODYgQzExNiw2OSAxNDEsNTkgMTcxLDYwIEMxNjUsNTIgMTYwLDQ0IDE1NywzNCBaIi8+CiA8IS0tIGNhcCBib2FyZCAtLT4KIDxwYXRoIGZpbGw9InVybCgjZ0JvYXJkKSIgZD0iTTQsMjUgTDExMyw0IEwyMDcsMjMgTDExOSw0NSBaIi8+CiA8cGF0aCBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIGQ9Ik00LDI1IEwxMTMsNCBMMjA3LDIzIEwxMTMsMTAgWiIvPgogPCEtLSB0YXNzZWwgY29yZCAtLT4KIDxwYXRoIGQ9Ik0xMTMsMTQgQzE0MCwxOCAxNjgsMjQgMTg1LDM1IEwxODYsNDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzNmMwYSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KIDxjaXJjbGUgY3g9IjExMyIgY3k9IjE0IiByPSIzLjQiIGZpbGw9IiNlMzZjMGEiLz4KIDwhLS0gdGFzc2VsIC0tPgogPHBhdGggZmlsbD0iI2YyODQxYSIgZD0iTTE4MCw0NiBRMTg2LDQzIDE5Miw0NiBMMTk2LDgwIFExODcsODQgMTc4LDgwIFoiLz4KIDxnIHN0cm9rZT0iI2UzNmMwYSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTE4MCw4MCBMMTc5LDkyIi8+PHBhdGggZD0iTTE4NCw4MSBMMTg0LDk1Ii8+PHBhdGggZD0iTTE4OCw4MSBMMTg5LDkzIi8+PHBhdGggZD0iTTE5Myw4MCBMMTk1LDkwIi8+PC9nPgo8L2c+PC9zdmc+" alt="Inqilab Patel – The CompSci Master logo" width="48" height="51"><div><b style="color:#fff">Inqilab Patel</b><small style="color:#8e9bb8">The CompSci Master</small></div></a><p style="margin-top:14px;max-width:320px">IGCSE, O Level and A Level Computer Science teaching, notes and past papers.</p></div>
       <div><h5>Courses</h5><ul><li><a href="#levels" data-go="ol">IGCSE / O Level</a></li><li><a href="#levels" data-go="as">AS Level</a></li><li><a href="#levels" data-go="a2">A2 Level</a></li></ul></div>
       <div><h5>Resources</h5><ul><li><a href="#library">Past Papers</a></li><li><a href="#videos">Video Lectures</a></li><li><a href="#tools">Student Tools</a></li><li><a href="https://www.inqilabpatel.com" target="_blank" rel="noopener">inqilabpatel.com</a></li></ul></div>
       <div><h5>Follow</h5><ul><li><a href="https://www.facebook.com/inqilab.patel/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/channel/UCaW7IlpTNwSn85ODFJcKl7w" target="_blank" rel="noopener">YouTube</a></li><li><a href="http://twitter.com/inqilab" target="_blank" rel="noopener">Twitter / X</a></li></ul></div>
@@ -854,8 +868,7 @@ lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')openLb(gi-1);if(e.key==='ArrowRight')openLb(gi+1)});
 
 document.getElementById('yr').textContent=new Date().getFullYear();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
 }
 </script>
 </body>
