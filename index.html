@@ -310,7 +310,8 @@ footer a:hover{color:#fff}
 .fb-msg{padding:60px 20px;text-align:center;color:var(--muted)}
 .vw-note a{color:var(--orange-d);font-weight:700}
 
-.gal-more{display:flex;justify-content:center;margin-top:22px}
+[hidden]{display:none!important}
+.gal-more{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 /* photos */
 .photo-frame{position:absolute;inset:0 40px 0 40px;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45);border:6px solid rgba(255,255,255,.1);background:#d9cdb6}
 .photo-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
@@ -590,7 +591,7 @@ footer a:hover{color:#fff}
       <p class="lead" style="max-width:420px">Batches past and present — in the classroom, at the whiteboard and celebrating together.</p>
     </div>
     <div class="gal" id="gal"></div>
-    <div class="gal-more"><a class="btn btn-ghost" href="#" data-r="gallery">See all photos in the Drive gallery</a></div>
+    <div class="gal-more"><button class="btn btn-n" id="galmore" hidden>Show all photos</button><a class="btn btn-ghost" href="#" data-r="gallery">Open the Drive gallery</a></div>
   </div>
 </section>
 <div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-labelledby="vwt">
@@ -833,11 +834,15 @@ const GAL=[
 ];
 const gal=document.getElementById('gal'),lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
 let gi=0;
-function drawGal(){gal.innerHTML=GAL.map((g,i)=>`<button class="${g[1]}" data-i="${i}" aria-label="Open photo"><img src="${g.u?g.u+'=w800':IMG[g[0]]}" alt="" loading="lazy">${g[2]?`<span>${g[2]}</span>`:''}</button>`).join('');
-gal.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openLb(+b.dataset.i)));}
+let galAll=false;
+function drawGal(){const n=galAll?GAL.length:Math.min(12,GAL.length);
+gal.innerHTML=GAL.slice(0,n).map((g,i)=>`<button class="${g[1]}" data-i="${i}" aria-label="Open photo"><img src="${g.u?g.u+'=w800':IMG[g[0]]}" alt="" loading="lazy">${g[2]?`<span>${g[2]}</span>`:''}</button>`).join('');
+gal.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openLb(+b.dataset.i)));
+const m=document.getElementById('galmore');m.hidden=galAll||GAL.length<=12;m.textContent='Show all '+GAL.length+' photos';}
 drawGal();
+document.getElementById('galmore').addEventListener('click',()=>{galAll=true;drawGal()});
 if(SCRIPT_URL){fetch(SCRIPT_URL+'?id=18ouiStcdb1fbpFA-rLaPpjSVvj3Q7amv').then(r=>r.json()).then(d=>{const pics=(d.files||[]).filter(f=>/^image\//.test(f.mime));
-  pics.forEach(f=>{const g=['', '', esc(f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' '))];g.u='https://lh3.googleusercontent.com/d/'+encodeURIComponent(f.id);GAL.push(g)});
+  pics.forEach(f=>{const nm=f.name.replace(/\.[^.]+$/,'').replace(/\s*\(\d+\)$/,'');const ok=/[a-z]{3,}/i.test(nm)&&!/\d{5,}|^(img|dsc|pxl|whatsapp|image|photo)[\s_-]|^[0-9a-f]{8}-/i.test(nm);const g=['', '', ok?esc(nm.replace(/[_-]+/g,' ')):''];g.u='https://lh3.googleusercontent.com/d/'+encodeURIComponent(f.id);GAL.push(g)});
   if(pics.length)drawGal();}).catch(()=>{})}
 const srcOf=g=>g.u?g.u+'=w1600':IMG[g[0]];
 const openLb=i=>{gi=(i+GAL.length)%GAL.length;lbimg.src=srcOf(GAL[gi]);lbcap.innerHTML=GAL[gi][2]||'';lb.hidden=false;document.body.style.overflow='hidden'};
