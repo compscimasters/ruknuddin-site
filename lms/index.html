@@ -69,6 +69,7 @@ textarea.in{min-height:110px;resize:vertical;line-height:1.5}
 .login-art .brandrow b{color:#fff}.login-art .brandrow small{color:#b9c6e0}
 .pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font-weight:700;font-size:.82rem;min-height:36px;padding:0 10px;cursor:pointer}
 .err{background:var(--red-t);color:var(--red);border-radius:10px;padding:10px 14px;font-size:.92rem;font-weight:600;margin-bottom:14px}
+.ok{background:var(--green-t,#e3f5ea);color:var(--green,#1b7a3d);border-radius:10px;padding:10px 14px;font-size:.92rem;font-weight:600}
 .note{background:var(--amber-t);border-radius:10px;padding:12px 14px;font-size:.92rem;margin-bottom:16px;color:#6b4a00}
 
 /* app shell */
@@ -232,15 +233,15 @@ td.num,th.num{text-align:right;white-space:nowrap}
 <script>
 {
 /* ============ SETTINGS ============ */
-const API_URL = 'https://script.google.com/macros/s/AKfycbzeAkkrD4wepaboAlZuSoFgfgSyKQHMnG5o6eaW1z_l-Vv9V8_2nKJ6iaazyMOkVHBirw/exec';   // paste the LMS Apps Script Web app URL (ends in /exec) between the quotes
+const API_URL = 'https://script.google.com/macros/s/AKfycbzeAkkrD4wepaboAlZuSoFgfgSyKSyQHMnG5o6eaW1z_l-Vv9V8_2nKJ6iaazyMOkVHBirw/exec';   // paste the LMS Apps Script Web app URL (ends in /exec) between the quotes
 const MAIN_SITE = '/';
 const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMTIgMjI0IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjU0MSI+PGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdCb2FyZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdjYzBmYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRmOWVlZiIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdTa3VsbCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNiODhkYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJhNmZjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdCb2R5IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZhNTNkIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNmMjg0MWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMzZjMGEiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJnSGVhZCIgY3g9Ii4zOCIgY3k9Ii4zNSIgcj0iLjciPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjI1NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U4NzYwZiIvPjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz48Zz4KIDwhLS0gYm9keSAtLT4KIDxwYXRoIGZpbGw9InVybCgjZ0JvZHkpIiBkPSJNMTIsNjEgQzQ2LDY5IDg2LDk5IDExMiwxMzMgQzEyMCwxNDMgMTMwLDE0NyAxNDAsMTQ2IEMxNTUsMTQ0IDE2NiwxMzEgMTc0LDExMyBDMTczLDE0MiAxNjEsMTcxIDE0MSwxOTIgQzEyNiwyMDcgMTA3LDIxNSA4NiwyMjAgQzk3LDIwMCA5OSwxNzYgOTMsMTUzIEM4MiwxMjEgNDcsODEgMTIsNjEgWiIvPgogPCEtLSBoZWFkIC0tPgogPGNpcmNsZSBjeD0iMTM0LjUiIGN5PSIxMDguNSIgcj0iMTkuNSIgZmlsbD0idXJsKCNnSGVhZCkiLz4KIDwhLS0gY2FwIHNrdWxsIC0tPgogPHBhdGggZmlsbD0idXJsKCNnU2t1bGwpIiBkPSJNNTMsMzMgQzQ4LDQ1IDQyLDU1IDM0LDY0IEM2MCw2MCA4NCw2NyAxMDAsODYgQzExNiw2OSAxNDEsNTkgMTcxLDYwIEMxNjUsNTIgMTYwLDQ0IDE1NywzNCBaIi8+CiA8IS0tIGNhcCBib2FyZCAtLT4KIDxwYXRoIGZpbGw9InVybCgjZ0JvYXJkKSIgZD0iTTQsMjUgTDExMyw0IEwyMDcsMjMgTDExOSw0NSBaIi8+CiA8cGF0aCBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIGQ9Ik00LDI1IEwxMTMsNCBMMjA3LDIzIEwxMTMsMTAgWiIvPgogPCEtLSB0YXNzZWwgY29yZCAtLT4KIDxwYXRoIGQ9Ik0xMTMsMTQgQzE0MCwxOCAxNjgsMjQgMTg1LDM1IEwxODYsNDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzNmMwYSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KIDxjaXJjbGUgY3g9IjExMyIgY3k9IjE0IiByPSIzLjQiIGZpbGw9IiNlMzZjMGEiLz4KIDwhLS0gdGFzc2VsIC0tPgogPHBhdGggZmlsbD0iI2YyODQxYSIgZD0iTTE4MCw0NiBRMTg2LDQzIDE5Miw0NiBMMTk2LDgwIFExODcsODQgMTc4LDgwIFoiLz4KIDxnIHN0cm9rZT0iI2UzNmMwYSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTE4MCw4MCBMMTc5LDkyIi8+PHBhdGggZD0iTTE4NCw4MSBMMTg0LDk1Ii8+PHBhdGggZD0iTTE4OCw4MSBMMTg5LDkzIi8+PHBhdGggZD0iTTE5Myw4MCBMMTk1LDkwIi8+PC9nPgo8L2c+PC9zdmc+';
 
 const LEVELS = {OL:'IGCSE / O Level', AS:'AS Level', A2:'A2 Level'};
 const TOPICS = {
-  OL:{1:'Data representation',2:'Data transmission',3:'Hardware',4:'Software',5:'The internet and its uses',6:'Automated & emerging technologies',7:'Algorithm design & problem-solving',8:'Programming',9:'Databases',10:'Boolean logic'},
-  AS:{1:'Information representation',2:'Communication',3:'Hardware',4:'Processor fundamentals',5:'System software',6:'Security, privacy & data integrity',7:'Ethics & ownership',8:'Databases',9:'Algorithm design & problem-solving',10:'Data types & structures',11:'Programming',12:'Software development'},
-  A2:{13:'Data representation',14:'Communication & internet technologies',15:'Hardware & virtual machines',16:'System software',17:'Security',18:'Artificial intelligence',19:'Computational thinking & problem-solving',20:'Further programming'}
+  OL:{1:'Data representation',2:'Data transmission',3:'Hardware',4:'Software',5:'The internet and its uses',6:'Automated & emerging technologies',7:'Algorithm design & problem-solving',8:'Programming',9:'Databases',10:'Boolean logic',99:'Past papers & revision'},
+  AS:{1:'Information representation',2:'Communication',3:'Hardware',4:'Processor fundamentals',5:'System software',6:'Security, privacy & data integrity',7:'Ethics & ownership',8:'Databases',9:'Algorithm design & problem-solving',10:'Data types & structures',11:'Programming',12:'Software development',99:'Past papers & revision'},
+  A2:{13:'Data representation',14:'Communication & internet technologies',15:'Hardware & virtual machines',16:'System software',17:'Security',18:'Artificial intelligence',19:'Computational thinking & problem-solving',20:'Further programming',99:'Past papers & revision'}
 };
 const topicName=(lv,t)=>(TOPICS[lv]&&TOPICS[lv][t])||('Topic '+t);
 const LTYPES={video:['▶','Video'],drive:['📄','Google Drive file'],pdf:['📕','PDF / link'],link:['🔗','Web link'],note:['📝','Notes']};
@@ -334,7 +335,7 @@ async function route(){
   if(T&&(!p1||p1==='admin')){
     const v=p2||'home';
     shell(v,T);
-    const views={home:aHome,students:aStudents,lessons:aLessons,quizzes:aQuizzes,quiz:aQuizEdit,results:aQuizResults,homework:aHomework,hw:aHwMark,announcements:aAnn,report:aReport};
+    const views={home:aHome,students:aStudents,lessons:aLessons,quizzes:aQuizzes,quiz:aQuizEdit,results:aQuizResults,homework:aHomework,hw:aHwMark,announcements:aAnn,report:aReport,import:aImport};
     return (views[v]||aHome)(p3);
   }
   const v=p1||'home';
@@ -349,7 +350,7 @@ function shell(active,T){
   const sNav=[['home','Home',ICON.home],['course','My Course',ICON.book],['quizzes','Quizzes',ICON.quiz],['homework','Homework',ICON.hw],['account','Account',ICON.user]];
   const aNav=[['home','Dashboard',ICON.home],['students','Students',ICON.users],['lessons','Lessons',ICON.book],['quizzes','Quizzes',ICON.quiz],['homework','Homework',ICON.hw],['announcements','Announcements',ICON.bell],['report','Progress report',ICON.chart]];
   const nav=T?aNav:sNav, pre=T?'#/admin/':'#/';
-  const map={lesson:'course',quiz:'quizzes',result:'quizzes',hw:'homework',results:'quizzes'};const on=map[active]||active;
+  const map={lesson:'course',quiz:'quizzes',result:'quizzes',hw:'homework',results:'quizzes',import:'home'};const on=map[active]||active;
   root.innerHTML=`<header class="top"><div class="wrap in-w">
     <a class="brandrow" href="${pre}home"><img src="${LOGO}" alt=""><div><b>The CompSci Master</b><small>${T?'Teacher admin':'Student portal'}</small></div></a>
     <div class="who"><div class="txt" style="text-align:right"><div class="nm">${esc(u.name)}</div><div class="lv">${T?'Teacher':esc(LEVELS[u.level]||u.level)+(u.batch?' · '+esc(u.batch):'')}</div></div><div class="av">${esc(initials(u.name))}</div>
@@ -563,7 +564,7 @@ async function aHome(){
      <div class="two"><div class="card"><div class="spread" style="margin-bottom:6px"><h2>Waiting to be marked</h2><a class="small" href="#/admin/homework">All homework →</a></div>
        ${d.toMark.length?d.toMark.map(t=>`<div class="list-i"><div style="flex:1"><b>${esc(t.student)}</b> · ${esc(t.hwTitle||'')}<div class="small muted">${esc(LEVELS[t.level]||'')} · submitted ${ago(t.at)}${t.late?' · <span class="badge b-amber">Late</span>':''}</div></div><a class="btn btn-g btn-sm" href="#/admin/hw/${encodeURIComponent(t.hwId)}">Mark</a></div>`).join(''):'<p class="muted small">Nothing to mark right now. 🎉</p>'}</div>
       <div class="card"><h2 style="margin-bottom:10px">Quick actions</h2><div class="cards">
-        <a class="btn btn-g" href="#/admin/lessons">📚 Add a lesson</a><a class="btn btn-g" href="#/admin/quiz/new">🧠 Create a quiz</a><a class="btn btn-g" href="#/admin/homework">📝 Set homework</a><a class="btn btn-g" href="#/admin/announcements">📢 Post an announcement</a><a class="btn btn-g" href="#/admin/report">📈 See progress report</a></div>
+        <a class="btn btn-g" href="#/admin/lessons">📚 Add a lesson</a><a class="btn btn-g" href="#/admin/quiz/new">🧠 Create a quiz</a><a class="btn btn-g" href="#/admin/homework">📝 Set homework</a><a class="btn btn-g" href="#/admin/announcements">📢 Post an announcement</a><a class="btn btn-g" href="#/admin/report">📈 See progress report</a><a class="btn btn-g" href="#/admin/import">📦 Import ready-made lessons &amp; quizzes</a></div>
         <p class="small muted" style="margin-top:14px">${s.lessons} lessons · ${s.quizzes} quizzes · ${s.homework} homework tasks</p></div></div>`;
   }catch(e){m.innerHTML=head('Dashboard')+`<div class="err">${esc(e.message)}</div>`}
 }
@@ -803,6 +804,73 @@ async function aReport(){
 }
 
 /* ============ start ============ */
+/* ============ import ready-made content ============ */
+async function aImport(){
+  document.title='Import content · Teacher admin';
+  const m=main();
+  m.innerHTML=head('Import lessons & quizzes','Add the ready-made lessons and quizzes to the portal in one go.')+`
+   <div class="card" style="margin-bottom:16px"><h2 style="margin-bottom:8px">1. Load the content file</h2>
+    <p class="small muted" style="margin-bottom:12px">The file <b>content-bundle.json</b> is loaded from the website automatically. If that doesn't work, choose the file from your computer.</p>
+    <div class="row"><button class="btn btn-g" id="ib">Load from website</button><label class="btn btn-g" style="cursor:pointer">Choose file…<input type="file" id="if" accept=".json,application/json" style="display:none"></label></div>
+    <div id="isum" style="margin-top:14px"></div></div>
+   <div class="card" id="istep2" style="display:none;margin-bottom:16px"><h2 style="margin-bottom:8px">2. Choose what to import</h2>
+    <div class="row" style="gap:18px;margin-bottom:12px">${Object.keys(LEVELS).map(l=>`<label class="check"><input type="checkbox" class="ilv" value="${l}" checked> ${esc(LEVELS[l])}</label>`).join('')}</div>
+    <div class="row" style="gap:18px;margin-bottom:12px"><label class="check"><input type="checkbox" id="iL" checked> Lessons</label><label class="check"><input type="checkbox" id="iQ" checked> Quizzes</label></div>
+    <label class="check" style="margin-bottom:14px;display:block"><input type="checkbox" id="iP"> Show them to students straight away <span class="small muted">(leave unticked to check them first; they stay hidden)</span></label>
+    <p class="small muted" style="margin-bottom:12px">Anything already in the portal with the same title and course is skipped, so it is safe to run this again.</p>
+    <button class="btn btn-o" id="igo">Start import</button>
+    <div id="iprog" style="margin-top:16px"></div></div>
+   <div class="card"><h2 style="margin-bottom:8px">Show hidden content to students</h2>
+    <p class="small muted" style="margin-bottom:12px">When you have checked the imported items, use this to make every hidden lesson and quiz for a course visible in one go. (You can also show or hide them one at a time on the Lessons and Quizzes pages.)</p>
+    <div class="row"><select class="in" id="pl" style="max-width:220px">${Object.keys(LEVELS).map(l=>`<option value="${l}">${esc(LEVELS[l])}</option>`).join('')}</select><button class="btn btn-g" id="pgo">Show all hidden items</button></div>
+    <div id="pprog" style="margin-top:14px"></div></div>`;
+  let B=null;
+  const take=b=>{
+    if(!b||!Array.isArray(b.lessons)||!Array.isArray(b.quizzes))throw new Error('This is not a content file.');
+    B=b;const c=(arr,l)=>arr.filter(x=>x.level===l).length;
+    $('#isum').innerHTML=`<div class="ok">Content file loaded.</div><table class="tbl" style="margin-top:10px"><thead><tr><th>Course</th><th class="num">Lessons</th><th class="num">Quizzes</th><th class="num">Questions</th></tr></thead><tbody>${Object.keys(LEVELS).map(l=>`<tr><td data-l="Course">${esc(LEVELS[l])}</td><td class="num" data-l="Lessons">${c(b.lessons,l)}</td><td class="num" data-l="Quizzes">${c(b.quizzes,l)}</td><td class="num" data-l="Questions">${b.quizzes.filter(q=>q.level===l).reduce((a,q)=>a+q.questions.length,0)}</td></tr>`).join('')}</tbody></table>`;
+    $('#istep2').style.display='';
+  };
+  const showErr=(el,e)=>{$(el).innerHTML=`<div class="err">${esc(e.message||e)}</div>`};
+  $('#ib').onclick=async()=>{try{const r=await fetch('content-bundle.json',{cache:'no-store'});if(!r.ok)throw new Error('content-bundle.json was not found on the website. Upload it next to lms/index.html, or choose the file instead.');take(await r.json())}catch(e){showErr('#isum',e)}};
+  $('#if').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{take(JSON.parse(rd.result))}catch(err){showErr('#isum',err)}};rd.readAsText(f)};
+  const bar=(el,done,tot,msg)=>{$(el).innerHTML=`<div class="small" style="margin-bottom:6px">${msg} (${done} of ${tot})</div><div class="bar"><i style="width:${tot?Math.round(done*100/tot):100}%"></i></div>`};
+  const runAll=async(jobs,el,label)=>{let done=0,fails=[];bar(el,0,jobs.length,label);
+    let i=0;const worker=async()=>{while(i<jobs.length){const j=jobs[i++];
+      let tries=0;for(;;){try{await j.fn();break}catch(e){if(++tries>=3){fails.push(j.name+': '+e.message);break}await new Promise(r=>setTimeout(r,1500*tries))}}
+      bar(el,++done,jobs.length,label)}};
+    await Promise.all([worker(),worker(),worker()]);return fails};
+  $('#igo').onclick=()=>busy($('#igo'),async()=>{
+    const lv=$$('.ilv').filter(x=>x.checked).map(x=>x.value),pub=$('#iP').checked;
+    if(!lv.length)return showErr('#iprog','Tick at least one course.');
+    $('#iprog').innerHTML='<div class="small muted">Checking what is already in the portal…</div>';
+    const [{lessons},{quizzes}]=await Promise.all([api('lessonsAll'),api('quizzesAll')]);
+    const key=x=>x.level+'|'+String(x.title).trim().toLowerCase();
+    const haveL=new Set(lessons.map(key)),haveQ=new Set(quizzes.map(key));
+    const jobs=[];let skipped=0;
+    if($('#iL').checked)B.lessons.filter(l=>lv.includes(l.level)).forEach(l=>{if(haveL.has(key(l))){skipped++;return}
+      jobs.push({name:l.title,fn:()=>api('lessonSave',{item:Object.assign({},l,{published:pub})})})});
+    if($('#iQ').checked)B.quizzes.filter(q=>lv.includes(q.level)).forEach(q=>{if(haveQ.has(key(q))){skipped++;return}
+      jobs.push({name:q.title,fn:()=>api('quizSave',{item:Object.assign({batch:'',attempts:0},q,{published:pub})})})});
+    if(!jobs.length){$('#iprog').innerHTML=`<div class="ok">Nothing new to import — all ${skipped} items are already in the portal.</div>`;return}
+    const fails=await runAll(jobs,'#iprog','Importing… please keep this page open');
+    $('#iprog').innerHTML=`<div class="ok">Done. Added ${jobs.length-fails.length} item${jobs.length-fails.length===1?'':'s'}${skipped?`, skipped ${skipped} already in the portal`:''}.${pub?'':' They are hidden from students until you show them.'}</div>`+
+      (fails.length?`<div class="err" style="margin-top:10px">${fails.length} item(s) could not be added. Press <b>Start import</b> again to retry them:<br>${fails.slice(0,10).map(esc).join('<br>')}</div>`:'')+
+      `<div class="row" style="margin-top:12px"><a class="btn btn-g btn-sm" href="#/admin/lessons">Go to Lessons</a><a class="btn btn-g btn-sm" href="#/admin/quizzes">Go to Quizzes</a></div>`;
+  }).catch(e=>showErr('#iprog',e));
+  $('#pgo').onclick=()=>busy($('#pgo'),async()=>{
+    const l=$('#pl').value;
+    if(!(await ask('Show to students?',`Make every hidden lesson and quiz for ${LEVELS[l]} visible to students?`,'Show them',false)))return;
+    const [{lessons},{quizzes}]=await Promise.all([api('lessonsAll'),api('quizzesAll')]);
+    const hid=x=>x.level===l&&!(x.published===true||String(x.published).toUpperCase()==='TRUE');
+    const jobs=[...lessons.filter(hid).map(x=>({name:x.title,fn:()=>api('lessonSave',{item:{id:x.id,title:x.title,published:true}})})),
+      ...quizzes.filter(hid).map(x=>({name:x.title,fn:()=>api('quizSave',{item:Object.assign({},x,{published:true})})}))];
+    if(!jobs.length){$('#pprog').innerHTML='<div class="ok">There are no hidden items for this course.</div>';return}
+    const fails=await runAll(jobs,'#pprog','Updating…');
+    $('#pprog').innerHTML=`<div class="ok">${jobs.length-fails.length} item(s) are now visible to ${esc(LEVELS[l])} students.</div>`+(fails.length?`<div class="err" style="margin-top:10px">${fails.length} could not be changed. Press the button again to retry.</div>`:'');
+  }).catch(e=>showErr('#pprog',e));
+}
+
 route();
 }
 </script>
