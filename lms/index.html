@@ -231,647 +231,1067 @@ td.num,th.num{text-align:right;white-space:nowrap}
 <div id="toast" class="toast" hidden></div>
 
 <script>
+setTimeout(function(){if(window.__lmsStarted)return;var r=document.getElementById('root');if(r)r.innerHTML='<div style="max-width:440px;margin:60px auto;padding:24px;font-family:sans-serif;text-align:center;line-height:1.5"><h2 style="color:#1F3864">This browser is too old for the portal</h2><p>Please update your browser (Chrome or Safari) or your phone\'s software, then open <b>ruknuddin.com/lms</b> again. You can also try the Chrome app.</p></div>';},8000);
+</script>
+<script>
+window.__lmsStarted = true;
 {
-/* ============ SETTINGS ============ */
-const API_URL = 'https://script.google.com/macros/s/AKfycbzeAkkrD4wepaboAlZuSoFgfgSyKQHMnG5o6eaW1z_l-Vv9V8_2nKJ6iaazyMOkVHBirw/exec';   // paste the LMS Apps Script Web app URL (ends in /exec) between the quotes
-const MAIN_SITE = '/';
-const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMTIgMjI0IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjU0MSI+PGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdCb2FyZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdjYzBmYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRmOWVlZiIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdTa3VsbCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNiODhkYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJhNmZjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdCb2R5IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZhNTNkIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNmMjg0MWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMzZjMGEiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJnSGVhZCIgY3g9Ii4zOCIgY3k9Ii4zNSIgcj0iLjciPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjI1NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U4NzYwZiIvPjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz48Zz4KIDwhLS0gYm9keSAtLT4KIDxwYXRoIGZpbGw9InVybCgjZ0JvZHkpIiBkPSJNMTIsNjEgQzQ2LDY5IDg2LDk5IDExMiwxMzMgQzEyMCwxNDMgMTMwLDE0NyAxNDAsMTQ2IEMxNTUsMTQ0IDE2NiwxMzEgMTc0LDExMyBDMTczLDE0MiAxNjEsMTcxIDE0MSwxOTIgQzEyNiwyMDcgMTA3LDIxNSA4NiwyMjAgQzk3LDIwMCA5OSwxNzYgOTMsMTUzIEM4MiwxMjEgNDcsODEgMTIsNjEgWiIvPgogPCEtLSBoZWFkIC0tPgogPGNpcmNsZSBjeD0iMTM0LjUiIGN5PSIxMDguNSIgcj0iMTkuNSIgZmlsbD0idXJsKCNnSGVhZCkiLz4KIDwhLS0gY2FwIHNrdWxsIC0tPgogPHBhdGggZmlsbD0idXJsKCNnU2t1bGwpIiBkPSJNNTMsMzMgQzQ4LDQ1IDQyLDU1IDM0LDY0IEM2MCw2MCA4NCw2NyAxMDAsODYgQzExNiw2OSAxNDEsNTkgMTcxLDYwIEMxNjUsNTIgMTYwLDQ0IDE1NywzNCBaIi8+CiA8IS0tIGNhcCBib2FyZCAtLT4KIDxwYXRoIGZpbGw9InVybCgjZ0JvYXJkKSIgZD0iTTQsMjUgTDExMyw0IEwyMDcsMjMgTDExOSw0NSBaIi8+CiA8cGF0aCBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIGQ9Ik00LDI1IEwxMTMsNCBMMjA3LDIzIEwxMTMsMTAgWiIvPgogPCEtLSB0YXNzZWwgY29yZCAtLT4KIDxwYXRoIGQ9Ik0xMTMsMTQgQzE0MCwxOCAxNjgsMjQgMTg1LDM1IEwxODYsNDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzNmMwYSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KIDxjaXJjbGUgY3g9IjExMyIgY3k9IjE0IiByPSIzLjQiIGZpbGw9IiNlMzZjMGEiLz4KIDwhLS0gdGFzc2VsIC0tPgogPHBhdGggZmlsbD0iI2YyODQxYSIgZD0iTTE4MCw0NiBRMTg2LDQzIDE5Miw0NiBMMTk2LDgwIFExODcsODQgMTc4LDgwIFoiLz4KIDxnIHN0cm9rZT0iI2UzNmMwYSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTE4MCw4MCBMMTc5LDkyIi8+PHBhdGggZD0iTTE4NCw4MSBMMTg0LDk1Ii8+PHBhdGggZD0iTTE4OCw4MSBMMTg5LDkzIi8+PHBhdGggZD0iTTE5Myw4MCBMMTk1LDkwIi8+PC9nPgo8L2c+PC9zdmc+';
-
-const LEVELS = {OL:'IGCSE / O Level', AS:'AS Level', A2:'A2 Level'};
-const TOPICS = {
-  OL:{1:'Data representation',2:'Data transmission',3:'Hardware',4:'Software',5:'The internet and its uses',6:'Automated & emerging technologies',7:'Algorithm design & problem-solving',8:'Programming',9:'Databases',10:'Boolean logic',99:'Past papers & revision'},
-  AS:{1:'Information representation',2:'Communication',3:'Hardware',4:'Processor fundamentals',5:'System software',6:'Security, privacy & data integrity',7:'Ethics & ownership',8:'Databases',9:'Algorithm design & problem-solving',10:'Data types & structures',11:'Programming',12:'Software development',99:'Past papers & revision'},
-  A2:{13:'Data representation',14:'Communication & internet technologies',15:'Hardware & virtual machines',16:'System software',17:'Security',18:'Artificial intelligence',19:'Computational thinking & problem-solving',20:'Further programming',99:'Past papers & revision'}
-};
-const topicName=(lv,t)=>(TOPICS[lv]&&TOPICS[lv][t])||('Topic '+t);
-const LTYPES={video:['▶','Video'],drive:['📄','Google Drive file'],pdf:['📕','PDF / link'],link:['🔗','Web link'],note:['📝','Notes']};
-
-/* ============ helpers ============ */
-const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
-const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-const initials=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
-const fmtDate=iso=>{if(!iso)return '';const d=new Date(iso);if(isNaN(d))return esc(iso);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
-const fmtDT=iso=>{if(!iso)return '';const d=new Date(iso);if(isNaN(d))return esc(iso);return d.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
-const ago=iso=>{if(!iso)return 'never';const s=(Date.now()-new Date(iso))/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<86400*30)return Math.floor(s/86400)+' days ago';return fmtDate(iso)};
-const dueLabel=iso=>{if(!iso)return '<span class="badge b-grey">No due date</span>';const ms=new Date(iso)-Date.now();const d=Math.ceil(ms/864e5);
-  if(ms<0)return '<span class="badge b-red">Overdue · '+fmtDate(iso)+'</span>';if(d<=2)return '<span class="badge b-amber">Due '+(d<=1?'tomorrow':'in '+d+' days')+'</span>';return '<span class="badge b-navy">Due '+fmtDate(iso)+'</span>'};
-const pct=(a,b)=>b?Math.round(100*a/b):0;
-const toLocalInput=iso=>{if(!iso)return '';const d=new Date(iso);if(isNaN(d))return '';const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())};
-const fromLocalInput=v=>v?new Date(v).toISOString():'';
-function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null}
-function driveId(u){const m=String(u).match(/(?:\/d\/|id=)([A-Za-z0-9_-]{20,})/);return m?m[1]:null}
-function safeUrl(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:''}
-function md(src){ // tiny safe formatter: paragraphs, **bold**, `code`, ```blocks```, - lists, ### headings
-  const parts=String(src||'').split(/```/);
-  return parts.map((p,i)=>{if(i%2)return '<pre>'+esc(p.replace(/^\w*\n/,''))+'</pre>';
-    return p.split(/\n{2,}/).map(b=>{b=b.trim();if(!b)return '';
-      const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
-      if(/^###\s/.test(b))return '<h3>'+inl(b.replace(/^###\s/,''))+'</h3>';
-      if(b.split('\n').every(l=>/^\s*[-*]\s/.test(l)))return '<ul>'+b.split('\n').map(l=>'<li>'+inl(l.replace(/^\s*[-*]\s/,''))+'</li>').join('')+'</ul>';
-      if(b.split('\n').every(l=>/^\s*\d+[.)]\s/.test(l)))return '<ol>'+b.split('\n').map(l=>'<li>'+inl(l.replace(/^\s*\d+[.)]\s/,''))+'</li>').join('')+'</ol>';
-      return '<p>'+inl(b).replace(/\n/g,'<br>')+'</p>'}).join('')}).join('');
-}
-let toastT;function toast(msg,err){const t=$('#toast');t.textContent=msg;t.className='toast'+(err?' e':'');t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,err?5000:2600)}
-const loading='<div class="loading"><div class="spin"></div>Loading…</div>';
-const ICON={
- home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
- book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
- quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg>',
- hw:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>',
- user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
- users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a7 7 0 0 1 4 6.5"/></svg>',
- bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
- chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
- out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>'
-};
-
-/* ============ API ============ */
-const S={token:store.get('lms_token'),user:null};
-async function api(action,data){
-  if(!API_URL){throw new Error('The portal is not connected yet. (Teacher: paste the Apps Script URL into API_URL in lms/index.html.)')}
-  let res;
-  try{res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,token:S.token},data||{}))})}
-  catch(e){throw new Error('Could not connect. Please check your internet connection and try again.')}
-  let j;try{j=await res.json()}catch(e){throw new Error('The server sent an unexpected reply. Please try again.')}
-  if(j.auth===false){S.token=null;S.user=null;store.set('lms_token',null);go('#/login');throw new Error(j.error)}
-  if(!j.ok)throw new Error(j.error||'Something went wrong.');
-  return j;
-}
-async function busy(btn,fn){if(btn){btn.disabled=true;btn.dataset.t=btn.innerHTML;btn.innerHTML='<span class="spin" style="width:16px;height:16px;border-width:2px"></span> Please wait'}
-  try{return await fn()}catch(e){toast(e.message,true)}finally{if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML=btn.dataset.t}}}
-
-/* ============ modal ============ */
-function modal(title,body,{wide=false,footer=''}={}){
-  const r=$('#modal-root');r.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="mbox${wide?' wide':''}"><div class="mh"><h2>${esc(title)}</h2><button aria-label="Close" data-close>✕</button></div><div class="mb">${body}</div>${footer?`<div class="mf">${footer}</div>`:''}</div></div>`;
-  const m=r.firstChild;m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModal()});
-  document.body.style.overflow='hidden';const f=$('input:not([type=checkbox]):not([type=file]),textarea,select',m);if(f&&!matchMedia('(pointer:coarse)').matches)requestAnimationFrame(()=>{if(!m.contains(document.activeElement)||document.activeElement===m)f.focus()});return m;
-}
-function closeModal(){$('#modal-root').innerHTML='';document.body.style.overflow=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal-root').firstChild)closeModal()});
-function ask(title,text,okLabel='Delete',danger=true){return new Promise(res=>{const m=modal(title,`<p>${esc(text)}</p>`,{footer:`<button class="btn btn-g" data-close>Cancel</button><button class="btn ${danger?'btn-r':'btn-n'}" id="askok">${esc(okLabel)}</button>`});
-  $('#askok',m).onclick=()=>{closeModal();res(true)};m.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===m)res(false)})})}
-function showCreds(list,title='Login details'){
-  const txt=list.map(c=>`${c.name}\t${c.username}\t${c.password}`).join('\n');
-  const m=modal(title,`<p class="small muted" style="margin-bottom:10px">Give each student their username and password. They will be asked to choose their own password the first time they log in. <b>These passwords are shown only now</b>, so copy them before closing.</p>
-   <div class="tbl-w" style="max-height:320px;overflow:auto"><table><thead><tr><th>Name</th><th>Username</th><th>Password</th></tr></thead><tbody>${list.map(c=>`<tr><td>${esc(c.name)}</td><td class="mono">${esc(c.username)}</td><td class="mono"><b>${esc(c.password)}</b></td></tr>`).join('')}</tbody></table></div><p class="small muted" style="margin-top:10px">Login page: <b>${esc(location.origin+location.pathname)}</b></p>`,
-   {wide:true,footer:`<button class="btn btn-g" id="cpy">Copy all</button><button class="btn btn-n" data-close>Done</button>`});
-  $('#cpy',m).onclick=async()=>{try{await navigator.clipboard.writeText('Name\tUsername\tPassword\n'+txt+'\n\nLogin: '+location.origin+location.pathname);toast('Copied')}catch(e){toast('Select the text and copy it manually',true)}};
-}
-
-/* ============ router ============ */
-const root=$('#root');
-function go(h){if(location.hash===h)route();else location.hash=h}
-window.addEventListener('hashchange',route);
-async function route(){
-  closeModal();
-  const h=location.hash||'#/';
-  const [,p1,p2,p3]=h.split('/');
-  if(!S.token){return renderLogin()}
-  if(!S.user){root.innerHTML=loading;try{S.user=(await api('me')).user}catch(e){return renderLogin(e.message)}}
-  if(S.user.mustChange&&p1!=='account')return go('#/account');
-  const T=S.user.role==='teacher';
-  window.scrollTo(0,0);
-  if(T&&(!p1||p1==='admin')){
-    const v=p2||'home';
-    shell(v,T);
-    const views={home:aHome,students:aStudents,lessons:aLessons,quizzes:aQuizzes,quiz:aQuizEdit,results:aQuizResults,homework:aHomework,hw:aHwMark,announcements:aAnn,report:aReport,import:aImport};
-    return (views[v]||aHome)(p3);
-  }
-  const v=p1||'home';
-  shell(v,T);
-  const views={home:sHome,course:sCourse,lesson:sLesson,quizzes:sQuizzes,quiz:sQuiz,result:sResult,homework:sHomework,account:sAccount};
-  (views[v]||sHome)(p2);
-}
-
-/* ============ layout ============ */
-function shell(active,T){
-  const u=S.user;
-  const sNav=[['home','Home',ICON.home],['course','My Course',ICON.book],['quizzes','Quizzes',ICON.quiz],['homework','Homework',ICON.hw],['account','Account',ICON.user]];
-  const aNav=[['home','Dashboard',ICON.home],['students','Students',ICON.users],['lessons','Lessons',ICON.book],['quizzes','Quizzes',ICON.quiz],['homework','Homework',ICON.hw],['announcements','Announcements',ICON.bell],['report','Progress report',ICON.chart]];
-  const nav=T?aNav:sNav, pre=T?'#/admin/':'#/';
-  const map={lesson:'course',quiz:'quizzes',result:'quizzes',hw:'homework',results:'quizzes',import:'home'};const on=map[active]||active;
-  root.innerHTML=`<header class="top"><div class="wrap in-w">
-    <a class="brandrow" href="${pre}home"><img src="${LOGO}" alt=""><div><b>The CompSci Master</b><small>${T?'Teacher admin':'Student portal'}</small></div></a>
-    <div class="who"><div class="txt" style="text-align:right"><div class="nm">${esc(u.name)}</div><div class="lv">${T?'Teacher':esc(LEVELS[u.level]||u.level)+(u.batch?' · '+esc(u.batch):'')}</div></div><div class="av">${esc(initials(u.name))}</div>
-    <button class="btn btn-g btn-sm" id="lo" title="Log out">${ICON.out.replace('<svg','<svg width="18" height="18"')}<span class="txt">Log out</span></button></div></div></header>
-   <div class="wrap app"><nav class="side">${nav.map(n=>`<a href="${pre}${n[0]}" class="${n[0]===on?'on':''}">${n[2]}${n[1]}</a>`).join('')}
-     <div class="sep"></div>${T?`<a href="#/account" class="${on==='account'?'on':''}">${ICON.user}My account</a>`:''}<a href="${MAIN_SITE}">${ICON.out.replace('M9 21H5','M15 3h4').replace('M16 17l5-5-5-5M21 12H9','M10 14 21 3M21 3v6M21 3h-6')}Main website</a></nav>
-     <main id="main"></main></div>
-   <nav class="tabbar${T?' admin':''}">${nav.map(n=>`<a href="${pre}${n[0]}" class="${n[0]===on?'on':''}">${n[2]}${n[1].replace('Progress report','Report').replace('Announcements','News').replace('My Course','Course')}</a>`).join('')}${T?`<a href="#/account" class="${on==='account'?'on':''}">${ICON.user}Account</a>`:''}</nav>`;
-  $('#lo').onclick=async()=>{try{await api('logout')}catch(e){}S.token=null;S.user=null;store.set('lms_token',null);go('#/login')};
-}
-const main=()=>$('#main');
-function head(title,sub,actions=''){return `<div class="page-h"><div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>${actions?`<div class="row">${actions}</div>`:''}</div>`}
-
-/* ============ login ============ */
-function renderLogin(msg){
-  document.title='Student Portal · The CompSci Master';
-  root.innerHTML=`<div class="login"><div class="login-art">
-    <a class="brandrow" href="${MAIN_SITE}"><img src="${LOGO}" alt=""><div><b>Inqilab Patel</b><small>The CompSci Master</small></div></a>
-    <div><h1>Your Computer Science <em>classroom</em>, online</h1><p>Lessons, quizzes and homework for Sir Inqilab's IGCSE, O Level and A Level Computer Science students.</p>
-    <div class="feat"><div><i>📚</i>Lessons organised by syllabus topic</div><div><i>✅</i>Quizzes marked instantly, with explanations</div><div><i>📤</i>Submit homework and get feedback</div></div></div>
-    <p class="small" style="color:#8ea0c4">© ${new Date().getFullYear()} The CompSci Master · ruknuddin.com</p></div>
-   <div class="login-form"><form class="login-box" id="lf" autocomplete="on">
-    <h2>Log in</h2><p class="muted" style="margin-bottom:22px">Use the username and password Sir Inqilab gave you.</p>
-    ${msg?`<div class="err">${esc(msg)}</div>`:''}<div id="lerr"></div>
-    <div class="fld"><label class="f" for="un">Username</label><input class="in" id="un" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
-    <div class="fld"><label class="f" for="pw">Password</label><div class="pw"><input class="in" id="pw" type="password" name="password" autocomplete="current-password" required><button type="button" id="sh">Show</button></div></div>
-    <button class="btn btn-o" style="width:100%;margin-top:6px" id="lb">Log in</button>
-    <p class="small muted" style="margin-top:18px">Forgot your password? Ask Sir Inqilab to reset it, or message on <a href="https://wa.me/923002724734" target="_blank" rel="noopener">WhatsApp</a>.</p>
-    <p class="small" style="margin-top:10px"><a href="${MAIN_SITE}">← Back to the main website</a></p></form></div></div>`;
-  $('#sh').onclick=()=>{const p=$('#pw');p.type=p.type==='password'?'text':'password';$('#sh').textContent=p.type==='password'?'Show':'Hide'};
-  $('#lf').onsubmit=e=>{e.preventDefault();busy($('#lb'),async()=>{
-    try{const r=await api('login',{username:$('#un').value,password:$('#pw').value});S.token=r.token;S.user=r.user;store.set('lms_token',r.token);go(r.user.role==='teacher'?'#/admin/home':'#/home')}
-    catch(err){$('#lerr').innerHTML=`<div class="err">${esc(err.message)}</div>`}})};
-}
-
-/* ============ STUDENT: home ============ */
-async function sHome(){
-  document.title='Home · Student Portal';
-  const m=main();m.innerHTML=head('Welcome, '+esc(S.user.name.split(' ')[0])+' 👋',esc(LEVELS[S.user.level]||'')+' Computer Science')+loading;
-  try{
-    const d=await api('dashboard');const st=d.stats;
-    m.innerHTML=head('Welcome, '+esc(S.user.name.split(' ')[0])+' 👋',esc(LEVELS[S.user.level]||'')+' Computer Science'+(S.user.batch?' · '+esc(S.user.batch):''))+`
-    <div class="tiles"><div class="tile hl"><b>${pct(st.lessonsDone,st.lessonsTotal)}%</b><span>Course complete (${st.lessonsDone}/${st.lessonsTotal} lessons)</span></div>
-      <div class="tile"><b>${st.quizAvg===null?'–':st.quizAvg+'%'}</b><span>Average quiz score</span></div>
-      <div class="tile"><b>${st.quizzesTaken}/${st.quizzesTotal}</b><span>Quizzes taken</span></div>
-      <div class="tile"><b>${st.hwPending}</b><span>Homework to submit</span></div></div>
-    <div class="two"><div class="cards">
-      <div class="card"><div class="spread" style="margin-bottom:8px"><h2>📢 Announcements</h2></div>
-        ${d.announcements.length?d.announcements.map(a=>`<div class="list-i"><span class="dot"></span><div><b>${esc(a.title)}</b><div class="small muted">${fmtDate(a.at)}</div><div class="prose small" style="margin-top:4px">${md(a.body)}</div></div></div>`).join(''):'<p class="muted small">No announcements yet.</p>'}</div>
-      <div class="card"><div class="spread" style="margin-bottom:8px"><h2>Progress by topic</h2><a href="#/course" class="small">Open course →</a></div>
-        ${d.topics.length?d.topics.map(t=>`<div class="prow"><b>${esc(t.topic)}. ${esc(topicName(S.user.level,t.topic))}</b><div class="bar"><i style="width:${pct(t.done,t.total)}%"></i></div><span>${t.done}/${t.total}</span></div>`).join(''):'<p class="muted small">Lessons will appear here once Sir Inqilab adds them.</p>'}</div>
-    </div><div class="cards">
-      <div class="card"><h2 style="margin-bottom:6px">📝 Homework due</h2>${d.pending.length?d.pending.map(h=>`<div class="list-i"><div style="flex:1"><a href="#/homework" style="font-weight:700;text-decoration:none;color:var(--ink)">${esc(h.title)}</a><div style="margin-top:4px">${dueLabel(h.due)}</div></div></div>`).join(''):'<p class="muted small">You\'re all caught up. 🎉</p>'}</div>
-      <div class="card"><h2 style="margin-bottom:6px">🧠 New quizzes</h2>${d.newQuizzes.length?d.newQuizzes.map(q=>`<div class="list-i"><div style="flex:1"><b>${esc(q.title)}</b><div class="small muted">Topic ${esc(q.topic)} · ${q.count} questions</div></div><a class="btn btn-o btn-sm" href="#/quiz/${encodeURIComponent(q.id)}">Start</a></div>`).join(''):'<p class="muted small">No new quizzes right now.</p>'}</div>
-      ${d.marked.length?`<div class="card"><h2 style="margin-bottom:6px">✅ Recently marked</h2>${d.marked.map(h=>`<div class="list-i"><div style="flex:1"><b>${esc(h.title)}</b><div class="small muted">${esc(h.submission.feedback||'')}</div></div><span class="badge b-green">${esc(h.submission.marks)}${h.maxMarks?' / '+esc(h.maxMarks):''}</span></div>`).join('')}</div>`:''}
-    </div></div>`;
-  }catch(e){m.innerHTML+=`<div class="err">${esc(e.message)}</div>`;$('.loading',m)?.remove()}
-}
-
-/* ============ STUDENT: course ============ */
-let courseCache=null;
-async function sCourse(){
-  document.title='My Course · Student Portal';
-  const m=main();m.innerHTML=head('My Course',esc(LEVELS[S.user.level]||''))+loading;
-  try{
-    const c=courseCache=await api('course');const done=new Set(c.done);
-    const by={};c.lessons.forEach(l=>(by[l.topic]=by[l.topic]||[]).push(l));
-    const keys=Object.keys(by).sort((a,b)=>a-b);
-    const firstOpen=keys.find(k=>by[k].some(l=>!done.has(l.id)));
-    m.innerHTML=head('My Course',`${esc(LEVELS[S.user.level]||'')} · ${c.done.length} of ${c.lessons.length} lessons done`)+(keys.length?keys.map(k=>{const ls=by[k];const n=ls.filter(l=>done.has(l.id)).length;
-      return `<details class="topic"${k===firstOpen?' open':''}><summary><div class="tnum">${esc(k)}</div><div><h3>${esc(topicName(S.user.level,k))}</h3><div class="small muted">${n} of ${ls.length} done</div></div><div class="bar tbar"><i style="width:${pct(n,ls.length)}%"></i></div><span class="chev">›</span></summary>
-        ${ls.map(l=>`<div class="lesson"><a href="#/lesson/${encodeURIComponent(l.id)}"><span class="ltype">${(LTYPES[l.type]||LTYPES.link)[0]}</span><span>${esc(l.title)}<div class="small muted" style="font-weight:500">${(LTYPES[l.type]||LTYPES.link)[1]}</div></span></a>
-          <button class="tick${done.has(l.id)?' on':''}" data-id="${esc(l.id)}" aria-label="Mark as done" title="Mark as done">✓</button></div>`).join('')}</details>`}).join(''):'<div class="card empty"><b>No lessons yet</b>Sir Inqilab will add lessons for your course soon.</div>');
-    $$('.tick',m).forEach(b=>b.onclick=()=>toggleDone(b));
-  }catch(e){m.innerHTML=head('My Course')+`<div class="err">${esc(e.message)}</div>`}
-}
-async function toggleDone(b){const on=!b.classList.contains('on');b.classList.toggle('on',on);
-  try{await api('markDone',{lessonId:b.dataset.id,done:on});if(courseCache){courseCache.done=on?[...new Set([...courseCache.done,b.dataset.id])]:courseCache.done.filter(x=>x!==b.dataset.id)}}catch(e){b.classList.toggle('on',!on);toast(e.message,true)}}
-async function sLesson(id){
-  const m=main();m.innerHTML=loading;
-  try{
-    const c=courseCache||(courseCache=await api('course'));const l=c.lessons.find(x=>x.id===id);
-    if(!l){m.innerHTML='<div class="card empty"><b>Lesson not found</b><a href="#/course">Back to course</a></div>';return}
-    document.title=l.title+' · Student Portal';
-    const same=c.lessons.filter(x=>x.topic===l.topic);const i=same.findIndex(x=>x.id===id);const prev=same[i-1],next=same[i+1];
-    const url=safeUrl(l.url);let view='';
-    if(l.type==='video'&&ytId(url))view=`<div class="viewer"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(url)}?rel=0" allow="accelerometer; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="${esc(l.title)}"></iframe></div>`;
-    else if(l.type==='drive'&&driveId(url))view=`<div class="viewer doc"><iframe src="https://drive.google.com/file/d/${driveId(url)}/preview" title="${esc(l.title)}" allow="autoplay"></iframe></div>`;
-    else if(url)view=`<div class="card"><a class="btn btn-n" href="${esc(url)}" target="_blank" rel="noopener">Open ${l.type==='pdf'?'the PDF':'the link'} ↗</a></div>`;
-    const isDone=c.done.includes(l.id);
-    m.innerHTML=`<p class="small" style="margin-bottom:10px"><a href="#/course">← ${esc(l.topic)}. ${esc(topicName(S.user.level,l.topic))}</a></p>
-      <div class="page-h"><div><h1>${esc(l.title)}</h1><p>${(LTYPES[l.type]||LTYPES.link)[1]}</p></div><div class="row">${url&&l.type==='drive'?`<a class="btn btn-g" href="${esc(url)}" target="_blank" rel="noopener">Open file ↗</a>`:''}<button class="btn ${isDone?'btn-g':'btn-o'}" id="md">${isDone?'✓ Done':'Mark as done'}</button></div></div>
-      ${view}${l.body?`<div class="card prose" style="margin-top:16px">${md(l.body)}</div>`:''}
-      ${url&&view.includes('iframe')?`<p class="small" style="margin-top:10px"><a href="${esc(url)}" target="_blank" rel="noopener">Not loading? Open it in a new tab ↗</a></p>`:''}
-      <div class="spread" style="margin-top:22px">${prev?`<a class="btn btn-g" href="#/lesson/${encodeURIComponent(prev.id)}">← ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn btn-n" href="#/lesson/${encodeURIComponent(next.id)}">${esc(next.title)} →</a>`:''}</div>`;
-    $('#md').onclick=async()=>{const b=$('#md');const on=!c.done.includes(l.id);
-      try{await api('markDone',{lessonId:l.id,done:on});c.done=on?[...c.done,l.id]:c.done.filter(x=>x!==l.id);b.className='btn '+(on?'btn-g':'btn-o');b.textContent=on?'✓ Done':'Mark as done';if(on)toast('Nice! Lesson marked as done.')}catch(e){toast(e.message,true)}};
-  }catch(e){m.innerHTML=`<div class="err">${esc(e.message)}</div>`}
-}
-
-/* ============ STUDENT: quizzes ============ */
-async function sQuizzes(){
-  document.title='Quizzes · Student Portal';
-  const m=main();m.innerHTML=head('Quizzes','Test yourself. You get your mark straight away, with explanations.')+loading;
-  try{
-    const {quizzes}=await api('quizzes');
-    quizzes.sort((a,b)=>(a.attemptsUsed?1:0)-(b.attemptsUsed?1:0)||Number(a.topic)-Number(b.topic));
-    m.innerHTML=head('Quizzes','Test yourself. You get your mark straight away, with explanations.')+(quizzes.length?`<div class="tbl-w"><table class="stack"><thead><tr><th>Quiz</th><th>Topic</th><th class="num">Questions</th><th class="num">Best score</th><th></th></tr></thead><tbody>
-      ${quizzes.map(q=>{const left=q.attemptsAllowed?q.attemptsAllowed-q.attemptsUsed:null;const can=left===null||left>0;
-        return `<tr><td data-l="Quiz"><b>${esc(q.title)}</b>${q.attemptsAllowed?`<div class="small muted">${q.attemptsUsed}/${q.attemptsAllowed} attempts used</div>`:''}</td><td data-l="Topic">${esc(q.topic)}. ${esc(topicName(S.user.level,q.topic))}</td><td class="num" data-l="Questions">${q.count}</td>
-        <td class="num" data-l="Best score">${q.best===null?'<span class="badge b-grey">Not taken</span>':`<span class="badge ${pct(q.best,q.total)>=70?'b-green':pct(q.best,q.total)>=50?'b-amber':'b-red'}">${q.best}/${q.total} · ${pct(q.best,q.total)}%</span>`}</td>
-        <td data-l=""><div class="actions">${q.lastAttemptId?`<a class="btn btn-g btn-sm" href="#/result/${encodeURIComponent(q.lastAttemptId)}">Review</a>`:''}${can?`<a class="btn ${q.attemptsUsed?'btn-g':'btn-o'} btn-sm" href="#/quiz/${encodeURIComponent(q.id)}">${q.attemptsUsed?'Try again':'Start'}</a>`:''}</div></td></tr>`}).join('')}</tbody></table></div>`:'<div class="card empty"><b>No quizzes yet</b>Quizzes from Sir Inqilab will appear here.</div>');
-  }catch(e){m.innerHTML=head('Quizzes')+`<div class="err">${esc(e.message)}</div>`}
-}
-async function sQuiz(id){
-  const m=main();m.innerHTML=loading;
-  try{
-    const {quiz}=await api('quizStart',{id});document.title=quiz.title+' · Quiz';
-    const ans=new Array(quiz.questions.length).fill(null);
-    m.innerHTML=`<p class="small" style="margin-bottom:10px"><a href="#/quizzes">← All quizzes</a></p>`+head(esc(quiz.title),`Topic ${esc(quiz.topic)} · ${quiz.questions.length} questions${quiz.attemptsAllowed?` · attempt ${quiz.attemptsUsed+1} of ${quiz.attemptsAllowed}`:''}`)+
-      quiz.questions.map((q,i)=>`<div class="qcard"><div class="qn">Question ${i+1} of ${quiz.questions.length}</div><div class="qt">${esc(q.q)}</div>${q.code?`<pre>${esc(q.code)}</pre>`:''}
-        ${q.options.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="l">${'ABCDEFGH'[j]}</span><span>${esc(o)}</span></button>`).join('')}</div>`).join('')+
-      `<div class="sticky-sub"><span class="muted" id="cnt">0 of ${quiz.questions.length} answered</span><button class="btn btn-o" id="sub">Submit answers</button></div>`;
-    $$('.opt',m).forEach(b=>b.onclick=()=>{const q=+b.dataset.q;ans[q]=+b.dataset.o;$$(`.opt[data-q="${q}"]`,m).forEach(x=>x.classList.toggle('sel',x===b));$('#cnt').textContent=ans.filter(a=>a!==null).length+' of '+ans.length+' answered'});
-    $('#sub').onclick=async()=>{const left=ans.filter(a=>a===null).length;
-      if(left&&!(await ask('Submit now?',`You have ${left} unanswered question${left>1?'s':''}. Unanswered questions get no marks.`,'Submit anyway',false)))return;
-      busy($('#sub'),async()=>{const r=await api('quizSubmit',{id,answers:ans});renderResult(r.result,true)})};
-  }catch(e){m.innerHTML=`<p class="small" style="margin-bottom:10px"><a href="#/quizzes">← All quizzes</a></p><div class="err">${esc(e.message)}</div>`}
-}
-async function sResult(attemptId){const m=main();m.innerHTML=loading;try{const r=await api('quizReview',{attemptId});renderResult(r.result,false)}catch(e){m.innerHTML=`<div class="err">${esc(e.message)}</div>`}}
-function renderResult(r,fresh){
-  const m=main();const p=pct(r.score,r.total);const col=p>=70?'var(--green)':p>=50?'#e0a000':'var(--red)';
-  document.title='Result · '+r.title;window.scrollTo(0,0);
-  m.innerHTML=`<p class="small" style="margin-bottom:10px"><a href="#/quizzes">← All quizzes</a></p>
-   <div class="card" style="margin-bottom:16px"><div class="score"><div class="ring" style="background:conic-gradient(${col} ${p*3.6}deg,#e8ecf3 0)"><div>${p}%</div></div>
-    <div><h1>${esc(r.title)}</h1><p style="font-size:1.1rem;margin-top:4px">You scored <b>${r.score} out of ${r.total}</b>. ${p>=90?'Outstanding! 🌟':p>=70?'Great work! 👏':p>=50?'Good effort. Review the explanations below.':'Keep practising. Read the explanations carefully.'}</p></div></div></div>`+
-   r.questions.map((q,i)=>{const ok=q.chosen===q.answer;return `<div class="qcard"><div class="spread"><div class="qn">Question ${i+1}</div><span class="badge ${ok?'b-green':'b-red'}">${ok?'Correct':q.chosen===null?'Not answered':'Incorrect'}</span></div><div class="qt">${esc(q.q)}</div>${q.code?`<pre>${esc(q.code)}</pre>`:''}
-     ${q.options.map((o,j)=>`<button class="opt ${j===q.answer?'right':j===q.chosen?'wrong':''}" disabled><span class="l">${'ABCDEFGH'[j]}</span><span>${esc(o)}</span>${j===q.answer?'<span style="margin-left:auto" class="badge b-green">Answer</span>':j===q.chosen?'<span style="margin-left:auto" class="badge b-red">Your answer</span>':''}</button>`).join('')}
-     ${q.explanation?`<div class="expl"><b>Explanation:</b> ${esc(q.explanation)}</div>`:''}</div>`}).join('')+
-   `<div class="row" style="margin-top:10px"><a class="btn btn-n" href="#/quizzes">Back to quizzes</a></div>`;
-}
-
-/* ============ STUDENT: homework ============ */
-async function sHomework(){
-  document.title='Homework · Student Portal';
-  const m=main();m.innerHTML=head('Homework','Submit your work here and see your marks and feedback.')+loading;
-  try{
-    const {homework}=await api('homework');
-    m.innerHTML=head('Homework','Submit your work here and see your marks and feedback.')+(homework.length?homework.map(h=>{const s=h.submission;
-      const st=s?(s.markedAt?`<span class="badge b-green">Marked · ${esc(s.marks)}${h.maxMarks?' / '+esc(h.maxMarks):''}</span>`:`<span class="badge b-navy">Submitted ${fmtDT(s.at)}</span>${s.late?' <span class="badge b-amber">Late</span>':''}`):dueLabel(h.due);
-      return `<div class="card" id="h-${esc(h.id)}"><div class="spread"><h2>${esc(h.title)}</h2><div class="row">${st}</div></div>
-        ${h.due?`<p class="small muted" style="margin-top:4px">Due ${fmtDT(h.due)}${h.maxMarks?' · '+esc(h.maxMarks)+' marks':''}</p>`:''}
-        ${h.instructions?`<div class="prose" style="margin-top:12px">${md(h.instructions)}</div>`:''}
-        ${safeUrl(h.attachUrl)?`<p style="margin-top:8px"><a class="btn btn-g btn-sm" href="${esc(safeUrl(h.attachUrl))}" target="_blank" rel="noopener">📎 Open worksheet ↗</a></p>`:''}
-        ${s&&s.markedAt?`<div class="expl" style="margin-top:14px;border-color:var(--green);background:var(--green-t)"><b>Marks: ${esc(s.marks)}${h.maxMarks?' / '+esc(h.maxMarks):''}</b>${s.feedback?`<div style="margin-top:4px;white-space:pre-wrap">${esc(s.feedback)}</div>`:''}</div>`:''}
-        ${s?`<div class="small muted" style="margin-top:12px">Your submission: ${s.fileName?'📄 '+esc(s.fileName):''}${s.fileName&&s.text?' + ':''}${s.text?'typed answer':''}</div>`:''}
-        ${!s||!s.markedAt?`<div style="margin-top:14px"><button class="btn ${s?'btn-g':'btn-o'}" data-sub="${esc(h.id)}">${s?'Change my submission':'Submit homework'}</button></div>`:''}</div>`}).join(''):'<div class="card empty"><b>No homework yet</b>When Sir Inqilab sets homework it will appear here.</div>');
-    $$('[data-sub]',m).forEach(b=>b.onclick=()=>hwSubmitForm(homework.find(h=>h.id===b.dataset.sub)));
-  }catch(e){m.innerHTML=head('Homework')+`<div class="err">${esc(e.message)}</div>`}
-}
-function hwSubmitForm(h){
-  const s=h.submission;
-  const md_=modal('Submit: '+h.title,`<p class="small muted" style="margin-bottom:14px">Upload a photo, PDF or Word file of your work (max 10 MB), and/or type your answer.${s?' Submitting again replaces your previous submission.':''}</p>
-    <div class="fld"><label class="f" for="hf">File</label><input class="in" type="file" id="hf" accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.py,.zip"></div>
-    <div class="fld"><label class="f" for="ht">Typed answer (optional)</label><textarea class="in" id="ht" placeholder="Type your answer or a note for Sir…">${esc(s?s.text:'')}</textarea></div>`,
-    {footer:`<button class="btn btn-g" data-close>Cancel</button><button class="btn btn-o" id="hs">Submit</button>`});
-  $('#hs',md_).onclick=()=>busy($('#hs'),async()=>{
-    const f=$('#hf').files[0];const text=$('#ht').value.trim();let file=null;
-    if(f){if(f.size>10*1024*1024)throw new Error('That file is bigger than 10 MB. Please make it smaller (e.g. a lower-quality photo or a compressed PDF).');
-      const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(new Error('Could not read the file.'));r.readAsDataURL(f)});
-      file={name:f.name,mime:f.type||'application/octet-stream',data}}
-    if(!file&&!text)throw new Error('Please choose a file or type your answer.');
-    await api('homeworkSubmit',{hwId:h.id,text,file});closeModal();toast('Homework submitted ✓');sHomework()});
-}
-
-/* ============ account ============ */
-function sAccount(){
-  document.title='Account · Student Portal';const u=S.user;
-  main().innerHTML=head('My account')+`${u.mustChange?'<div class="note"><b>Welcome!</b> Please choose your own password before you continue.</div>':''}
-   <div class="two"><div class="card"><h2 style="margin-bottom:14px">Change password</h2><form id="cp">
-     <div class="fld"><label class="f" for="op">Current password</label><input class="in" type="password" id="op" autocomplete="current-password" required></div>
-     <div class="fld"><label class="f" for="np">New password (at least 6 characters)</label><input class="in" type="password" id="np" autocomplete="new-password" minlength="6" required></div>
-     <div class="fld"><label class="f" for="np2">Type the new password again</label><input class="in" type="password" id="np2" autocomplete="new-password" minlength="6" required></div>
-     <button class="btn btn-o" id="cpb">Save new password</button></form></div>
-    <div class="card"><h2 style="margin-bottom:10px">My details</h2><div class="list-i"><b style="width:90px">Name</b>${esc(u.name)}</div><div class="list-i"><b style="width:90px">Username</b><span class="mono">${esc(u.username)}</span></div>
-      ${u.role==='student'?`<div class="list-i"><b style="width:90px">Course</b>${esc(LEVELS[u.level]||u.level)}</div>${u.batch?`<div class="list-i"><b style="width:90px">Batch</b>${esc(u.batch)}</div>`:''}`:'<div class="list-i"><b style="width:90px">Role</b>Teacher</div>'}
-      <p class="small muted" style="margin-top:10px">To change your name or course, ask Sir Inqilab.</p></div></div>`;
-  $('#cp').onsubmit=e=>{e.preventDefault();busy($('#cpb'),async()=>{
-    if($('#np').value!==$('#np2').value)throw new Error('The two new passwords do not match.');
-    await api('changePassword',{oldPassword:$('#op').value,newPassword:$('#np').value});
-    S.user.mustChange=false;toast('Password changed ✓');go(u.role==='teacher'?'#/admin/home':'#/home')})};
-}
-
-/* =====================================================================
-   TEACHER ADMIN
-   ===================================================================== */
-const lvlSelect=(id,val,withAll)=>`<select class="in" id="${id}">${withAll?`<option value="ALL"${val==='ALL'?' selected':''}>All levels</option>`:''}${Object.keys(LEVELS).map(k=>`<option value="${k}"${k===val?' selected':''}>${LEVELS[k]}</option>`).join('')}</select>`;
-const topicOptions=(lv,val)=>Object.keys(TOPICS[lv]||{}).map(t=>`<option value="${t}"${String(t)===String(val)?' selected':''}>${t}. ${esc(TOPICS[lv][t])}</option>`).join('');
-let usersCache=null;
-async function batches(){try{usersCache=usersCache||(await api('users')).users}catch(e){usersCache=[]}return [...new Set(usersCache.filter(u=>u.batch).map(u=>u.batch))].sort()}
-const batchList=b=>`<datalist id="bl">${b.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
-
-/* ---- dashboard ---- */
-async function aHome(){
-  document.title='Dashboard · Teacher admin';
-  const m=main();m.innerHTML=head('Dashboard','Welcome back, Sir.')+loading;
-  try{const d=await api('adminDashboard');const s=d.stats;
-    m.innerHTML=head('Dashboard','Welcome back, Sir.',`<a class="btn btn-o" href="#/admin/students">+ Add students</a>`)+`
-     <div class="tiles"><div class="tile hl"><b>${s.students}</b><span>Active students (O ${s.byLevel.OL} · AS ${s.byLevel.AS} · A2 ${s.byLevel.A2})</span></div>
-      <div class="tile"><b>${s.toMark}</b><span>Homework to mark</span></div><div class="tile"><b>${s.activeWeek}</b><span>Students active this week</span></div><div class="tile"><b>${s.attemptsWeek}</b><span>Quiz attempts this week</span></div></div>
-     <div class="two"><div class="card"><div class="spread" style="margin-bottom:6px"><h2>Waiting to be marked</h2><a class="small" href="#/admin/homework">All homework →</a></div>
-       ${d.toMark.length?d.toMark.map(t=>`<div class="list-i"><div style="flex:1"><b>${esc(t.student)}</b> · ${esc(t.hwTitle||'')}<div class="small muted">${esc(LEVELS[t.level]||'')} · submitted ${ago(t.at)}${t.late?' · <span class="badge b-amber">Late</span>':''}</div></div><a class="btn btn-g btn-sm" href="#/admin/hw/${encodeURIComponent(t.hwId)}">Mark</a></div>`).join(''):'<p class="muted small">Nothing to mark right now. 🎉</p>'}</div>
-      <div class="card"><h2 style="margin-bottom:10px">Quick actions</h2><div class="cards">
-        <a class="btn btn-g" href="#/admin/lessons">📚 Add a lesson</a><a class="btn btn-g" href="#/admin/quiz/new">🧠 Create a quiz</a><a class="btn btn-g" href="#/admin/homework">📝 Set homework</a><a class="btn btn-g" href="#/admin/announcements">📢 Post an announcement</a><a class="btn btn-g" href="#/admin/report">📈 See progress report</a><a class="btn btn-g" href="#/admin/import">📦 Import ready-made lessons &amp; quizzes</a></div>
-        <p class="small muted" style="margin-top:14px">${s.lessons} lessons · ${s.quizzes} quizzes · ${s.homework} homework tasks</p></div></div>`;
-  }catch(e){m.innerHTML=head('Dashboard')+`<div class="err">${esc(e.message)}</div>`}
-}
-
-/* ---- students ---- */
-async function aStudents(){
-  document.title='Students · Teacher admin';
-  const m=main();m.innerHTML=head('Students')+loading;
-  try{usersCache=(await api('users')).users;
-    const draw=()=>{const q=($('#sq')?.value||'').toLowerCase(),lv=$('#sl')?.value||'',bt=$('#sb')?.value||'';
-      const list=usersCache.filter(u=>u.role==='student'&&(!lv||u.level===lv)&&(!bt||u.batch===bt)&&(!q||(u.name+' '+u.username).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
-      $('#st').innerHTML=list.length?`<div class="tbl-w"><table class="stack"><thead><tr><th>Name</th><th>Username</th><th>Course</th><th>Batch</th><th>Last login</th><th></th></tr></thead><tbody>${list.map(u=>`<tr>
-        <td data-l="Name"><b>${esc(u.name)}</b>${u.active?'':' <span class="badge b-grey">Inactive</span>'}${u.mustChange?' <span class="badge b-amber">New</span>':''}</td><td data-l="Username" class="mono">${esc(u.username)}</td><td data-l="Course">${esc(LEVELS[u.level]||u.level)}</td><td data-l="Batch">${esc(u.batch||'–')}</td><td data-l="Last login">${ago(u.lastLogin)}</td>
-        <td data-l=""><div class="actions"><button class="btn btn-g btn-sm" data-e="${esc(u.id)}">Edit</button><button class="btn btn-g btn-sm" data-p="${esc(u.id)}">Reset password</button></div></td></tr>`).join('')}</tbody></table></div>
-        <p class="small muted" style="margin-top:8px">${list.length} student${list.length===1?'':'s'}</p>`:'<div class="card empty"><b>No students found</b>Add students with the buttons above.</div>';
-      $$('[data-e]',m).forEach(b=>b.onclick=()=>studentForm(usersCache.find(u=>u.id===b.dataset.e)));
-      $$('[data-p]',m).forEach(b=>b.onclick=async()=>{const u=usersCache.find(x=>x.id===b.dataset.p);if(!(await ask('Reset password?',`A new password will be created for ${u.name}. Their old password will stop working.`,'Reset password',false)))return;
-        busy(b,async()=>{const r=await api('userResetPassword',{id:u.id});showCreds(r.created,'New password')})});
+  let ytId2 = function(u) {
+    const m = String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }, driveId2 = function(u) {
+    const m = String(u).match(/(?:\/d\/|id=)([A-Za-z0-9_-]{20,})/);
+    return m ? m[1] : null;
+  }, safeUrl2 = function(u) {
+    u = String(u || "").trim();
+    return /^https?:\/\//i.test(u) ? u : "";
+  }, md2 = function(src) {
+    const parts = String(src || "").split(/```/);
+    return parts.map((p, i) => {
+      if (i % 2) return "<pre>" + esc(p.replace(/^\w*\n/, "")) + "</pre>";
+      return p.split(/\n{2,}/).map((b) => {
+        b = b.trim();
+        if (!b) return "";
+        const inl = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+        if (/^###\s/.test(b)) return "<h3>" + inl(b.replace(/^###\s/, "")) + "</h3>";
+        if (b.split("\n").every((l) => /^\s*[-*]\s/.test(l))) return "<ul>" + b.split("\n").map((l) => "<li>" + inl(l.replace(/^\s*[-*]\s/, "")) + "</li>").join("") + "</ul>";
+        if (b.split("\n").every((l) => /^\s*\d+[.)]\s/.test(l))) return "<ol>" + b.split("\n").map((l) => "<li>" + inl(l.replace(/^\s*\d+[.)]\s/, "")) + "</li>").join("") + "</ol>";
+        return "<p>" + inl(b).replace(/\n/g, "<br>") + "</p>";
+      }).join("");
+    }).join("");
+  }, toast2 = function(msg, err) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.className = "toast" + (err ? " e" : "");
+    t.hidden = false;
+    clearTimeout(toastT);
+    toastT = setTimeout(() => t.hidden = true, err ? 5e3 : 2600);
+  }, modal2 = function(title, body, { wide = false, footer = "" } = {}) {
+    const r = $("#modal-root");
+    r.innerHTML = '<div class="modal" role="dialog" aria-modal="true"><div class="mbox'.concat(wide ? " wide" : "", '"><div class="mh"><h2>').concat(esc(title), '</h2><button aria-label="Close" data-close>✕</button></div><div class="mb">').concat(body, "</div>").concat(footer ? '<div class="mf">'.concat(footer, "</div>") : "", "</div></div>");
+    const m = r.firstChild;
+    m.addEventListener("click", (e) => {
+      if (e.target === m || e.target.closest("[data-close]")) closeModal2();
+    });
+    document.body.style.overflow = "hidden";
+    const f = $("input:not([type=checkbox]):not([type=file]),textarea,select", m);
+    if (f && !matchMedia("(pointer:coarse)").matches) requestAnimationFrame(() => {
+      if (!m.contains(document.activeElement) || document.activeElement === m) f.focus();
+    });
+    return m;
+  }, closeModal2 = function() {
+    $("#modal-root").innerHTML = "";
+    document.body.style.overflow = "";
+  }, ask2 = function(title, text, okLabel = "Delete", danger = true) {
+    return new Promise((res) => {
+      const m = modal2(title, "<p>".concat(esc(text), "</p>"), { footer: '<button class="btn btn-g" data-close>Cancel</button><button class="btn '.concat(danger ? "btn-r" : "btn-n", '" id="askok">').concat(esc(okLabel), "</button>") });
+      $("#askok", m).onclick = () => {
+        closeModal2();
+        res(true);
+      };
+      m.addEventListener("click", (e) => {
+        if (e.target.closest("[data-close]") || e.target === m) res(false);
+      });
+    });
+  }, showCreds2 = function(list, title = "Login details") {
+    const txt = list.map((c) => "".concat(c.name, "	").concat(c.username, "	").concat(c.password)).join("\n");
+    const m = modal2(
+      title,
+      '<p class="small muted" style="margin-bottom:10px">Give each student their username and password. They will be asked to choose their own password the first time they log in. <b>These passwords are shown only now</b>, so copy them before closing.</p>\n   <div class="tbl-w" style="max-height:320px;overflow:auto"><table><thead><tr><th>Name</th><th>Username</th><th>Password</th></tr></thead><tbody>'.concat(list.map((c) => "<tr><td>".concat(esc(c.name), '</td><td class="mono">').concat(esc(c.username), '</td><td class="mono"><b>').concat(esc(c.password), "</b></td></tr>")).join(""), '</tbody></table></div><p class="small muted" style="margin-top:10px">Login page: <b>').concat(esc(location.origin + location.pathname), "</b></p>"),
+      { wide: true, footer: '<button class="btn btn-g" id="cpy">Copy all</button><button class="btn btn-n" data-close>Done</button>' }
+    );
+    $("#cpy", m).onclick = async () => {
+      try {
+        await navigator.clipboard.writeText("Name	Username	Password\n" + txt + "\n\nLogin: " + location.origin + location.pathname);
+        toast2("Copied");
+      } catch (e) {
+        toast2("Select the text and copy it manually", true);
+      }
     };
-    const bs=[...new Set(usersCache.filter(u=>u.batch).map(u=>u.batch))].sort();
-    m.innerHTML=head('Students',`${usersCache.filter(u=>u.role==='student'&&u.active).length} active students`,`<button class="btn btn-g" id="bulk">Add many</button><button class="btn btn-o" id="add1">+ Add student</button>`)+
-      `<div class="filters"><input class="in" id="sq" placeholder="Search name or username" style="flex:1;min-width:200px"><select class="in" id="sl"><option value="">All courses</option>${Object.keys(LEVELS).map(k=>`<option value="${k}">${LEVELS[k]}</option>`).join('')}</select><select class="in" id="sb"><option value="">All batches</option>${bs.map(b=>`<option>${esc(b)}</option>`).join('')}</select></div><div id="st"></div>`;
-    ['sq','sl','sb'].forEach(i=>$('#'+i).oninput=draw);draw();
-    $('#add1').onclick=()=>studentForm(null);$('#bulk').onclick=bulkForm;
-  }catch(e){m.innerHTML=head('Students')+`<div class="err">${esc(e.message)}</div>`}
-}
-async function studentForm(u){
-  const bs=await batches();const isNew=!u;u=u||{name:'',level:'OL',batch:'',username:'',active:true};
-  const md_=modal(isNew?'Add a student':'Edit student',`${batchList(bs)}
-   <div class="fld"><label class="f" for="fn">Full name</label><input class="in" id="fn" value="${esc(u.name)}" required></div>
-   <div class="grid2"><div class="fld"><label class="f" for="fl">Course</label>${lvlSelect('fl',u.level)}</div><div class="fld"><label class="f" for="fb">Batch / class (optional)</label><input class="in" id="fb" list="bl" value="${esc(u.batch)}" placeholder="e.g. AS26 HFS"></div></div>
-   <div class="grid2"><div class="fld"><label class="f" for="fu">Username ${isNew?'(leave empty to create one)':''}</label><input class="in mono" id="fu" value="${esc(u.username)}" autocapitalize="none"></div>
-   ${isNew?`<div class="fld"><label class="f" for="fp">Password (leave empty to create one)</label><input class="in mono" id="fp"></div>`:`<div class="fld"><label class="check"><input type="checkbox" id="fa"${u.active?' checked':''}> Account active</label><p class="small muted">Untick to stop this student logging in (their work is kept).</p></div>`}</div>`,
-   {footer:`${isNew?'':'<button class="btn btn-r" id="fdel" style="margin-right:auto">Delete student</button>'}<button class="btn btn-g" data-close>Cancel</button><button class="btn btn-o" id="fs">${isNew?'Add student':'Save'}</button>`});
-  $('#fs',md_).onclick=()=>busy($('#fs'),async()=>{
-    const item={id:isNew?undefined:u.id,name:$('#fn').value,level:$('#fl').value,batch:$('#fb').value,username:$('#fu').value,password:isNew?$('#fp').value:undefined,active:isNew?true:$('#fa').checked};
-    const r=await api('userSave',{item});usersCache=null;closeModal();await aStudents();if(r.created)showCreds(r.created,'Student added');else toast('Saved ✓')});
-  if(!isNew)$('#fdel',md_).onclick=async()=>{if(!(await ask('Delete '+u.name+'?','This permanently deletes the student and all their quiz attempts, progress and homework submissions. To keep their work, untick "Account active" instead.')))return;
-    try{await api('userDelete',{id:u.id});usersCache=null;toast('Student deleted');aStudents()}catch(e){toast(e.message,true)}};
-}
-async function bulkForm(){
-  const bs=await batches();
-  const md_=modal('Add many students',`${batchList(bs)}<p class="small muted" style="margin-bottom:12px">Paste one student per line. You can paste straight from Excel or Google Sheets: <b>Name</b>, then optionally <b>Course</b> (OL, AS or A2) and <b>Batch</b>, separated by commas or tabs.</p>
-    <div class="creds" style="margin-bottom:14px">Ali Khan, AS, AS26 HFS\nSara Ahmed, AS, AS26 HFS\nZaid Iqbal</div>
-    <div class="grid2"><div class="fld"><label class="f" for="bl1">Default course</label>${lvlSelect('bl1','OL')}</div><div class="fld"><label class="f" for="bb1">Default batch (optional)</label><input class="in" id="bb1" list="bl"></div></div>
-    <div class="fld"><label class="f" for="bt">Students</label><textarea class="in" id="bt" style="min-height:180px" placeholder="One student per line"></textarea></div>`,
-    {wide:true,footer:`<button class="btn btn-g" data-close>Cancel</button><button class="btn btn-o" id="bs">Create accounts</button>`});
-  $('#bs',md_).onclick=()=>busy($('#bs'),async()=>{const r=await api('userBulkAdd',{text:$('#bt').value,level:$('#bl1').value,batch:$('#bb1').value});usersCache=null;closeModal();await aStudents();showCreds(r.created,r.created.length+' students added')});
-}
-
-/* ---- lessons ---- */
-let lessonLevel='OL';
-async function aLessons(){
-  document.title='Lessons · Teacher admin';
-  const m=main();m.innerHTML=head('Lessons')+loading;
-  try{const {lessons}=await api('lessonsAll');
-    const draw=()=>{const ls=lessons.filter(l=>l.level===lessonLevel);const by={};ls.forEach(l=>(by[l.topic]=by[l.topic]||[]).push(l));
-      $('#ll').innerHTML=Object.keys(TOPICS[lessonLevel]).map(t=>`<details class="topic"${by[t]?' open':''}><summary><div class="tnum">${t}</div><div><h3>${esc(TOPICS[lessonLevel][t])}</h3><div class="small muted">${(by[t]||[]).length} lesson${(by[t]||[]).length===1?'':'s'}</div></div><button class="btn btn-g btn-sm" data-n="${t}">+ Add</button><span class="chev">›</span></summary>
-        ${(by[t]||[]).map(l=>`<div class="lesson"><span class="ltype">${(LTYPES[l.type]||LTYPES.link)[0]}</span><div style="flex:1"><b>${esc(l.title)}</b> ${l.published==='TRUE'?'':'<span class="badge b-grey">Hidden</span>'}<div class="small muted">${(LTYPES[l.type]||LTYPES.link)[1]}${l.order?' · order '+esc(l.order):''}</div></div><button class="btn btn-g btn-sm" data-e="${esc(l.id)}">Edit</button></div>`).join('')}
-        ${(by[t]||[]).length?'':'<div class="lesson small muted">No lessons in this topic yet.</div>'}</details>`).join('');
-      $$('[data-e]',m).forEach(b=>b.onclick=()=>lessonForm(lessons.find(l=>l.id===b.dataset.e)));
-      $$('[data-n]',m).forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();lessonForm({level:lessonLevel,topic:b.dataset.n})});
-      $$('.seg button',m).forEach(b=>b.classList.toggle('on',b.dataset.l===lessonLevel));};
-    m.innerHTML=head('Lessons','Add notes, videos, Drive files and links for each syllabus topic.',`<button class="btn btn-o" id="nl">+ New lesson</button>`)+
-      `<div class="seg" style="margin-bottom:16px">${Object.keys(LEVELS).map(k=>`<button data-l="${k}">${LEVELS[k]}</button>`).join('')}</div><div id="ll"></div>`;
-    $$('.seg button',m).forEach(b=>b.onclick=()=>{lessonLevel=b.dataset.l;draw()});
-    $('#nl').onclick=()=>lessonForm({level:lessonLevel});draw();
-  }catch(e){m.innerHTML=head('Lessons')+`<div class="err">${esc(e.message)}</div>`}
-}
-function lessonForm(l){
-  const isNew=!l.id;l=Object.assign({level:'OL',topic:'',title:'',type:'video',url:'',body:'',order:'',published:'TRUE'},l);
-  const md_=modal(isNew?'New lesson':'Edit lesson',`
-   <div class="grid2"><div class="fld"><label class="f" for="ll1">Course</label>${lvlSelect('ll1',l.level)}</div><div class="fld"><label class="f" for="lt">Topic</label><select class="in" id="lt">${topicOptions(l.level,l.topic)}</select></div></div>
-   <div class="fld"><label class="f" for="ln">Lesson title</label><input class="in" id="ln" value="${esc(l.title)}" placeholder="e.g. 1.1 Binary and hexadecimal"></div>
-   <div class="grid2"><div class="fld"><label class="f" for="ly">Type</label><select class="in" id="ly">${Object.keys(LTYPES).map(k=>`<option value="${k}"${k===l.type?' selected':''}>${LTYPES[k][0]} ${LTYPES[k][1]}</option>`).join('')}</select></div><div class="fld"><label class="f" for="lo">Order in topic (optional)</label><input class="in" id="lo" type="number" value="${esc(l.order)}"></div></div>
-   <div class="fld" id="urlf"><label class="f" for="lu" id="lul">Link</label><input class="in" id="lu" value="${esc(l.url)}" placeholder="https://"><p class="small muted" id="luh" style="margin-top:4px"></p></div>
-   <div class="fld"><label class="f" for="lb">Notes / description (optional)</label><textarea class="in" id="lb" placeholder="Write notes here. Tips: **bold**, \`code\`, lines starting with - make a list, \`\`\` for code blocks.">${esc(l.body)}</textarea></div>
-   <label class="check"><input type="checkbox" id="lp"${l.published==='TRUE'?' checked':''}> Visible to students</label>`,
-   {wide:true,footer:`${isNew?'':'<button class="btn btn-r" id="ldel" style="margin-right:auto">Delete</button>'}<button class="btn btn-g" data-close>Cancel</button><button class="btn btn-o" id="ls">Save lesson</button>`});
-  const hints={video:['YouTube link','Paste the YouTube video link, e.g. https://youtu.be/…'],drive:['Google Drive file link','Open the file in Drive → Share → "Anyone with the link" → Copy link. It will show inside the lesson.'],pdf:['PDF or file link','Any link to a PDF or document. Students open it in a new tab.'],link:['Web link','Any website address.'],note:['Link (optional)','Notes lessons just show the text below. A link is optional.']};
-  const upd=()=>{const t=$('#ly').value;$('#lul').textContent=hints[t][0];$('#luh').textContent=hints[t][1]};upd();$('#ly').onchange=upd;
-  $('#ll1').onchange=()=>{$('#lt').innerHTML=topicOptions($('#ll1').value)};
-  $('#ls',md_).onclick=()=>busy($('#ls'),async()=>{const item={id:l.id,level:$('#ll1').value,topic:$('#lt').value,title:$('#ln').value.trim(),type:$('#ly').value,url:$('#lu').value.trim(),body:$('#lb').value,order:$('#lo').value,published:$('#lp').checked};
-    if(item.type==='video'&&!ytId(item.url))throw new Error('Please paste a valid YouTube link.');
-    if(item.type==='drive'&&!driveId(item.url))throw new Error('Please paste a Google Drive file link (it contains /d/…).');
-    if(['pdf','link'].includes(item.type)&&!safeUrl(item.url))throw new Error('Please paste a link starting with https://');
-    await api('lessonSave',{item});lessonLevel=item.level;closeModal();toast('Lesson saved ✓');aLessons()});
-  if(!isNew)$('#ldel',md_).onclick=async()=>{if(!(await ask('Delete this lesson?','"'+l.title+'" will be removed, along with students\' "done" ticks for it.')))return;try{await api('lessonDelete',{id:l.id});toast('Lesson deleted');aLessons()}catch(e){toast(e.message,true)}};
-}
-
-/* ---- quizzes ---- */
-async function aQuizzes(){
-  document.title='Quizzes · Teacher admin';
-  const m=main();m.innerHTML=head('Quizzes')+loading;
-  try{const {quizzes}=await api('quizzesAll');
-    quizzes.sort((a,b)=>String(b.created).localeCompare(String(a.created)));
-    m.innerHTML=head('Quizzes','Multiple-choice quizzes are marked automatically.',`<a class="btn btn-o" href="#/admin/quiz/new">+ New quiz</a>`)+(quizzes.length?`<div class="tbl-w"><table class="stack"><thead><tr><th>Quiz</th><th>Course · topic</th><th class="num">Questions</th><th>Status</th><th></th></tr></thead><tbody>
-      ${quizzes.map(q=>`<tr><td data-l="Quiz"><b>${esc(q.title)}</b>${q.batch?`<div class="small muted">Batch: ${esc(q.batch)}</div>`:''}</td><td data-l="Course">${esc(LEVELS[q.level]||q.level)} · ${esc(q.topic)}</td><td class="num" data-l="Questions">${q.questions.length}</td>
-      <td data-l="Status">${q.published==='TRUE'?'<span class="badge b-green">Visible</span>':'<span class="badge b-grey">Hidden</span>'}</td>
-      <td data-l=""><div class="actions"><a class="btn btn-g btn-sm" href="#/admin/results/${encodeURIComponent(q.id)}">Results</a><a class="btn btn-g btn-sm" href="#/admin/quiz/${encodeURIComponent(q.id)}">Edit</a></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="card empty"><b>No quizzes yet</b>Create your first quiz. You can type questions or paste them in one go.</div>');
-  }catch(e){m.innerHTML=head('Quizzes')+`<div class="err">${esc(e.message)}</div>`}
-}
-async function aQuizEdit(id){
-  const m=main();m.innerHTML=loading;
-  let q={level:'OL',topic:'1',title:'',batch:'',attempts:'0',published:'FALSE',questions:[{q:'',code:'',options:['','','',''],answer:null,explanation:''}]};
-  try{const bs=await batches();
-    if(id&&id!=='new'){const all=(await api('quizzesAll')).quizzes;const f=all.find(x=>x.id===id);if(!f){m.innerHTML='<div class="err">Quiz not found.</div>';return}q=JSON.parse(JSON.stringify(f))}
-    document.title=(q.id?'Edit quiz':'New quiz')+' · Teacher admin';
-    m.innerHTML=`<p class="small" style="margin-bottom:10px"><a href="#/admin/quizzes">← All quizzes</a></p>`+head(q.id?'Edit quiz':'New quiz','Tick the correct answer for each question with the green circle.',`<button class="btn btn-g" id="paste">Paste questions</button>`)+
-    `${batchList(bs)}<div class="card" style="margin-bottom:16px"><div class="fld"><label class="f" for="qt">Quiz title</label><input class="in" id="qt" value="${esc(q.title)}" placeholder="e.g. Topic 1 · Number systems"></div>
-      <div class="grid3"><div class="fld"><label class="f" for="ql">Course</label>${lvlSelect('ql',q.level)}</div><div class="fld"><label class="f" for="qp">Topic</label><select class="in" id="qp">${topicOptions(q.level,q.topic)}</select></div><div class="fld"><label class="f" for="qb">Only for batch (optional)</label><input class="in" id="qb" list="bl" value="${esc(q.batch)}" placeholder="All batches"></div></div>
-      <div class="grid2"><div class="fld"><label class="f" for="qa">Attempts allowed</label><select class="in" id="qa">${[['0','Unlimited'],['1','1 attempt'],['2','2 attempts'],['3','3 attempts']].map(o=>`<option value="${o[0]}"${String(q.attempts||'0')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div><div class="fld"><label class="check" style="margin-top:28px"><input type="checkbox" id="qv"${q.published==='TRUE'?' checked':''}> Visible to students</label></div></div></div>
-    <div id="qs"></div><button class="btn btn-g" id="addq" style="width:100%">+ Add question</button>
-    <div class="sticky-sub">${q.id?'<button class="btn btn-r" id="qdel">Delete quiz</button>':'<span></span>'}<button class="btn btn-o" id="qsave">Save quiz</button></div>`;
-    $('#ql').onchange=()=>{$('#qp').innerHTML=topicOptions($('#ql').value)};
-    const read=()=>{q.questions=$$('.qb',m).map(b=>({q:$('.qq',b).value,code:$('.qc',b).value,options:$$('.oo',b).map(i=>i.value),answer:(()=>{const r=$$('input[type=radio]',b).findIndex(x=>x.checked);return r<0?null:r})(),explanation:$('.qe',b).value}))};
-    const draw=()=>{$('#qs').innerHTML=q.questions.map((x,i)=>`<div class="qb"><div class="spread"><b style="color:var(--navy)">Question ${i+1}</b><button class="btn btn-g btn-sm" data-rq="${i}">Remove</button></div>
-      <textarea class="in qq" style="min-height:70px;margin-top:8px" placeholder="Type the question">${esc(x.q)}</textarea>
-      <details ${x.code?'open':''} style="margin-top:8px"><summary class="small" style="cursor:pointer;color:var(--orange-d);font-weight:700">+ Add code / pseudocode (optional)</summary><textarea class="in qc mono" style="min-height:80px;margin-top:6px;font-size:14px" placeholder="DECLARE Count : INTEGER">${esc(x.code||'')}</textarea></details>
-      <div class="opts">${x.options.map((o,j)=>`<div class="orow"><label title="Correct answer"><input type="radio" name="r${i}"${x.answer===j?' checked':''}></label><input class="in oo" value="${esc(o)}" placeholder="Option ${'ABCDEFGH'[j]}"><button class="x" data-ro="${i}-${j}" title="Remove option">✕</button></div>`).join('')}</div>
-      ${x.options.length<6?`<button class="btn btn-g btn-sm" data-ao="${i}">+ Option</button>`:''}
-      <input class="in qe" style="margin-top:10px" value="${esc(x.explanation||'')}" placeholder="Explanation shown after the answer (recommended)"></div>`).join('');
-      $$('[data-rq]',m).forEach(b=>b.onclick=()=>{read();q.questions.splice(+b.dataset.rq,1);if(!q.questions.length)q.questions.push({q:'',code:'',options:['','','',''],answer:null,explanation:''});draw()});
-      $$('[data-ao]',m).forEach(b=>b.onclick=()=>{read();q.questions[+b.dataset.ao].options.push('');draw()});
-      $$('[data-ro]',m).forEach(b=>b.onclick=()=>{read();const [i,j]=b.dataset.ro.split('-').map(Number);const x=q.questions[i];if(x.options.length<=2)return toast('A question needs at least 2 options.',true);x.options.splice(j,1);if(x.answer===j)x.answer=null;else if(x.answer>j)x.answer--;draw()});};
-    draw();
-    $('#addq').onclick=()=>{read();q.questions.push({q:'',code:'',options:['','','',''],answer:null,explanation:''});draw();$$('.qq',m).pop().focus()};
-    $('#paste').onclick=()=>{const md_=modal('Paste questions',`<p class="small muted" style="margin-bottom:10px">Paste questions in this format. Put <b>*</b> after the correct option. Leave a blank line between questions.</p>
-      <div class="creds" style="margin-bottom:12px">Q: What is the denary value of binary 101?\nA) 3\nB) 5 *\nC) 6\nD) 7\nExplanation: 4 + 1 = 5\n\nQ: Which gate outputs 1 only when both inputs are 1?\nA) OR\nB) AND *\nC) XOR\nD) NOR</div>
-      <textarea class="in" id="pt" style="min-height:220px" placeholder="Paste here"></textarea>`,{wide:true,footer:`<button class="btn btn-g" data-close>Cancel</button><button class="btn btn-o" id="pa">Add these questions</button>`});
-      $('#pa',md_).onclick=()=>{const parsed=parseQuestions($('#pt').value);if(!parsed.length)return toast('No questions found. Check the format.',true);read();q.questions=q.questions.filter(x=>x.q.trim()).concat(parsed);closeModal();draw();toast(parsed.length+' questions added')}};
-    $('#qsave').onclick=()=>busy($('#qsave'),async()=>{read();
-      const item={id:q.id,title:$('#qt').value.trim(),level:$('#ql').value,topic:$('#qp').value,batch:$('#qb').value.trim(),attempts:$('#qa').value,published:$('#qv').checked,
-        questions:q.questions.filter(x=>x.q.trim()).map(x=>{const opts=[];let ans=null;x.options.forEach((o,j)=>{if(o.trim()){if(j===x.answer)ans=opts.length;opts.push(o.trim())}});return {q:x.q.trim(),code:x.code,options:opts,answer:ans,explanation:x.explanation.trim()}})};
-      if(!item.title)throw new Error('Please give the quiz a title.');
-      const bad=item.questions.findIndex(x=>x.answer===null);if(bad>=0)throw new Error('Question '+(bad+1)+': tick the correct answer (green circle).');
-      const r=await api('quizSave',{item});toast('Quiz saved ✓'+(item.published?'':' (hidden from students until you tick "Visible")'));go('#/admin/quizzes')});
-    if(q.id)$('#qdel').onclick=async()=>{if(!(await ask('Delete this quiz?','The quiz and all students\' attempts and scores for it will be deleted.')))return;try{await api('quizDelete',{id:q.id});toast('Quiz deleted');go('#/admin/quizzes')}catch(e){toast(e.message,true)}};
-  }catch(e){m.innerHTML=`<div class="err">${esc(e.message)}</div>`}
-}
-function parseQuestions(txt){
-  const out=[];String(txt).replace(/\r/g,'').split(/\n\s*\n/).forEach(block=>{
-    const lines=block.split('\n').map(l=>l.trim()).filter(Boolean);if(!lines.length)return;
-    const x={q:'',code:'',options:[],answer:null,explanation:''};
-    lines.forEach(l=>{let mm;
-      if(mm=l.match(/^(?:Q\d*[:.)]|\d+[.)])\s*(.*)$/i))x.q+=(x.q?'\n':'')+mm[1];
-      else if(mm=l.match(/^([A-Ha-h])[).:]\s*(.*)$/)){let o=mm[2];if(/\*\s*$/.test(o)){o=o.replace(/\s*\*\s*$/,'');x.answer=x.options.length}x.options.push(o)}
-      else if(mm=l.match(/^(?:Answer|Ans)\s*[:=]\s*([A-Ha-h])/i))x.answer='abcdefgh'.indexOf(mm[1].toLowerCase());
-      else if(mm=l.match(/^(?:Explanation|Exp|Reason)\s*[:=]\s*(.*)$/i))x.explanation=mm[1];
-      else if(!x.options.length)x.q+=(x.q?'\n':'')+l; else if(x.explanation)x.explanation+=' '+l;});
-    if(x.q&&x.options.length>=2)out.push(x)});
-  return out;
-}
-async function aQuizResults(id){
-  const m=main();m.innerHTML=loading;
-  try{const r=await api('quizResults',{id});document.title='Results · '+r.quiz.title;
-    const avg=r.attempts.length?Math.round(100*r.attempts.reduce((s,a)=>s+a.score/Math.max(1,a.total),0)/r.attempts.length):null;
-    m.innerHTML=`<p class="small" style="margin-bottom:10px"><a href="#/admin/quizzes">← All quizzes</a></p>`+head('Results: '+esc(r.quiz.title),`${r.attempts.length} attempts${avg===null?'':' · average '+avg+'%'}`,`<a class="btn btn-g" href="#/admin/quiz/${encodeURIComponent(id)}">Edit quiz</a>`)+
-    `<div class="two"><div>${r.attempts.length?`<div class="tbl-w"><table class="stack"><thead><tr><th>Student</th><th>Batch</th><th class="num">Score</th><th>When</th><th></th></tr></thead><tbody>${r.attempts.map(a=>`<tr><td data-l="Student"><b>${esc(a.student)}</b></td><td data-l="Batch">${esc(a.batch||'–')}</td><td class="num" data-l="Score"><span class="badge ${pct(a.score,a.total)>=70?'b-green':pct(a.score,a.total)>=50?'b-amber':'b-red'}">${a.score}/${a.total}</span></td><td data-l="When">${fmtDT(a.at)}</td><td data-l=""><div class="actions"><a class="btn btn-g btn-sm" href="#/result/${encodeURIComponent(a.id)}">View</a></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="card empty"><b>No attempts yet</b></div>'}</div>
-     <div class="card"><h2 style="margin-bottom:6px">Question analysis</h2><p class="small muted" style="margin-bottom:8px">Questions most students got wrong are worth revisiting in class.</p>
-      ${r.perQuestion.map((p,i)=>`<div class="prow"><b>Q${i+1}. ${esc(p.q.slice(0,60))}${p.q.length>60?'…':''}</b><div class="bar"><i style="width:${pct(p.correct,p.of)}%;background:${pct(p.correct,p.of)>=70?'var(--green)':pct(p.correct,p.of)>=50?'#e0a000':'var(--red)'}"></i></div><span>${p.of?pct(p.correct,p.of)+'%':'–'}</span></div>`).join('')}</div></div>`;
-  }catch(e){m.innerHTML=`<div class="err">${esc(e.message)}</div>`}
-}
-
-/* ---- homework ---- */
-async function aHomework(){
-  document.title='Homework · Teacher admin';
-  const m=main();m.innerHTML=head('Homework')+loading;
-  try{const {homework}=await api('homeworkAll');
-    m.innerHTML=head('Homework','Set homework and mark what students submit.',`<button class="btn btn-o" id="nh">+ Set homework</button>`)+(homework.length?`<div class="tbl-w"><table class="stack"><thead><tr><th>Homework</th><th>For</th><th>Due</th><th class="num">Submitted</th><th class="num">Marked</th><th></th></tr></thead><tbody>
-      ${homework.map(h=>`<tr><td data-l="Homework"><b>${esc(h.title)}</b> ${h.published==='TRUE'?'':'<span class="badge b-grey">Hidden</span>'}</td><td data-l="For">${esc(LEVELS[h.level]||h.level)}${h.batch?' · '+esc(h.batch):''}</td><td data-l="Due">${h.due?fmtDT(h.due):'–'}</td><td class="num" data-l="Submitted">${h.submitted}</td><td class="num" data-l="Marked">${h.marked}${h.submitted>h.marked?` <span class="badge b-orange">${h.submitted-h.marked} to mark</span>`:''}</td>
-      <td data-l=""><div class="actions"><button class="btn btn-g btn-sm" data-e="${esc(h.id)}">Edit</button><a class="btn btn-n btn-sm" href="#/admin/hw/${encodeURIComponent(h.id)}">Submissions</a></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="card empty"><b>No homework yet</b>Set your first homework task.</div>');
-    $('#nh').onclick=()=>hwForm({});$$('[data-e]',m).forEach(b=>b.onclick=()=>hwForm(homework.find(h=>h.id===b.dataset.e)));
-  }catch(e){m.innerHTML=head('Homework')+`<div class="err">${esc(e.message)}</div>`}
-}
-async function hwForm(h){
-  const bs=await batches();const isNew=!h.id;h=Object.assign({level:'OL',batch:'',title:'',instructions:'',attachUrl:'',due:'',maxMarks:'',published:'TRUE'},h);
-  const md_=modal(isNew?'Set homework':'Edit homework',`${batchList(bs)}
-   <div class="fld"><label class="f" for="hn">Title</label><input class="in" id="hn" value="${esc(h.title)}" placeholder="e.g. Topic 3 worksheet"></div>
-   <div class="grid2"><div class="fld"><label class="f" for="hl">Course</label>${lvlSelect('hl',h.level)}</div><div class="fld"><label class="f" for="hb">Only for batch (optional)</label><input class="in" id="hb" list="bl" value="${esc(h.batch)}" placeholder="All batches"></div></div>
-   <div class="fld"><label class="f" for="hi">Instructions</label><textarea class="in" id="hi" placeholder="What should students do?">${esc(h.instructions)}</textarea></div>
-   <div class="fld"><label class="f" for="hu">Worksheet link (optional)</label><input class="in" id="hu" value="${esc(h.attachUrl)}" placeholder="Google Drive / PDF link"></div>
-   <div class="grid2"><div class="fld"><label class="f" for="hd">Due date & time</label><input class="in" type="datetime-local" id="hd" value="${toLocalInput(h.due)}"></div><div class="fld"><label class="f" for="hm">Total marks (optional)</label><input class="in" type="number" id="hm" value="${esc(h.maxMarks)}"></div></div>
-   <label class="check"><input type="checkbox" id="hp"${h.published==='TRUE'?' checked':''}> Visible to students</label>`,
-   {wide:true,footer:`${isNew?'':'<button class="btn btn-r" id="hdel" style="margin-right:auto">Delete</button>'}<button class="btn btn-g" data-close>Cancel</button><button class="btn btn-o" id="hs">Save</button>`});
-  $('#hs',md_).onclick=()=>busy($('#hs'),async()=>{const item={id:h.id,title:$('#hn').value.trim(),level:$('#hl').value,batch:$('#hb').value.trim(),instructions:$('#hi').value,attachUrl:$('#hu').value.trim(),due:fromLocalInput($('#hd').value),maxMarks:$('#hm').value,published:$('#hp').checked};
-    if(item.attachUrl&&!safeUrl(item.attachUrl))throw new Error('The worksheet link must start with https://');
-    await api('homeworkSave',{item});closeModal();toast('Homework saved ✓');aHomework()});
-  if(!isNew)$('#hdel',md_).onclick=async()=>{if(!(await ask('Delete this homework?','The homework and all student submissions and marks for it will be removed from the portal. (Uploaded files stay in your Google Drive.)')))return;try{await api('homeworkDelete',{id:h.id});toast('Homework deleted');aHomework()}catch(e){toast(e.message,true)}};
-}
-async function aHwMark(id){
-  const m=main();m.innerHTML=loading;
-  try{const r=await api('submissions',{hwId:id});const h=r.homework;document.title='Mark · '+h.title;
-    const sub=r.list.filter(x=>x.submission).length;
-    m.innerHTML=`<p class="small" style="margin-bottom:10px"><a href="#/admin/homework">← All homework</a></p>`+head(esc(h.title),`${esc(LEVELS[h.level]||h.level)}${h.batch?' · '+esc(h.batch):''} · ${sub} of ${r.list.length} submitted${h.due?' · due '+fmtDT(h.due):''}`)+
-    (r.list.length?r.list.map(x=>{const s=x.submission;return `<div class="card"><div class="spread"><div><h3>${esc(x.student)}</h3><div class="small muted">${esc(x.batch||'')}</div></div>
-      <div class="row">${s?`<span class="badge b-navy">Submitted ${fmtDT(s.at)}</span>${s.late==='TRUE'?'<span class="badge b-amber">Late</span>':''}${s.markedAt?'<span class="badge b-green">Marked</span>':''}`:'<span class="badge b-grey">Not submitted</span>'}</div></div>
-      ${s?`<div style="margin-top:12px">${s.fileUrl?`<a class="btn btn-g btn-sm" href="${esc(safeUrl(s.fileUrl))}" target="_blank" rel="noopener">📄 Open ${esc(s.fileName)} ↗</a>`:''}${s.text?`<div class="expl" style="margin-top:10px;white-space:pre-wrap">${esc(s.text)}</div>`:''}</div>
-      <div class="grid3" style="margin-top:12px;grid-template-columns:120px minmax(0,1fr) auto;align-items:end"><div><label class="f">Marks${h.maxMarks?' / '+esc(h.maxMarks):''}</label><input class="in" type="number" step="0.5" data-mk="${esc(s.id)}" value="${esc(s.marks)}"></div>
-       <div><label class="f">Feedback</label><input class="in" data-fb="${esc(s.id)}" value="${esc(s.feedback)}" placeholder="Feedback for the student"></div><button class="btn ${s.markedAt?'btn-g':'btn-o'}" data-sv="${esc(s.id)}">${s.markedAt?'Update':'Save mark'}</button></div>`:''}</div>`}).join(''):'<div class="card empty"><b>No students in this course/batch yet</b></div>');
-    $$('[data-sv]',m).forEach(b=>b.onclick=()=>busy(b,async()=>{const sid=b.dataset.sv;await api('markSubmission',{id:sid,marks:$(`[data-mk="${sid}"]`).value,feedback:$(`[data-fb="${sid}"]`).value});toast('Mark saved ✓');b.className='btn btn-g';b.dataset.t='Update'}));
-  }catch(e){m.innerHTML=`<div class="err">${esc(e.message)}</div>`}
-}
-
-/* ---- announcements ---- */
-async function aAnn(){
-  document.title='Announcements · Teacher admin';
-  const m=main();m.innerHTML=head('Announcements')+loading;
-  try{const {announcements}=await api('announcementsAll');const bs=await batches();
-    m.innerHTML=head('Announcements','Messages appear on students\' home page.')+`${batchList(bs)}<div class="two"><div class="card"><h2 style="margin-bottom:12px">New announcement</h2>
-      <div class="fld"><label class="f" for="an">Title</label><input class="in" id="an" placeholder="e.g. No class on Friday"></div>
-      <div class="grid2"><div class="fld"><label class="f" for="al">Who should see it</label>${lvlSelect('al','ALL',true)}</div><div class="fld"><label class="f" for="ab">Only batch (optional)</label><input class="in" id="ab" list="bl" placeholder="All batches"></div></div>
-      <div class="fld"><label class="f" for="ad">Message</label><textarea class="in" id="ad"></textarea></div><button class="btn btn-o" id="as">Post announcement</button></div>
-     <div class="card"><h2 style="margin-bottom:6px">Posted</h2>${announcements.length?announcements.map(a=>`<div class="list-i"><div style="flex:1"><b>${esc(a.title)}</b><div class="small muted">${a.level==='ALL'?'Everyone':esc(LEVELS[a.level]||a.level)}${a.batch?' · '+esc(a.batch):''} · ${fmtDate(a.at)}</div><div class="small" style="margin-top:4px;white-space:pre-wrap">${esc(a.body)}</div></div><button class="btn btn-g btn-sm" data-d="${esc(a.id)}">Delete</button></div>`).join(''):'<p class="muted small">No announcements yet.</p>'}</div></div>`;
-    $('#as').onclick=()=>busy($('#as'),async()=>{const item={title:$('#an').value.trim(),level:$('#al').value,batch:$('#ab').value.trim(),body:$('#ad').value};await api('announcementSave',{item});toast('Announcement posted ✓');aAnn()});
-    $$('[data-d]',m).forEach(b=>b.onclick=async()=>{if(!(await ask('Delete announcement?','Students will no longer see it.')))return;try{await api('announcementDelete',{id:b.dataset.d});aAnn()}catch(e){toast(e.message,true)}});
-  }catch(e){m.innerHTML=head('Announcements')+`<div class="err">${esc(e.message)}</div>`}
-}
-
-/* ---- report ---- */
-let repLevel='OL',repBatch='';
-async function aReport(){
-  document.title='Progress report · Teacher admin';
-  const m=main();m.innerHTML=head('Progress report')+loading;
-  try{const bs=await batches();const r=await api('report',{level:repLevel,batch:repBatch});
-    const rows=r.rows;
-    m.innerHTML=head('Progress report','Lessons completed, quiz scores and homework for each student.',`<button class="btn btn-g" id="csv">Download (Excel / CSV)</button>`)+
-     `<div class="filters"><div class="seg">${Object.keys(LEVELS).map(k=>`<button data-l="${k}" class="${k===repLevel?'on':''}">${LEVELS[k]}</button>`).join('')}</div><select class="in" id="rb"><option value="">All batches</option>${bs.map(b=>`<option${b===repBatch?' selected':''}>${esc(b)}</option>`).join('')}</select></div>`+
-     (rows.length?`<div class="tbl-w"><table class="stack"><thead><tr><th>Student</th><th>Batch</th><th>Lessons</th><th class="num">Quizzes</th><th class="num">Quiz avg</th><th class="num">Homework</th><th>Last login</th></tr></thead><tbody>${rows.map(x=>`<tr>
-      <td data-l="Student"><b>${esc(x.name)}</b></td><td data-l="Batch">${esc(x.batch||'–')}</td><td data-l="Lessons"><div class="row" style="flex-wrap:nowrap"><div class="bar" style="width:90px"><i style="width:${pct(x.lessonsDone,x.lessonsTotal)}%"></i></div><span class="small">${x.lessonsDone}/${x.lessonsTotal}</span></div></td>
-      <td class="num" data-l="Quizzes">${x.quizzesTaken}/${x.quizzesTotal}</td><td class="num" data-l="Quiz avg">${x.quizAvg===null?'–':`<span class="badge ${x.quizAvg>=70?'b-green':x.quizAvg>=50?'b-amber':'b-red'}">${x.quizAvg}%</span>`}</td><td class="num" data-l="Homework">${x.hwSubmitted}/${x.hwTotal}</td><td data-l="Last login">${ago(x.lastLogin)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="card empty"><b>No students in this course yet</b></div>');
-    $$('.seg button',m).forEach(b=>b.onclick=()=>{repLevel=b.dataset.l;aReport()});$('#rb').onchange=e=>{repBatch=e.target.value;aReport()};
-    $('#csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-      const csv=[['Name','Username','Batch','Lessons done','Lessons total','Quizzes taken','Quizzes total','Quiz average %','Homework submitted','Homework total','Last login']].concat(rows.map(x=>[x.name,x.username,x.batch,x.lessonsDone,x.lessonsTotal,x.quizzesTaken,x.quizzesTotal,x.quizAvg??'',x.hwSubmitted,x.hwTotal,x.lastLogin])).map(r=>r.map(q).join(',')).join('\r\n');
-      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=`progress-${repLevel}${repBatch?'-'+repBatch:''}.csv`;document.body.appendChild(a);a.click();a.remove()};
-  }catch(e){m.innerHTML=head('Progress report')+`<div class="err">${esc(e.message)}</div>`}
-}
-
-/* ============ start ============ */
-/* ============ import ready-made content ============ */
-async function aImport(){
-  document.title='Import content · Teacher admin';
-  const m=main();
-  m.innerHTML=head('Import lessons & quizzes','Add the ready-made lessons and quizzes to the portal in one go.')+`
-   <div class="card" style="margin-bottom:16px"><h2 style="margin-bottom:8px">1. Load the content file</h2>
-    <p class="small muted" style="margin-bottom:12px">The file <b>content-bundle.json</b> is loaded from the website automatically. If that doesn't work, choose the file from your computer.</p>
-    <div class="row"><button class="btn btn-g" id="ib">Load from website</button><label class="btn btn-g" style="cursor:pointer">Choose file…<input type="file" id="if" accept=".json,application/json" style="display:none"></label></div>
-    <div id="isum" style="margin-top:14px"></div></div>
-   <div class="card" id="istep2" style="display:none;margin-bottom:16px"><h2 style="margin-bottom:8px">2. Choose what to import</h2>
-    <div class="row" style="gap:18px;margin-bottom:12px">${Object.keys(LEVELS).map(l=>`<label class="check"><input type="checkbox" class="ilv" value="${l}" checked> ${esc(LEVELS[l])}</label>`).join('')}</div>
-    <div class="row" style="gap:18px;margin-bottom:12px"><label class="check"><input type="checkbox" id="iL" checked> Lessons</label><label class="check"><input type="checkbox" id="iQ" checked> Quizzes</label></div>
-    <label class="check" style="margin-bottom:14px;display:block"><input type="checkbox" id="iP"> Show them to students straight away <span class="small muted">(leave unticked to check them first; they stay hidden)</span></label>
-    <p class="small muted" style="margin-bottom:12px">Anything already in the portal with the same title and course is skipped, so it is safe to run this again.</p>
-    <button class="btn btn-o" id="igo">Start import</button>
-    <div id="iprog" style="margin-top:16px"></div></div>
-   <div class="card"><h2 style="margin-bottom:8px">Show hidden content to students</h2>
-    <p class="small muted" style="margin-bottom:12px">When you have checked the imported items, use this to make every hidden lesson and quiz for a course visible in one go. (You can also show or hide them one at a time on the Lessons and Quizzes pages.)</p>
-    <div class="row"><select class="in" id="pl" style="max-width:220px">${Object.keys(LEVELS).map(l=>`<option value="${l}">${esc(LEVELS[l])}</option>`).join('')}</select><button class="btn btn-g" id="pgo">Show all hidden items</button></div>
-    <div id="pprog" style="margin-top:14px"></div></div>`;
-  let B=null;
-  const take=b=>{
-    if(!b||!Array.isArray(b.lessons)||!Array.isArray(b.quizzes))throw new Error('This is not a content file.');
-    B=b;const c=(arr,l)=>arr.filter(x=>x.level===l).length;
-    $('#isum').innerHTML=`<div class="ok">Content file loaded.</div><table class="tbl" style="margin-top:10px"><thead><tr><th>Course</th><th class="num">Lessons</th><th class="num">Quizzes</th><th class="num">Questions</th></tr></thead><tbody>${Object.keys(LEVELS).map(l=>`<tr><td data-l="Course">${esc(LEVELS[l])}</td><td class="num" data-l="Lessons">${c(b.lessons,l)}</td><td class="num" data-l="Quizzes">${c(b.quizzes,l)}</td><td class="num" data-l="Questions">${b.quizzes.filter(q=>q.level===l).reduce((a,q)=>a+q.questions.length,0)}</td></tr>`).join('')}</tbody></table>`;
-    $('#istep2').style.display='';
+  }, go2 = function(h) {
+    if (location.hash === h) route();
+    else location.hash = h;
+  }, shell2 = function(active, T) {
+    const u = S.user;
+    const sNav = [["home", "Home", ICON.home], ["course", "My Course", ICON.book], ["quizzes", "Quizzes", ICON.quiz], ["homework", "Homework", ICON.hw], ["account", "Account", ICON.user]];
+    const aNav = [["home", "Dashboard", ICON.home], ["students", "Students", ICON.users], ["lessons", "Lessons", ICON.book], ["quizzes", "Quizzes", ICON.quiz], ["homework", "Homework", ICON.hw], ["announcements", "Announcements", ICON.bell], ["report", "Progress report", ICON.chart]];
+    const nav = T ? aNav : sNav, pre = T ? "#/admin/" : "#/";
+    const map = { lesson: "course", quiz: "quizzes", result: "quizzes", hw: "homework", results: "quizzes", import: "home" };
+    const on = map[active] || active;
+    root.innerHTML = '<header class="top"><div class="wrap in-w">\n    <a class="brandrow" href="'.concat(pre, 'home"><img src="').concat(LOGO, '" alt=""><div><b>The CompSci Master</b><small>').concat(T ? "Teacher admin" : "Student portal", '</small></div></a>\n    <div class="who"><div class="txt" style="text-align:right"><div class="nm">').concat(esc(u.name), '</div><div class="lv">').concat(T ? "Teacher" : esc(LEVELS[u.level] || u.level) + (u.batch ? " · " + esc(u.batch) : ""), '</div></div><div class="av">').concat(esc(initials(u.name)), '</div>\n    <button class="btn btn-g btn-sm" id="lo" title="Log out">').concat(ICON.out.replace("<svg", '<svg width="18" height="18"'), '<span class="txt">Log out</span></button></div></div></header>\n   <div class="wrap app"><nav class="side">').concat(nav.map((n) => '<a href="'.concat(pre).concat(n[0], '" class="').concat(n[0] === on ? "on" : "", '">').concat(n[2]).concat(n[1], "</a>")).join(""), '\n     <div class="sep"></div>').concat(T ? '<a href="#/account" class="'.concat(on === "account" ? "on" : "", '">').concat(ICON.user, "My account</a>") : "", '<a href="').concat(MAIN_SITE, '">').concat(ICON.out.replace("M9 21H5", "M15 3h4").replace("M16 17l5-5-5-5M21 12H9", "M10 14 21 3M21 3v6M21 3h-6"), 'Main website</a></nav>\n     <main id="main"></main></div>\n   <nav class="tabbar').concat(T ? " admin" : "", '">').concat(nav.map((n) => '<a href="'.concat(pre).concat(n[0], '" class="').concat(n[0] === on ? "on" : "", '">').concat(n[2]).concat(n[1].replace("Progress report", "Report").replace("Announcements", "News").replace("My Course", "Course"), "</a>")).join("")).concat(T ? '<a href="#/account" class="'.concat(on === "account" ? "on" : "", '">').concat(ICON.user, "Account</a>") : "", "</nav>");
+    $("#lo").onclick = async () => {
+      try {
+        await api("logout");
+      } catch (e) {
+      }
+      S.token = null;
+      S.user = null;
+      store.set("lms_token", null);
+      go2("#/login");
+    };
+  }, head2 = function(title, sub, actions = "") {
+    return '<div class="page-h"><div><h1>'.concat(title, "</h1>").concat(sub ? "<p>".concat(sub, "</p>") : "", "</div>").concat(actions ? '<div class="row">'.concat(actions, "</div>") : "", "</div>");
+  }, renderLogin2 = function(msg) {
+    document.title = "Student Portal · The CompSci Master";
+    root.innerHTML = '<div class="login"><div class="login-art">\n    <a class="brandrow" href="'.concat(MAIN_SITE, '"><img src="').concat(LOGO, '" alt=""><div><b>Inqilab Patel</b><small>The CompSci Master</small></div></a>\n    <div><h1>Your Computer Science <em>classroom</em>, online</h1><p>Lessons, quizzes and homework for Sir Inqilab\'s IGCSE, O Level and A Level Computer Science students.</p>\n    <div class="feat"><div><i>📚</i>Lessons organised by syllabus topic</div><div><i>✅</i>Quizzes marked instantly, with explanations</div><div><i>📤</i>Submit homework and get feedback</div></div></div>\n    <p class="small" style="color:#8ea0c4">© ').concat((/* @__PURE__ */ new Date()).getFullYear(), ' The CompSci Master · ruknuddin.com</p></div>\n   <div class="login-form"><form class="login-box" id="lf" autocomplete="on">\n    <h2>Log in</h2><p class="muted" style="margin-bottom:22px">Use the username and password Sir Inqilab gave you.</p>\n    ').concat(msg ? '<div class="err">'.concat(esc(msg), "</div>") : "", '<div id="lerr"></div>\n    <div class="fld"><label class="f" for="un">Username</label><input class="in" id="un" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>\n    <div class="fld"><label class="f" for="pw">Password</label><div class="pw"><input class="in" id="pw" type="password" name="password" autocomplete="current-password" required><button type="button" id="sh">Show</button></div></div>\n    <button class="btn btn-o" style="width:100%;margin-top:6px" id="lb">Log in</button>\n    <p class="small muted" style="margin-top:18px">Forgot your password? Ask Sir Inqilab to reset it, or message on <a href="https://wa.me/923002724734" target="_blank" rel="noopener">WhatsApp</a>.</p>\n    <p class="small" style="margin-top:10px"><a href="').concat(MAIN_SITE, '">← Back to the main website</a></p></form></div></div>');
+    $("#sh").onclick = () => {
+      const p = $("#pw");
+      p.type = p.type === "password" ? "text" : "password";
+      $("#sh").textContent = p.type === "password" ? "Show" : "Hide";
+    };
+    $("#lf").onsubmit = (e) => {
+      e.preventDefault();
+      busy($("#lb"), async () => {
+        try {
+          const r = await api("login", { username: $("#un").value, password: $("#pw").value });
+          S.token = r.token;
+          S.user = r.user;
+          store.set("lms_token", r.token);
+          go2(r.user.role === "teacher" ? "#/admin/home" : "#/home");
+        } catch (err) {
+          $("#lerr").innerHTML = '<div class="err">'.concat(esc(err.message), "</div>");
+        }
+      });
+    };
+  }, renderResult2 = function(r, fresh) {
+    const m = main();
+    const p = pct(r.score, r.total);
+    const col = p >= 70 ? "var(--green)" : p >= 50 ? "#e0a000" : "var(--red)";
+    document.title = "Result · " + r.title;
+    window.scrollTo(0, 0);
+    m.innerHTML = '<p class="small" style="margin-bottom:10px"><a href="#/quizzes">← All quizzes</a></p>\n   <div class="card" style="margin-bottom:16px"><div class="score"><div class="ring" style="background:conic-gradient('.concat(col, " ").concat(p * 3.6, 'deg,#e8ecf3 0)"><div>').concat(p, "%</div></div>\n    <div><h1>").concat(esc(r.title), '</h1><p style="font-size:1.1rem;margin-top:4px">You scored <b>').concat(r.score, " out of ").concat(r.total, "</b>. ").concat(p >= 90 ? "Outstanding! 🌟" : p >= 70 ? "Great work! 👏" : p >= 50 ? "Good effort. Review the explanations below." : "Keep practising. Read the explanations carefully.", "</p></div></div></div>") + r.questions.map((q, i) => {
+      const ok = q.chosen === q.answer;
+      return '<div class="qcard"><div class="spread"><div class="qn">Question '.concat(i + 1, '</div><span class="badge ').concat(ok ? "b-green" : "b-red", '">').concat(ok ? "Correct" : q.chosen === null ? "Not answered" : "Incorrect", '</span></div><div class="qt">').concat(esc(q.q), "</div>").concat(q.code ? "<pre>".concat(esc(q.code), "</pre>") : "", "\n     ").concat(q.options.map((o, j) => '<button class="opt '.concat(j === q.answer ? "right" : j === q.chosen ? "wrong" : "", '" disabled><span class="l">').concat("ABCDEFGH"[j], "</span><span>").concat(esc(o), "</span>").concat(j === q.answer ? '<span style="margin-left:auto" class="badge b-green">Answer</span>' : j === q.chosen ? '<span style="margin-left:auto" class="badge b-red">Your answer</span>' : "", "</button>")).join(""), "\n     ").concat(q.explanation ? '<div class="expl"><b>Explanation:</b> '.concat(esc(q.explanation), "</div>") : "", "</div>");
+    }).join("") + '<div class="row" style="margin-top:10px"><a class="btn btn-n" href="#/quizzes">Back to quizzes</a></div>';
+  }, hwSubmitForm2 = function(h) {
+    const s = h.submission;
+    const md_ = modal2(
+      "Submit: " + h.title,
+      '<p class="small muted" style="margin-bottom:14px">Upload a photo, PDF or Word file of your work (max 10 MB), and/or type your answer.'.concat(s ? " Submitting again replaces your previous submission." : "", '</p>\n    <div class="fld"><label class="f" for="hf">File</label><input class="in" type="file" id="hf" accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.py,.zip"></div>\n    <div class="fld"><label class="f" for="ht">Typed answer (optional)</label><textarea class="in" id="ht" placeholder="Type your answer or a note for Sir…">').concat(esc(s ? s.text : ""), "</textarea></div>"),
+      { footer: '<button class="btn btn-g" data-close>Cancel</button><button class="btn btn-o" id="hs">Submit</button>' }
+    );
+    $("#hs", md_).onclick = () => busy($("#hs"), async () => {
+      const f = $("#hf").files[0];
+      const text = $("#ht").value.trim();
+      let file = null;
+      if (f) {
+        if (f.size > 10 * 1024 * 1024) throw new Error("That file is bigger than 10 MB. Please make it smaller (e.g. a lower-quality photo or a compressed PDF).");
+        const data = await new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result).split(",")[1]);
+          r.onerror = () => rej(new Error("Could not read the file."));
+          r.readAsDataURL(f);
+        });
+        file = { name: f.name, mime: f.type || "application/octet-stream", data };
+      }
+      if (!file && !text) throw new Error("Please choose a file or type your answer.");
+      await api("homeworkSubmit", { hwId: h.id, text, file });
+      closeModal2();
+      toast2("Homework submitted ✓");
+      sHomework();
+    });
+  }, sAccount2 = function() {
+    document.title = "Account · Student Portal";
+    const u = S.user;
+    main().innerHTML = head2("My account") + "".concat(u.mustChange ? '<div class="note"><b>Welcome!</b> Please choose your own password before you continue.</div>' : "", '\n   <div class="two"><div class="card"><h2 style="margin-bottom:14px">Change password</h2><form id="cp">\n     <div class="fld"><label class="f" for="op">Current password</label><input class="in" type="password" id="op" autocomplete="current-password" required></div>\n     <div class="fld"><label class="f" for="np">New password (at least 6 characters)</label><input class="in" type="password" id="np" autocomplete="new-password" minlength="6" required></div>\n     <div class="fld"><label class="f" for="np2">Type the new password again</label><input class="in" type="password" id="np2" autocomplete="new-password" minlength="6" required></div>\n     <button class="btn btn-o" id="cpb">Save new password</button></form></div>\n    <div class="card"><h2 style="margin-bottom:10px">My details</h2><div class="list-i"><b style="width:90px">Name</b>').concat(esc(u.name), '</div><div class="list-i"><b style="width:90px">Username</b><span class="mono">').concat(esc(u.username), "</span></div>\n      ").concat(u.role === "student" ? '<div class="list-i"><b style="width:90px">Course</b>'.concat(esc(LEVELS[u.level] || u.level), "</div>").concat(u.batch ? '<div class="list-i"><b style="width:90px">Batch</b>'.concat(esc(u.batch), "</div>") : "") : '<div class="list-i"><b style="width:90px">Role</b>Teacher</div>', '\n      <p class="small muted" style="margin-top:10px">To change your name or course, ask Sir Inqilab.</p></div></div>');
+    $("#cp").onsubmit = (e) => {
+      e.preventDefault();
+      busy($("#cpb"), async () => {
+        if ($("#np").value !== $("#np2").value) throw new Error("The two new passwords do not match.");
+        await api("changePassword", { oldPassword: $("#op").value, newPassword: $("#np").value });
+        S.user.mustChange = false;
+        toast2("Password changed ✓");
+        go2(u.role === "teacher" ? "#/admin/home" : "#/home");
+      });
+    };
+  }, lessonForm2 = function(l) {
+    const isNew = !l.id;
+    l = Object.assign({ level: "OL", topic: "", title: "", type: "video", url: "", body: "", order: "", published: "TRUE" }, l);
+    const md_ = modal2(
+      isNew ? "New lesson" : "Edit lesson",
+      '\n   <div class="grid2"><div class="fld"><label class="f" for="ll1">Course</label>'.concat(lvlSelect("ll1", l.level), '</div><div class="fld"><label class="f" for="lt">Topic</label><select class="in" id="lt">').concat(topicOptions(l.level, l.topic), '</select></div></div>\n   <div class="fld"><label class="f" for="ln">Lesson title</label><input class="in" id="ln" value="').concat(esc(l.title), '" placeholder="e.g. 1.1 Binary and hexadecimal"></div>\n   <div class="grid2"><div class="fld"><label class="f" for="ly">Type</label><select class="in" id="ly">').concat(Object.keys(LTYPES).map((k) => '<option value="'.concat(k, '"').concat(k === l.type ? " selected" : "", ">").concat(LTYPES[k][0], " ").concat(LTYPES[k][1], "</option>")).join(""), '</select></div><div class="fld"><label class="f" for="lo">Order in topic (optional)</label><input class="in" id="lo" type="number" value="').concat(esc(l.order), '"></div></div>\n   <div class="fld" id="urlf"><label class="f" for="lu" id="lul">Link</label><input class="in" id="lu" value="').concat(esc(l.url), '" placeholder="https://"><p class="small muted" id="luh" style="margin-top:4px"></p></div>\n   <div class="fld"><label class="f" for="lb">Notes / description (optional)</label><textarea class="in" id="lb" placeholder="Write notes here. Tips: **bold**, `code`, lines starting with - make a list, ``` for code blocks.">').concat(esc(l.body), '</textarea></div>\n   <label class="check"><input type="checkbox" id="lp"').concat(l.published === "TRUE" ? " checked" : "", "> Visible to students</label>"),
+      { wide: true, footer: "".concat(isNew ? "" : '<button class="btn btn-r" id="ldel" style="margin-right:auto">Delete</button>', '<button class="btn btn-g" data-close>Cancel</button><button class="btn btn-o" id="ls">Save lesson</button>') }
+    );
+    const hints = { video: ["YouTube link", "Paste the YouTube video link, e.g. https://youtu.be/…"], drive: ["Google Drive file link", 'Open the file in Drive → Share → "Anyone with the link" → Copy link. It will show inside the lesson.'], pdf: ["PDF or file link", "Any link to a PDF or document. Students open it in a new tab."], link: ["Web link", "Any website address."], note: ["Link (optional)", "Notes lessons just show the text below. A link is optional."] };
+    const upd = () => {
+      const t = $("#ly").value;
+      $("#lul").textContent = hints[t][0];
+      $("#luh").textContent = hints[t][1];
+    };
+    upd();
+    $("#ly").onchange = upd;
+    $("#ll1").onchange = () => {
+      $("#lt").innerHTML = topicOptions($("#ll1").value);
+    };
+    $("#ls", md_).onclick = () => busy($("#ls"), async () => {
+      const item = { id: l.id, level: $("#ll1").value, topic: $("#lt").value, title: $("#ln").value.trim(), type: $("#ly").value, url: $("#lu").value.trim(), body: $("#lb").value, order: $("#lo").value, published: $("#lp").checked };
+      if (item.type === "video" && !ytId2(item.url)) throw new Error("Please paste a valid YouTube link.");
+      if (item.type === "drive" && !driveId2(item.url)) throw new Error("Please paste a Google Drive file link (it contains /d/…).");
+      if (["pdf", "link"].includes(item.type) && !safeUrl2(item.url)) throw new Error("Please paste a link starting with https://");
+      await api("lessonSave", { item });
+      lessonLevel = item.level;
+      closeModal2();
+      toast2("Lesson saved ✓");
+      aLessons();
+    });
+    if (!isNew) $("#ldel", md_).onclick = async () => {
+      if (!await ask2("Delete this lesson?", '"' + l.title + '" will be removed, along with students\' "done" ticks for it.')) return;
+      try {
+        await api("lessonDelete", { id: l.id });
+        toast2("Lesson deleted");
+        aLessons();
+      } catch (e) {
+        toast2(e.message, true);
+      }
+    };
+  }, parseQuestions2 = function(txt) {
+    const out = [];
+    String(txt).replace(/\r/g, "").split(/\n\s*\n/).forEach((block) => {
+      const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) return;
+      const x = { q: "", code: "", options: [], answer: null, explanation: "" };
+      lines.forEach((l) => {
+        let mm;
+        if (mm = l.match(/^(?:Q\d*[:.)]|\d+[.)])\s*(.*)$/i)) x.q += (x.q ? "\n" : "") + mm[1];
+        else if (mm = l.match(/^([A-Ha-h])[).:]\s*(.*)$/)) {
+          let o = mm[2];
+          if (/\*\s*$/.test(o)) {
+            o = o.replace(/\s*\*\s*$/, "");
+            x.answer = x.options.length;
+          }
+          x.options.push(o);
+        } else if (mm = l.match(/^(?:Answer|Ans)\s*[:=]\s*([A-Ha-h])/i)) x.answer = "abcdefgh".indexOf(mm[1].toLowerCase());
+        else if (mm = l.match(/^(?:Explanation|Exp|Reason)\s*[:=]\s*(.*)$/i)) x.explanation = mm[1];
+        else if (!x.options.length) x.q += (x.q ? "\n" : "") + l;
+        else if (x.explanation) x.explanation += " " + l;
+      });
+      if (x.q && x.options.length >= 2) out.push(x);
+    });
+    return out;
   };
-  const showErr=(el,e)=>{$(el).innerHTML=`<div class="err">${esc(e.message||e)}</div>`};
-  $('#ib').onclick=async()=>{try{const r=await fetch('content-bundle.json',{cache:'no-store'});if(!r.ok)throw new Error('content-bundle.json was not found on the website. Upload it next to lms/index.html, or choose the file instead.');take(await r.json())}catch(e){showErr('#isum',e)}};
-  $('#if').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{take(JSON.parse(rd.result))}catch(err){showErr('#isum',err)}};rd.readAsText(f)};
-  const bar=(el,done,tot,msg)=>{$(el).innerHTML=`<div class="small" style="margin-bottom:6px">${msg} (${done} of ${tot})</div><div class="bar"><i style="width:${tot?Math.round(done*100/tot):100}%"></i></div>`};
-  const runAll=async(jobs,el,label)=>{let done=0,fails=[];bar(el,0,jobs.length,label);
-    let i=0;const worker=async()=>{while(i<jobs.length){const j=jobs[i++];
-      let tries=0;for(;;){try{await j.fn();break}catch(e){if(++tries>=3){fails.push(j.name+': '+e.message);break}await new Promise(r=>setTimeout(r,1500*tries))}}
-      bar(el,++done,jobs.length,label)}};
-    await Promise.all([worker(),worker(),worker()]);return fails};
-  $('#igo').onclick=()=>busy($('#igo'),async()=>{
-    const lv=$$('.ilv').filter(x=>x.checked).map(x=>x.value),pub=$('#iP').checked;
-    if(!lv.length)return showErr('#iprog','Tick at least one course.');
-    $('#iprog').innerHTML='<div class="small muted">Checking what is already in the portal…</div>';
-    const [{lessons},{quizzes}]=await Promise.all([api('lessonsAll'),api('quizzesAll')]);
-    const key=x=>x.level+'|'+String(x.title).trim().toLowerCase();
-    const haveL=new Set(lessons.map(key)),haveQ=new Set(quizzes.map(key));
-    const jobs=[];let skipped=0;
-    if($('#iL').checked)B.lessons.filter(l=>lv.includes(l.level)).forEach(l=>{if(haveL.has(key(l))){skipped++;return}
-      jobs.push({name:l.title,fn:()=>api('lessonSave',{item:Object.assign({},l,{published:pub})})})});
-    if($('#iQ').checked)B.quizzes.filter(q=>lv.includes(q.level)).forEach(q=>{if(haveQ.has(key(q))){skipped++;return}
-      jobs.push({name:q.title,fn:()=>api('quizSave',{item:Object.assign({batch:'',attempts:0},q,{published:pub})})})});
-    if(!jobs.length){$('#iprog').innerHTML=`<div class="ok">Nothing new to import — all ${skipped} items are already in the portal.</div>`;return}
-    const fails=await runAll(jobs,'#iprog','Importing… please keep this page open');
-    $('#iprog').innerHTML=`<div class="ok">Done. Added ${jobs.length-fails.length} item${jobs.length-fails.length===1?'':'s'}${skipped?`, skipped ${skipped} already in the portal`:''}.${pub?'':' They are hidden from students until you show them.'}</div>`+
-      (fails.length?`<div class="err" style="margin-top:10px">${fails.length} item(s) could not be added. Press <b>Start import</b> again to retry them:<br>${fails.slice(0,10).map(esc).join('<br>')}</div>`:'')+
-      `<div class="row" style="margin-top:12px"><a class="btn btn-g btn-sm" href="#/admin/lessons">Go to Lessons</a><a class="btn btn-g btn-sm" href="#/admin/quizzes">Go to Quizzes</a></div>`;
-  }).catch(e=>showErr('#iprog',e));
-  $('#pgo').onclick=()=>busy($('#pgo'),async()=>{
-    const l=$('#pl').value;
-    if(!(await ask('Show to students?',`Make every hidden lesson and quiz for ${LEVELS[l]} visible to students?`,'Show them',false)))return;
-    const [{lessons},{quizzes}]=await Promise.all([api('lessonsAll'),api('quizzesAll')]);
-    const hid=x=>x.level===l&&!(x.published===true||String(x.published).toUpperCase()==='TRUE');
-    const jobs=[...lessons.filter(hid).map(x=>({name:x.title,fn:()=>api('lessonSave',{item:{id:x.id,title:x.title,published:true}})})),
-      ...quizzes.filter(hid).map(x=>({name:x.title,fn:()=>api('quizSave',{item:Object.assign({},x,{published:true})})}))];
-    if(!jobs.length){$('#pprog').innerHTML='<div class="ok">There are no hidden items for this course.</div>';return}
-    const fails=await runAll(jobs,'#pprog','Updating…');
-    $('#pprog').innerHTML=`<div class="ok">${jobs.length-fails.length} item(s) are now visible to ${esc(LEVELS[l])} students.</div>`+(fails.length?`<div class="err" style="margin-top:10px">${fails.length} could not be changed. Press the button again to retry.</div>`:'');
-  }).catch(e=>showErr('#pprog',e));
-}
-
-route();
+  var ytId = ytId2, driveId = driveId2, safeUrl = safeUrl2, md = md2, toast = toast2, modal = modal2, closeModal = closeModal2, ask = ask2, showCreds = showCreds2, go = go2, shell = shell2, head = head2, renderLogin = renderLogin2, renderResult = renderResult2, hwSubmitForm = hwSubmitForm2, sAccount = sAccount2, lessonForm = lessonForm2, parseQuestions = parseQuestions2;
+  const API_URL = "https://script.google.com/macros/s/AKfycbzeAkkrD4wepaboAlZuSoFgfgSyKQHMnG5o6eaW1z_l-Vv9V8_2nKJ6iaazyMOkVHBirw/exec";
+  const MAIN_SITE = "/";
+  const LOGO = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMTIgMjI0IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjU0MSI+PGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdCb2FyZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdjYzBmYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRmOWVlZiIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdTa3VsbCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNiODhkYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJhNmZjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdCb2R5IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZhNTNkIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNmMjg0MWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMzZjMGEiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJnSGVhZCIgY3g9Ii4zOCIgY3k9Ii4zNSIgcj0iLjciPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjI1NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U4NzYwZiIvPjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz48Zz4KIDwhLS0gYm9keSAtLT4KIDxwYXRoIGZpbGw9InVybCgjZ0JvZHkpIiBkPSJNMTIsNjEgQzQ2LDY5IDg2LDk5IDExMiwxMzMgQzEyMCwxNDMgMTMwLDE0NyAxNDAsMTQ2IEMxNTUsMTQ0IDE2NiwxMzEgMTc0LDExMyBDMTczLDE0MiAxNjEsMTcxIDE0MSwxOTIgQzEyNiwyMDcgMTA3LDIxNSA4NiwyMjAgQzk3LDIwMCA5OSwxNzYgOTMsMTUzIEM4MiwxMjEgNDcsODEgMTIsNjEgWiIvPgogPCEtLSBoZWFkIC0tPgogPGNpcmNsZSBjeD0iMTM0LjUiIGN5PSIxMDguNSIgcj0iMTkuNSIgZmlsbD0idXJsKCNnSGVhZCkiLz4KIDwhLS0gY2FwIHNrdWxsIC0tPgogPHBhdGggZmlsbD0idXJsKCNnU2t1bGwpIiBkPSJNNTMsMzMgQzQ4LDQ1IDQyLDU1IDM0LDY0IEM2MCw2MCA4NCw2NyAxMDAsODYgQzExNiw2OSAxNDEsNTkgMTcxLDYwIEMxNjUsNTIgMTYwLDQ0IDE1NywzNCBaIi8+CiA8IS0tIGNhcCBib2FyZCAtLT4KIDxwYXRoIGZpbGw9InVybCgjZ0JvYXJkKSIgZD0iTTQsMjUgTDExMyw0IEwyMDcsMjMgTDExOSw0NSBaIi8+CiA8cGF0aCBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiIGQ9Ik00LDI1IEwxMTMsNCBMMjA3LDIzIEwxMTMsMTAgWiIvPgogPCEtLSB0YXNzZWwgY29yZCAtLT4KIDxwYXRoIGQ9Ik0xMTMsMTQgQzE0MCwxOCAxNjgsMjQgMTg1LDM1IEwxODYsNDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzNmMwYSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KIDxjaXJjbGUgY3g9IjExMyIgY3k9IjE0IiByPSIzLjQiIGZpbGw9IiNlMzZjMGEiLz4KIDwhLS0gdGFzc2VsIC0tPgogPHBhdGggZmlsbD0iI2YyODQxYSIgZD0iTTE4MCw0NiBRMTg2LDQzIDE5Miw0NiBMMTk2LDgwIFExODcsODQgMTc4LDgwIFoiLz4KIDxnIHN0cm9rZT0iI2UzNmMwYSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTE4MCw4MCBMMTc5LDkyIi8+PHBhdGggZD0iTTE4NCw4MSBMMTg0LDk1Ii8+PHBhdGggZD0iTTE4OCw4MSBMMTg5LDkzIi8+PHBhdGggZD0iTTE5Myw4MCBMMTk1LDkwIi8+PC9nPgo8L2c+PC9zdmc+";
+  const LEVELS = { OL: "IGCSE / O Level", AS: "AS Level", A2: "A2 Level" };
+  const TOPICS = {
+    OL: { 1: "Data representation", 2: "Data transmission", 3: "Hardware", 4: "Software", 5: "The internet and its uses", 6: "Automated & emerging technologies", 7: "Algorithm design & problem-solving", 8: "Programming", 9: "Databases", 10: "Boolean logic", 99: "Past papers & revision" },
+    AS: { 1: "Information representation", 2: "Communication", 3: "Hardware", 4: "Processor fundamentals", 5: "System software", 6: "Security, privacy & data integrity", 7: "Ethics & ownership", 8: "Databases", 9: "Algorithm design & problem-solving", 10: "Data types & structures", 11: "Programming", 12: "Software development", 99: "Past papers & revision" },
+    A2: { 13: "Data representation", 14: "Communication & internet technologies", 15: "Hardware & virtual machines", 16: "System software", 17: "Security", 18: "Artificial intelligence", 19: "Computational thinking & problem-solving", 20: "Further programming", 99: "Past papers & revision" }
+  };
+  const topicName = (lv, t) => TOPICS[lv] && TOPICS[lv][t] || "Topic " + t;
+  const LTYPES = { video: ["▶", "Video"], drive: ["📄", "Google Drive file"], pdf: ["📕", "PDF / link"], link: ["🔗", "Web link"], note: ["📝", "Notes"] };
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (t) => String(t != null ? t : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const store = { get: (k) => {
+    try {
+      return localStorage.getItem(k);
+    } catch (e) {
+      return null;
+    }
+  }, set: (k, v) => {
+    try {
+      v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v);
+    } catch (e) {
+    }
+  } };
+  const initials = (n) => String(n || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+  const fmtDate = (iso) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d)) return esc(iso);
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  };
+  const fmtDT = (iso) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d)) return esc(iso);
+    return d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  };
+  const ago = (iso) => {
+    if (!iso) return "never";
+    const s = (Date.now() - new Date(iso)) / 1e3;
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.floor(s / 60) + " min ago";
+    if (s < 86400) return Math.floor(s / 3600) + " h ago";
+    if (s < 86400 * 30) return Math.floor(s / 86400) + " days ago";
+    return fmtDate(iso);
+  };
+  const dueLabel = (iso) => {
+    if (!iso) return '<span class="badge b-grey">No due date</span>';
+    const ms = new Date(iso) - Date.now();
+    const d = Math.ceil(ms / 864e5);
+    if (ms < 0) return '<span class="badge b-red">Overdue · ' + fmtDate(iso) + "</span>";
+    if (d <= 2) return '<span class="badge b-amber">Due ' + (d <= 1 ? "tomorrow" : "in " + d + " days") + "</span>";
+    return '<span class="badge b-navy">Due ' + fmtDate(iso) + "</span>";
+  };
+  const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+  const toLocalInput = (iso) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d)) return "";
+    const p = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+  };
+  const fromLocalInput = (v) => v ? new Date(v).toISOString() : "";
+  let toastT;
+  const loading = '<div class="loading"><div class="spin"></div>Loading…</div>';
+  const ICON = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+    quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg>',
+    hw: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a7 7 0 0 1 4 6.5"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+    out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>'
+  };
+  const S = { token: store.get("lms_token"), user: null };
+  async function api(action, data) {
+    if (!API_URL) {
+      throw new Error("The portal is not connected yet. (Teacher: paste the Apps Script URL into API_URL in lms/index.html.)");
+    }
+    let res;
+    const ac = window.AbortController ? new AbortController() : null;
+    const tm = ac && setTimeout(() => ac.abort(), 4e4);
+    try {
+      res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action, token: S.token }, data || {})), signal: ac ? ac.signal : void 0 });
+    } catch (e) {
+      throw new Error(e && e.name === "AbortError" ? "The server is taking too long to reply. Please try again." : "Could not connect. Please check your internet connection and try again.");
+    } finally {
+      if (tm) clearTimeout(tm);
+    }
+    let j;
+    try {
+      j = await res.json();
+    } catch (e) {
+      throw new Error("The server sent an unexpected reply. Please try again.");
+    }
+    if (j.auth === false) {
+      S.token = null;
+      S.user = null;
+      store.set("lms_token", null);
+      go2("#/login");
+      throw new Error(j.error);
+    }
+    if (!j.ok) throw new Error(j.error || "Something went wrong.");
+    return j;
+  }
+  async function busy(btn, fn) {
+    if (btn) {
+      btn.disabled = true;
+      btn.dataset.t = btn.innerHTML;
+      btn.innerHTML = '<span class="spin" style="width:16px;height:16px;border-width:2px"></span> Please wait';
+    }
+    try {
+      return await fn();
+    } catch (e) {
+      toast2(e.message, true);
+    } finally {
+      if (btn && btn.isConnected) {
+        btn.disabled = false;
+        btn.innerHTML = btn.dataset.t;
+      }
+    }
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && $("#modal-root").firstChild) closeModal2();
+  });
+  const root = $("#root");
+  window.addEventListener("hashchange", route);
+  async function route() {
+    closeModal2();
+    const h = location.hash || "#/";
+    const [, p1, p2, p3] = h.split("/");
+    if (!S.token) {
+      return renderLogin2();
+    }
+    if (!S.user) {
+      root.innerHTML = loading;
+      try {
+        S.user = (await api("me")).user;
+      } catch (e) {
+        return renderLogin2(e.message);
+      }
+    }
+    if (S.user.mustChange && p1 !== "account") return go2("#/account");
+    const T = S.user.role === "teacher";
+    window.scrollTo(0, 0);
+    if (T && (!p1 || p1 === "admin")) {
+      const v2 = p2 || "home";
+      shell2(v2, T);
+      const views2 = { home: aHome, students: aStudents, lessons: aLessons, quizzes: aQuizzes, quiz: aQuizEdit, results: aQuizResults, homework: aHomework, hw: aHwMark, announcements: aAnn, report: aReport, import: aImport };
+      return (views2[v2] || aHome)(p3);
+    }
+    const v = p1 || "home";
+    shell2(v, T);
+    const views = { home: sHome, course: sCourse, lesson: sLesson, quizzes: sQuizzes, quiz: sQuiz, result: sResult, homework: sHomework, account: sAccount2 };
+    (views[v] || sHome)(p2);
+  }
+  const main = () => $("#main");
+  async function sHome() {
+    var _a;
+    document.title = "Home · Student Portal";
+    const m = main();
+    m.innerHTML = head2("Welcome, " + esc(S.user.name.split(" ")[0]) + " 👋", esc(LEVELS[S.user.level] || "") + " Computer Science") + loading;
+    try {
+      const d = await api("dashboard");
+      const st = d.stats;
+      m.innerHTML = head2("Welcome, " + esc(S.user.name.split(" ")[0]) + " 👋", esc(LEVELS[S.user.level] || "") + " Computer Science" + (S.user.batch ? " · " + esc(S.user.batch) : "")) + '\n    <div class="tiles"><div class="tile hl"><b>'.concat(pct(st.lessonsDone, st.lessonsTotal), "%</b><span>Course complete (").concat(st.lessonsDone, "/").concat(st.lessonsTotal, ' lessons)</span></div>\n      <div class="tile"><b>').concat(st.quizAvg === null ? "–" : st.quizAvg + "%", '</b><span>Average quiz score</span></div>\n      <div class="tile"><b>').concat(st.quizzesTaken, "/").concat(st.quizzesTotal, '</b><span>Quizzes taken</span></div>\n      <div class="tile"><b>').concat(st.hwPending, '</b><span>Homework to submit</span></div></div>\n    <div class="two"><div class="cards">\n      <div class="card"><div class="spread" style="margin-bottom:8px"><h2>📢 Announcements</h2></div>\n        ').concat(d.announcements.length ? d.announcements.map((a) => '<div class="list-i"><span class="dot"></span><div><b>'.concat(esc(a.title), '</b><div class="small muted">').concat(fmtDate(a.at), '</div><div class="prose small" style="margin-top:4px">').concat(md2(a.body), "</div></div></div>")).join("") : '<p class="muted small">No announcements yet.</p>', '</div>\n      <div class="card"><div class="spread" style="margin-bottom:8px"><h2>Progress by topic</h2><a href="#/course" class="small">Open course →</a></div>\n        ').concat(d.topics.length ? d.topics.map((t) => '<div class="prow"><b>'.concat(esc(t.topic), ". ").concat(esc(topicName(S.user.level, t.topic)), '</b><div class="bar"><i style="width:').concat(pct(t.done, t.total), '%"></i></div><span>').concat(t.done, "/").concat(t.total, "</span></div>")).join("") : '<p class="muted small">Lessons will appear here once Sir Inqilab adds them.</p>', '</div>\n    </div><div class="cards">\n      <div class="card"><h2 style="margin-bottom:6px">📝 Homework due</h2>').concat(d.pending.length ? d.pending.map((h) => '<div class="list-i"><div style="flex:1"><a href="#/homework" style="font-weight:700;text-decoration:none;color:var(--ink)">'.concat(esc(h.title), '</a><div style="margin-top:4px">').concat(dueLabel(h.due), "</div></div></div>")).join("") : '<p class="muted small">You\'re all caught up. 🎉</p>', '</div>\n      <div class="card"><h2 style="margin-bottom:6px">🧠 New quizzes</h2>').concat(d.newQuizzes.length ? d.newQuizzes.map((q) => '<div class="list-i"><div style="flex:1"><b>'.concat(esc(q.title), '</b><div class="small muted">Topic ').concat(esc(q.topic), " · ").concat(q.count, ' questions</div></div><a class="btn btn-o btn-sm" href="#/quiz/').concat(encodeURIComponent(q.id), '">Start</a></div>')).join("") : '<p class="muted small">No new quizzes right now.</p>', "</div>\n      ").concat(d.marked.length ? '<div class="card"><h2 style="margin-bottom:6px">✅ Recently marked</h2>'.concat(d.marked.map((h) => '<div class="list-i"><div style="flex:1"><b>'.concat(esc(h.title), '</b><div class="small muted">').concat(esc(h.submission.feedback || ""), '</div></div><span class="badge b-green">').concat(esc(h.submission.marks)).concat(h.maxMarks ? " / " + esc(h.maxMarks) : "", "</span></div>")).join(""), "</div>") : "", "\n    </div></div>");
+    } catch (e) {
+      m.innerHTML += '<div class="err">'.concat(esc(e.message), "</div>");
+      (_a = $(".loading", m)) == null ? void 0 : _a.remove();
+    }
+  }
+  let courseCache = null;
+  async function sCourse() {
+    document.title = "My Course · Student Portal";
+    const m = main();
+    m.innerHTML = head2("My Course", esc(LEVELS[S.user.level] || "")) + loading;
+    try {
+      const c = courseCache = await api("course");
+      const done = new Set(c.done);
+      const by = {};
+      c.lessons.forEach((l) => (by[l.topic] = by[l.topic] || []).push(l));
+      const keys = Object.keys(by).sort((a, b) => a - b);
+      const firstOpen = keys.find((k) => by[k].some((l) => !done.has(l.id)));
+      m.innerHTML = head2("My Course", "".concat(esc(LEVELS[S.user.level] || ""), " · ").concat(c.done.length, " of ").concat(c.lessons.length, " lessons done")) + (keys.length ? keys.map((k) => {
+        const ls = by[k];
+        const n = ls.filter((l) => done.has(l.id)).length;
+        return '<details class="topic"'.concat(k === firstOpen ? " open" : "", '><summary><div class="tnum">').concat(esc(k), "</div><div><h3>").concat(esc(topicName(S.user.level, k)), '</h3><div class="small muted">').concat(n, " of ").concat(ls.length, ' done</div></div><div class="bar tbar"><i style="width:').concat(pct(n, ls.length), '%"></i></div><span class="chev">›</span></summary>\n        ').concat(ls.map((l) => '<div class="lesson"><a href="#/lesson/'.concat(encodeURIComponent(l.id), '"><span class="ltype">').concat((LTYPES[l.type] || LTYPES.link)[0], "</span><span>").concat(esc(l.title), '<div class="small muted" style="font-weight:500">').concat((LTYPES[l.type] || LTYPES.link)[1], '</div></span></a>\n          <button class="tick').concat(done.has(l.id) ? " on" : "", '" data-id="').concat(esc(l.id), '" aria-label="Mark as done" title="Mark as done">✓</button></div>')).join(""), "</details>");
+      }).join("") : '<div class="card empty"><b>No lessons yet</b>Sir Inqilab will add lessons for your course soon.</div>');
+      $$(".tick", m).forEach((b) => b.onclick = () => toggleDone(b));
+    } catch (e) {
+      m.innerHTML = head2("My Course") + '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function toggleDone(b) {
+    const on = !b.classList.contains("on");
+    b.classList.toggle("on", on);
+    try {
+      await api("markDone", { lessonId: b.dataset.id, done: on });
+      if (courseCache) {
+        courseCache.done = on ? [.../* @__PURE__ */ new Set([...courseCache.done, b.dataset.id])] : courseCache.done.filter((x) => x !== b.dataset.id);
+      }
+    } catch (e) {
+      b.classList.toggle("on", !on);
+      toast2(e.message, true);
+    }
+  }
+  async function sLesson(id) {
+    const m = main();
+    m.innerHTML = loading;
+    try {
+      const c = courseCache || (courseCache = await api("course"));
+      const l = c.lessons.find((x) => x.id === id);
+      if (!l) {
+        m.innerHTML = '<div class="card empty"><b>Lesson not found</b><a href="#/course">Back to course</a></div>';
+        return;
+      }
+      document.title = l.title + " · Student Portal";
+      const same = c.lessons.filter((x) => x.topic === l.topic);
+      const i = same.findIndex((x) => x.id === id);
+      const prev = same[i - 1], next = same[i + 1];
+      const url = safeUrl2(l.url);
+      let view = "";
+      if (l.type === "video" && ytId2(url)) view = '<div class="viewer"><iframe src="https://www.youtube-nocookie.com/embed/'.concat(ytId2(url), '?rel=0" allow="accelerometer; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="').concat(esc(l.title), '"></iframe></div>');
+      else if (l.type === "drive" && driveId2(url)) view = '<div class="viewer doc"><iframe src="https://drive.google.com/file/d/'.concat(driveId2(url), '/preview" title="').concat(esc(l.title), '" allow="autoplay"></iframe></div>');
+      else if (url) view = '<div class="card"><a class="btn btn-n" href="'.concat(esc(url), '" target="_blank" rel="noopener">Open ').concat(l.type === "pdf" ? "the PDF" : "the link", " ↗</a></div>");
+      const isDone = c.done.includes(l.id);
+      m.innerHTML = '<p class="small" style="margin-bottom:10px"><a href="#/course">← '.concat(esc(l.topic), ". ").concat(esc(topicName(S.user.level, l.topic)), '</a></p>\n      <div class="page-h"><div><h1>').concat(esc(l.title), "</h1><p>").concat((LTYPES[l.type] || LTYPES.link)[1], '</p></div><div class="row">').concat(url && l.type === "drive" ? '<a class="btn btn-g" href="'.concat(esc(url), '" target="_blank" rel="noopener">Open file ↗</a>') : "", '<button class="btn ').concat(isDone ? "btn-g" : "btn-o", '" id="md">').concat(isDone ? "✓ Done" : "Mark as done", "</button></div></div>\n      ").concat(view).concat(l.body ? '<div class="card prose" style="margin-top:16px">'.concat(md2(l.body), "</div>") : "", "\n      ").concat(url && view.includes("iframe") ? '<p class="small" style="margin-top:10px"><a href="'.concat(esc(url), '" target="_blank" rel="noopener">Not loading? Open it in a new tab ↗</a></p>') : "", '\n      <div class="spread" style="margin-top:22px">').concat(prev ? '<a class="btn btn-g" href="#/lesson/'.concat(encodeURIComponent(prev.id), '">← ').concat(esc(prev.title), "</a>") : "<span></span>").concat(next ? '<a class="btn btn-n" href="#/lesson/'.concat(encodeURIComponent(next.id), '">').concat(esc(next.title), " →</a>") : "", "</div>");
+      $("#md").onclick = async () => {
+        const b = $("#md");
+        const on = !c.done.includes(l.id);
+        try {
+          await api("markDone", { lessonId: l.id, done: on });
+          c.done = on ? [...c.done, l.id] : c.done.filter((x) => x !== l.id);
+          b.className = "btn " + (on ? "btn-g" : "btn-o");
+          b.textContent = on ? "✓ Done" : "Mark as done";
+          if (on) toast2("Nice! Lesson marked as done.");
+        } catch (e) {
+          toast2(e.message, true);
+        }
+      };
+    } catch (e) {
+      m.innerHTML = '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function sQuizzes() {
+    document.title = "Quizzes · Student Portal";
+    const m = main();
+    m.innerHTML = head2("Quizzes", "Test yourself. You get your mark straight away, with explanations.") + loading;
+    try {
+      const { quizzes } = await api("quizzes");
+      quizzes.sort((a, b) => (a.attemptsUsed ? 1 : 0) - (b.attemptsUsed ? 1 : 0) || Number(a.topic) - Number(b.topic));
+      m.innerHTML = head2("Quizzes", "Test yourself. You get your mark straight away, with explanations.") + (quizzes.length ? '<div class="tbl-w"><table class="stack"><thead><tr><th>Quiz</th><th>Topic</th><th class="num">Questions</th><th class="num">Best score</th><th></th></tr></thead><tbody>\n      '.concat(quizzes.map((q) => {
+        const left = q.attemptsAllowed ? q.attemptsAllowed - q.attemptsUsed : null;
+        const can = left === null || left > 0;
+        return '<tr><td data-l="Quiz"><b>'.concat(esc(q.title), "</b>").concat(q.attemptsAllowed ? '<div class="small muted">'.concat(q.attemptsUsed, "/").concat(q.attemptsAllowed, " attempts used</div>") : "", '</td><td data-l="Topic">').concat(esc(q.topic), ". ").concat(esc(topicName(S.user.level, q.topic)), '</td><td class="num" data-l="Questions">').concat(q.count, '</td>\n        <td class="num" data-l="Best score">').concat(q.best === null ? '<span class="badge b-grey">Not taken</span>' : '<span class="badge '.concat(pct(q.best, q.total) >= 70 ? "b-green" : pct(q.best, q.total) >= 50 ? "b-amber" : "b-red", '">').concat(q.best, "/").concat(q.total, " · ").concat(pct(q.best, q.total), "%</span>"), '</td>\n        <td data-l=""><div class="actions">').concat(q.lastAttemptId ? '<a class="btn btn-g btn-sm" href="#/result/'.concat(encodeURIComponent(q.lastAttemptId), '">Review</a>') : "").concat(can ? '<a class="btn '.concat(q.attemptsUsed ? "btn-g" : "btn-o", ' btn-sm" href="#/quiz/').concat(encodeURIComponent(q.id), '">').concat(q.attemptsUsed ? "Try again" : "Start", "</a>") : "", "</div></td></tr>");
+      }).join(""), "</tbody></table></div>") : '<div class="card empty"><b>No quizzes yet</b>Quizzes from Sir Inqilab will appear here.</div>');
+    } catch (e) {
+      m.innerHTML = head2("Quizzes") + '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function sQuiz(id) {
+    const m = main();
+    m.innerHTML = loading;
+    try {
+      const { quiz } = await api("quizStart", { id });
+      document.title = quiz.title + " · Quiz";
+      const ans = new Array(quiz.questions.length).fill(null);
+      m.innerHTML = '<p class="small" style="margin-bottom:10px"><a href="#/quizzes">← All quizzes</a></p>' + head2(esc(quiz.title), "Topic ".concat(esc(quiz.topic), " · ").concat(quiz.questions.length, " questions").concat(quiz.attemptsAllowed ? " · attempt ".concat(quiz.attemptsUsed + 1, " of ").concat(quiz.attemptsAllowed) : "")) + quiz.questions.map((q, i) => '<div class="qcard"><div class="qn">Question '.concat(i + 1, " of ").concat(quiz.questions.length, '</div><div class="qt">').concat(esc(q.q), "</div>").concat(q.code ? "<pre>".concat(esc(q.code), "</pre>") : "", "\n        ").concat(q.options.map((o, j) => '<button class="opt" data-q="'.concat(i, '" data-o="').concat(j, '"><span class="l">').concat("ABCDEFGH"[j], "</span><span>").concat(esc(o), "</span></button>")).join(""), "</div>")).join("") + '<div class="sticky-sub"><span class="muted" id="cnt">0 of '.concat(quiz.questions.length, ' answered</span><button class="btn btn-o" id="sub">Submit answers</button></div>');
+      $$(".opt", m).forEach((b) => b.onclick = () => {
+        const q = +b.dataset.q;
+        ans[q] = +b.dataset.o;
+        $$('.opt[data-q="'.concat(q, '"]'), m).forEach((x) => x.classList.toggle("sel", x === b));
+        $("#cnt").textContent = ans.filter((a) => a !== null).length + " of " + ans.length + " answered";
+      });
+      $("#sub").onclick = async () => {
+        const left = ans.filter((a) => a === null).length;
+        if (left && !await ask2("Submit now?", "You have ".concat(left, " unanswered question").concat(left > 1 ? "s" : "", ". Unanswered questions get no marks."), "Submit anyway", false)) return;
+        busy($("#sub"), async () => {
+          const r = await api("quizSubmit", { id, answers: ans });
+          renderResult2(r.result, true);
+        });
+      };
+    } catch (e) {
+      m.innerHTML = '<p class="small" style="margin-bottom:10px"><a href="#/quizzes">← All quizzes</a></p><div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function sResult(attemptId) {
+    const m = main();
+    m.innerHTML = loading;
+    try {
+      const r = await api("quizReview", { attemptId });
+      renderResult2(r.result, false);
+    } catch (e) {
+      m.innerHTML = '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function sHomework() {
+    document.title = "Homework · Student Portal";
+    const m = main();
+    m.innerHTML = head2("Homework", "Submit your work here and see your marks and feedback.") + loading;
+    try {
+      const { homework } = await api("homework");
+      m.innerHTML = head2("Homework", "Submit your work here and see your marks and feedback.") + (homework.length ? homework.map((h) => {
+        const s = h.submission;
+        const st = s ? s.markedAt ? '<span class="badge b-green">Marked · '.concat(esc(s.marks)).concat(h.maxMarks ? " / " + esc(h.maxMarks) : "", "</span>") : '<span class="badge b-navy">Submitted '.concat(fmtDT(s.at), "</span>").concat(s.late ? ' <span class="badge b-amber">Late</span>' : "") : dueLabel(h.due);
+        return '<div class="card" id="h-'.concat(esc(h.id), '"><div class="spread"><h2>').concat(esc(h.title), '</h2><div class="row">').concat(st, "</div></div>\n        ").concat(h.due ? '<p class="small muted" style="margin-top:4px">Due '.concat(fmtDT(h.due)).concat(h.maxMarks ? " · " + esc(h.maxMarks) + " marks" : "", "</p>") : "", "\n        ").concat(h.instructions ? '<div class="prose" style="margin-top:12px">'.concat(md2(h.instructions), "</div>") : "", "\n        ").concat(safeUrl2(h.attachUrl) ? '<p style="margin-top:8px"><a class="btn btn-g btn-sm" href="'.concat(esc(safeUrl2(h.attachUrl)), '" target="_blank" rel="noopener">📎 Open worksheet ↗</a></p>') : "", "\n        ").concat(s && s.markedAt ? '<div class="expl" style="margin-top:14px;border-color:var(--green);background:var(--green-t)"><b>Marks: '.concat(esc(s.marks)).concat(h.maxMarks ? " / " + esc(h.maxMarks) : "", "</b>").concat(s.feedback ? '<div style="margin-top:4px;white-space:pre-wrap">'.concat(esc(s.feedback), "</div>") : "", "</div>") : "", "\n        ").concat(s ? '<div class="small muted" style="margin-top:12px">Your submission: '.concat(s.fileName ? "📄 " + esc(s.fileName) : "").concat(s.fileName && s.text ? " + " : "").concat(s.text ? "typed answer" : "", "</div>") : "", "\n        ").concat(!s || !s.markedAt ? '<div style="margin-top:14px"><button class="btn '.concat(s ? "btn-g" : "btn-o", '" data-sub="').concat(esc(h.id), '">').concat(s ? "Change my submission" : "Submit homework", "</button></div>") : "", "</div>");
+      }).join("") : '<div class="card empty"><b>No homework yet</b>When Sir Inqilab sets homework it will appear here.</div>');
+      $$("[data-sub]", m).forEach((b) => b.onclick = () => hwSubmitForm2(homework.find((h) => h.id === b.dataset.sub)));
+    } catch (e) {
+      m.innerHTML = head2("Homework") + '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  const lvlSelect = (id, val, withAll) => '<select class="in" id="'.concat(id, '">').concat(withAll ? '<option value="ALL"'.concat(val === "ALL" ? " selected" : "", ">All levels</option>") : "").concat(Object.keys(LEVELS).map((k) => '<option value="'.concat(k, '"').concat(k === val ? " selected" : "", ">").concat(LEVELS[k], "</option>")).join(""), "</select>");
+  const topicOptions = (lv, val) => Object.keys(TOPICS[lv] || {}).map((t) => '<option value="'.concat(t, '"').concat(String(t) === String(val) ? " selected" : "", ">").concat(t, ". ").concat(esc(TOPICS[lv][t]), "</option>")).join("");
+  let usersCache = null;
+  async function batches() {
+    try {
+      usersCache = usersCache || (await api("users")).users;
+    } catch (e) {
+      usersCache = [];
+    }
+    return [...new Set(usersCache.filter((u) => u.batch).map((u) => u.batch))].sort();
+  }
+  const batchList = (b) => '<datalist id="bl">'.concat(b.map((x) => '<option value="'.concat(esc(x), '">')).join(""), "</datalist>");
+  async function aHome() {
+    document.title = "Dashboard · Teacher admin";
+    const m = main();
+    m.innerHTML = head2("Dashboard", "Welcome back, Sir.") + loading;
+    try {
+      const d = await api("adminDashboard");
+      const s = d.stats;
+      m.innerHTML = head2("Dashboard", "Welcome back, Sir.", '<a class="btn btn-o" href="#/admin/students">+ Add students</a>') + '\n     <div class="tiles"><div class="tile hl"><b>'.concat(s.students, "</b><span>Active students (O ").concat(s.byLevel.OL, " · AS ").concat(s.byLevel.AS, " · A2 ").concat(s.byLevel.A2, ')</span></div>\n      <div class="tile"><b>').concat(s.toMark, '</b><span>Homework to mark</span></div><div class="tile"><b>').concat(s.activeWeek, '</b><span>Students active this week</span></div><div class="tile"><b>').concat(s.attemptsWeek, '</b><span>Quiz attempts this week</span></div></div>\n     <div class="two"><div class="card"><div class="spread" style="margin-bottom:6px"><h2>Waiting to be marked</h2><a class="small" href="#/admin/homework">All homework →</a></div>\n       ').concat(d.toMark.length ? d.toMark.map((t) => '<div class="list-i"><div style="flex:1"><b>'.concat(esc(t.student), "</b> · ").concat(esc(t.hwTitle || ""), '<div class="small muted">').concat(esc(LEVELS[t.level] || ""), " · submitted ").concat(ago(t.at)).concat(t.late ? ' · <span class="badge b-amber">Late</span>' : "", '</div></div><a class="btn btn-g btn-sm" href="#/admin/hw/').concat(encodeURIComponent(t.hwId), '">Mark</a></div>')).join("") : '<p class="muted small">Nothing to mark right now. 🎉</p>', '</div>\n      <div class="card"><h2 style="margin-bottom:10px">Quick actions</h2><div class="cards">\n        <a class="btn btn-g" href="#/admin/lessons">📚 Add a lesson</a><a class="btn btn-g" href="#/admin/quiz/new">🧠 Create a quiz</a><a class="btn btn-g" href="#/admin/homework">📝 Set homework</a><a class="btn btn-g" href="#/admin/announcements">📢 Post an announcement</a><a class="btn btn-g" href="#/admin/report">📈 See progress report</a><a class="btn btn-g" href="#/admin/import">📦 Import ready-made lessons &amp; quizzes</a></div>\n        <p class="small muted" style="margin-top:14px">').concat(s.lessons, " lessons · ").concat(s.quizzes, " quizzes · ").concat(s.homework, " homework tasks</p></div></div>");
+    } catch (e) {
+      m.innerHTML = head2("Dashboard") + '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function aStudents() {
+    document.title = "Students · Teacher admin";
+    const m = main();
+    m.innerHTML = head2("Students") + loading;
+    try {
+      usersCache = (await api("users")).users;
+      const draw = () => {
+        var _a, _b, _c;
+        const q = (((_a = $("#sq")) == null ? void 0 : _a.value) || "").toLowerCase(), lv = ((_b = $("#sl")) == null ? void 0 : _b.value) || "", bt = ((_c = $("#sb")) == null ? void 0 : _c.value) || "";
+        const list = usersCache.filter((u) => u.role === "student" && (!lv || u.level === lv) && (!bt || u.batch === bt) && (!q || (u.name + " " + u.username).toLowerCase().includes(q))).sort((a, b) => a.name.localeCompare(b.name));
+        $("#st").innerHTML = list.length ? '<div class="tbl-w"><table class="stack"><thead><tr><th>Name</th><th>Username</th><th>Course</th><th>Batch</th><th>Last login</th><th></th></tr></thead><tbody>'.concat(list.map((u) => '<tr>\n        <td data-l="Name"><b>'.concat(esc(u.name), "</b>").concat(u.active ? "" : ' <span class="badge b-grey">Inactive</span>').concat(u.mustChange ? ' <span class="badge b-amber">New</span>' : "", '</td><td data-l="Username" class="mono">').concat(esc(u.username), '</td><td data-l="Course">').concat(esc(LEVELS[u.level] || u.level), '</td><td data-l="Batch">').concat(esc(u.batch || "–"), '</td><td data-l="Last login">').concat(ago(u.lastLogin), '</td>\n        <td data-l=""><div class="actions"><button class="btn btn-g btn-sm" data-e="').concat(esc(u.id), '">Edit</button><button class="btn btn-g btn-sm" data-p="').concat(esc(u.id), '">Reset password</button></div></td></tr>')).join(""), '</tbody></table></div>\n        <p class="small muted" style="margin-top:8px">').concat(list.length, " student").concat(list.length === 1 ? "" : "s", "</p>") : '<div class="card empty"><b>No students found</b>Add students with the buttons above.</div>';
+        $$("[data-e]", m).forEach((b) => b.onclick = () => studentForm(usersCache.find((u) => u.id === b.dataset.e)));
+        $$("[data-p]", m).forEach((b) => b.onclick = async () => {
+          const u = usersCache.find((x) => x.id === b.dataset.p);
+          if (!await ask2("Reset password?", "A new password will be created for ".concat(u.name, ". Their old password will stop working."), "Reset password", false)) return;
+          busy(b, async () => {
+            const r = await api("userResetPassword", { id: u.id });
+            showCreds2(r.created, "New password");
+          });
+        });
+      };
+      const bs = [...new Set(usersCache.filter((u) => u.batch).map((u) => u.batch))].sort();
+      m.innerHTML = head2("Students", "".concat(usersCache.filter((u) => u.role === "student" && u.active).length, " active students"), '<button class="btn btn-g" id="bulk">Add many</button><button class="btn btn-o" id="add1">+ Add student</button>') + '<div class="filters"><input class="in" id="sq" placeholder="Search name or username" style="flex:1;min-width:200px"><select class="in" id="sl"><option value="">All courses</option>'.concat(Object.keys(LEVELS).map((k) => '<option value="'.concat(k, '">').concat(LEVELS[k], "</option>")).join(""), '</select><select class="in" id="sb"><option value="">All batches</option>').concat(bs.map((b) => "<option>".concat(esc(b), "</option>")).join(""), '</select></div><div id="st"></div>');
+      ["sq", "sl", "sb"].forEach((i) => $("#" + i).oninput = draw);
+      draw();
+      $("#add1").onclick = () => studentForm(null);
+      $("#bulk").onclick = bulkForm;
+    } catch (e) {
+      m.innerHTML = head2("Students") + '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function studentForm(u) {
+    const bs = await batches();
+    const isNew = !u;
+    u = u || { name: "", level: "OL", batch: "", username: "", active: true };
+    const md_ = modal2(
+      isNew ? "Add a student" : "Edit student",
+      "".concat(batchList(bs), '\n   <div class="fld"><label class="f" for="fn">Full name</label><input class="in" id="fn" value="').concat(esc(u.name), '" required></div>\n   <div class="grid2"><div class="fld"><label class="f" for="fl">Course</label>').concat(lvlSelect("fl", u.level), '</div><div class="fld"><label class="f" for="fb">Batch / class (optional)</label><input class="in" id="fb" list="bl" value="').concat(esc(u.batch), '" placeholder="e.g. AS26 HFS"></div></div>\n   <div class="grid2"><div class="fld"><label class="f" for="fu">Username ').concat(isNew ? "(leave empty to create one)" : "", '</label><input class="in mono" id="fu" value="').concat(esc(u.username), '" autocapitalize="none"></div>\n   ').concat(isNew ? '<div class="fld"><label class="f" for="fp">Password (leave empty to create one)</label><input class="in mono" id="fp"></div>' : '<div class="fld"><label class="check"><input type="checkbox" id="fa"'.concat(u.active ? " checked" : "", '> Account active</label><p class="small muted">Untick to stop this student logging in (their work is kept).</p></div>'), "</div>"),
+      { footer: "".concat(isNew ? "" : '<button class="btn btn-r" id="fdel" style="margin-right:auto">Delete student</button>', '<button class="btn btn-g" data-close>Cancel</button><button class="btn btn-o" id="fs">').concat(isNew ? "Add student" : "Save", "</button>") }
+    );
+    $("#fs", md_).onclick = () => busy($("#fs"), async () => {
+      const item = { id: isNew ? void 0 : u.id, name: $("#fn").value, level: $("#fl").value, batch: $("#fb").value, username: $("#fu").value, password: isNew ? $("#fp").value : void 0, active: isNew ? true : $("#fa").checked };
+      const r = await api("userSave", { item });
+      usersCache = null;
+      closeModal2();
+      await aStudents();
+      if (r.created) showCreds2(r.created, "Student added");
+      else toast2("Saved ✓");
+    });
+    if (!isNew) $("#fdel", md_).onclick = async () => {
+      if (!await ask2("Delete " + u.name + "?", 'This permanently deletes the student and all their quiz attempts, progress and homework submissions. To keep their work, untick "Account active" instead.')) return;
+      try {
+        await api("userDelete", { id: u.id });
+        usersCache = null;
+        toast2("Student deleted");
+        aStudents();
+      } catch (e) {
+        toast2(e.message, true);
+      }
+    };
+  }
+  async function bulkForm() {
+    const bs = await batches();
+    const md_ = modal2(
+      "Add many students",
+      "".concat(batchList(bs), '<p class="small muted" style="margin-bottom:12px">Paste one student per line. You can paste straight from Excel or Google Sheets: <b>Name</b>, then optionally <b>Course</b> (OL, AS or A2) and <b>Batch</b>, separated by commas or tabs.</p>\n    <div class="creds" style="margin-bottom:14px">Ali Khan, AS, AS26 HFS\nSara Ahmed, AS, AS26 HFS\nZaid Iqbal</div>\n    <div class="grid2"><div class="fld"><label class="f" for="bl1">Default course</label>').concat(lvlSelect("bl1", "OL"), '</div><div class="fld"><label class="f" for="bb1">Default batch (optional)</label><input class="in" id="bb1" list="bl"></div></div>\n    <div class="fld"><label class="f" for="bt">Students</label><textarea class="in" id="bt" style="min-height:180px" placeholder="One student per line"></textarea></div>'),
+      { wide: true, footer: '<button class="btn btn-g" data-close>Cancel</button><button class="btn btn-o" id="bs">Create accounts</button>' }
+    );
+    $("#bs", md_).onclick = () => busy($("#bs"), async () => {
+      const r = await api("userBulkAdd", { text: $("#bt").value, level: $("#bl1").value, batch: $("#bb1").value });
+      usersCache = null;
+      closeModal2();
+      await aStudents();
+      showCreds2(r.created, r.created.length + " students added");
+    });
+  }
+  let lessonLevel = "OL";
+  async function aLessons() {
+    document.title = "Lessons · Teacher admin";
+    const m = main();
+    m.innerHTML = head2("Lessons") + loading;
+    try {
+      const { lessons } = await api("lessonsAll");
+      const draw = () => {
+        const ls = lessons.filter((l) => l.level === lessonLevel);
+        const by = {};
+        ls.forEach((l) => (by[l.topic] = by[l.topic] || []).push(l));
+        $("#ll").innerHTML = Object.keys(TOPICS[lessonLevel]).map((t) => '<details class="topic"'.concat(by[t] ? " open" : "", '><summary><div class="tnum">').concat(t, "</div><div><h3>").concat(esc(TOPICS[lessonLevel][t]), '</h3><div class="small muted">').concat((by[t] || []).length, " lesson").concat((by[t] || []).length === 1 ? "" : "s", '</div></div><button class="btn btn-g btn-sm" data-n="').concat(t, '">+ Add</button><span class="chev">›</span></summary>\n        ').concat((by[t] || []).map((l) => '<div class="lesson"><span class="ltype">'.concat((LTYPES[l.type] || LTYPES.link)[0], '</span><div style="flex:1"><b>').concat(esc(l.title), "</b> ").concat(l.published === "TRUE" ? "" : '<span class="badge b-grey">Hidden</span>', '<div class="small muted">').concat((LTYPES[l.type] || LTYPES.link)[1]).concat(l.order ? " · order " + esc(l.order) : "", '</div></div><button class="btn btn-g btn-sm" data-e="').concat(esc(l.id), '">Edit</button></div>')).join(""), "\n        ").concat((by[t] || []).length ? "" : '<div class="lesson small muted">No lessons in this topic yet.</div>', "</details>")).join("");
+        $$("[data-e]", m).forEach((b) => b.onclick = () => lessonForm2(lessons.find((l) => l.id === b.dataset.e)));
+        $$("[data-n]", m).forEach((b) => b.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          lessonForm2({ level: lessonLevel, topic: b.dataset.n });
+        });
+        $$(".seg button", m).forEach((b) => b.classList.toggle("on", b.dataset.l === lessonLevel));
+      };
+      m.innerHTML = head2("Lessons", "Add notes, videos, Drive files and links for each syllabus topic.", '<button class="btn btn-o" id="nl">+ New lesson</button>') + '<div class="seg" style="margin-bottom:16px">'.concat(Object.keys(LEVELS).map((k) => '<button data-l="'.concat(k, '">').concat(LEVELS[k], "</button>")).join(""), '</div><div id="ll"></div>');
+      $$(".seg button", m).forEach((b) => b.onclick = () => {
+        lessonLevel = b.dataset.l;
+        draw();
+      });
+      $("#nl").onclick = () => lessonForm2({ level: lessonLevel });
+      draw();
+    } catch (e) {
+      m.innerHTML = head2("Lessons") + '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function aQuizzes() {
+    document.title = "Quizzes · Teacher admin";
+    const m = main();
+    m.innerHTML = head2("Quizzes") + loading;
+    try {
+      const { quizzes } = await api("quizzesAll");
+      quizzes.sort((a, b) => String(b.created).localeCompare(String(a.created)));
+      m.innerHTML = head2("Quizzes", "Multiple-choice quizzes are marked automatically.", '<a class="btn btn-o" href="#/admin/quiz/new">+ New quiz</a>') + (quizzes.length ? '<div class="tbl-w"><table class="stack"><thead><tr><th>Quiz</th><th>Course · topic</th><th class="num">Questions</th><th>Status</th><th></th></tr></thead><tbody>\n      '.concat(quizzes.map((q) => '<tr><td data-l="Quiz"><b>'.concat(esc(q.title), "</b>").concat(q.batch ? '<div class="small muted">Batch: '.concat(esc(q.batch), "</div>") : "", '</td><td data-l="Course">').concat(esc(LEVELS[q.level] || q.level), " · ").concat(esc(q.topic), '</td><td class="num" data-l="Questions">').concat(q.questions.length, '</td>\n      <td data-l="Status">').concat(q.published === "TRUE" ? '<span class="badge b-green">Visible</span>' : '<span class="badge b-grey">Hidden</span>', '</td>\n      <td data-l=""><div class="actions"><a class="btn btn-g btn-sm" href="#/admin/results/').concat(encodeURIComponent(q.id), '">Results</a><a class="btn btn-g btn-sm" href="#/admin/quiz/').concat(encodeURIComponent(q.id), '">Edit</a></div></td></tr>')).join(""), "</tbody></table></div>") : '<div class="card empty"><b>No quizzes yet</b>Create your first quiz. You can type questions or paste them in one go.</div>');
+    } catch (e) {
+      m.innerHTML = head2("Quizzes") + '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function aQuizEdit(id) {
+    const m = main();
+    m.innerHTML = loading;
+    let q = { level: "OL", topic: "1", title: "", batch: "", attempts: "0", published: "FALSE", questions: [{ q: "", code: "", options: ["", "", "", ""], answer: null, explanation: "" }] };
+    try {
+      const bs = await batches();
+      if (id && id !== "new") {
+        const all = (await api("quizzesAll")).quizzes;
+        const f = all.find((x) => x.id === id);
+        if (!f) {
+          m.innerHTML = '<div class="err">Quiz not found.</div>';
+          return;
+        }
+        q = JSON.parse(JSON.stringify(f));
+      }
+      document.title = (q.id ? "Edit quiz" : "New quiz") + " · Teacher admin";
+      m.innerHTML = '<p class="small" style="margin-bottom:10px"><a href="#/admin/quizzes">← All quizzes</a></p>' + head2(q.id ? "Edit quiz" : "New quiz", "Tick the correct answer for each question with the green circle.", '<button class="btn btn-g" id="paste">Paste questions</button>') + "".concat(batchList(bs), '<div class="card" style="margin-bottom:16px"><div class="fld"><label class="f" for="qt">Quiz title</label><input class="in" id="qt" value="').concat(esc(q.title), '" placeholder="e.g. Topic 1 · Number systems"></div>\n      <div class="grid3"><div class="fld"><label class="f" for="ql">Course</label>').concat(lvlSelect("ql", q.level), '</div><div class="fld"><label class="f" for="qp">Topic</label><select class="in" id="qp">').concat(topicOptions(q.level, q.topic), '</select></div><div class="fld"><label class="f" for="qb">Only for batch (optional)</label><input class="in" id="qb" list="bl" value="').concat(esc(q.batch), '" placeholder="All batches"></div></div>\n      <div class="grid2"><div class="fld"><label class="f" for="qa">Attempts allowed</label><select class="in" id="qa">').concat([["0", "Unlimited"], ["1", "1 attempt"], ["2", "2 attempts"], ["3", "3 attempts"]].map((o) => '<option value="'.concat(o[0], '"').concat(String(q.attempts || "0") === o[0] ? " selected" : "", ">").concat(o[1], "</option>")).join(""), '</select></div><div class="fld"><label class="check" style="margin-top:28px"><input type="checkbox" id="qv"').concat(q.published === "TRUE" ? " checked" : "", '> Visible to students</label></div></div></div>\n    <div id="qs"></div><button class="btn btn-g" id="addq" style="width:100%">+ Add question</button>\n    <div class="sticky-sub">').concat(q.id ? '<button class="btn btn-r" id="qdel">Delete quiz</button>' : "<span></span>", '<button class="btn btn-o" id="qsave">Save quiz</button></div>');
+      $("#ql").onchange = () => {
+        $("#qp").innerHTML = topicOptions($("#ql").value);
+      };
+      const read = () => {
+        q.questions = $$(".qb", m).map((b) => ({ q: $(".qq", b).value, code: $(".qc", b).value, options: $$(".oo", b).map((i) => i.value), answer: (() => {
+          const r = $$("input[type=radio]", b).findIndex((x) => x.checked);
+          return r < 0 ? null : r;
+        })(), explanation: $(".qe", b).value }));
+      };
+      const draw = () => {
+        $("#qs").innerHTML = q.questions.map((x, i) => '<div class="qb"><div class="spread"><b style="color:var(--navy)">Question '.concat(i + 1, '</b><button class="btn btn-g btn-sm" data-rq="').concat(i, '">Remove</button></div>\n      <textarea class="in qq" style="min-height:70px;margin-top:8px" placeholder="Type the question">').concat(esc(x.q), "</textarea>\n      <details ").concat(x.code ? "open" : "", ' style="margin-top:8px"><summary class="small" style="cursor:pointer;color:var(--orange-d);font-weight:700">+ Add code / pseudocode (optional)</summary><textarea class="in qc mono" style="min-height:80px;margin-top:6px;font-size:14px" placeholder="DECLARE Count : INTEGER">').concat(esc(x.code || ""), '</textarea></details>\n      <div class="opts">').concat(x.options.map((o, j) => '<div class="orow"><label title="Correct answer"><input type="radio" name="r'.concat(i, '"').concat(x.answer === j ? " checked" : "", '></label><input class="in oo" value="').concat(esc(o), '" placeholder="Option ').concat("ABCDEFGH"[j], '"><button class="x" data-ro="').concat(i, "-").concat(j, '" title="Remove option">✕</button></div>')).join(""), "</div>\n      ").concat(x.options.length < 6 ? '<button class="btn btn-g btn-sm" data-ao="'.concat(i, '">+ Option</button>') : "", '\n      <input class="in qe" style="margin-top:10px" value="').concat(esc(x.explanation || ""), '" placeholder="Explanation shown after the answer (recommended)"></div>')).join("");
+        $$("[data-rq]", m).forEach((b) => b.onclick = () => {
+          read();
+          q.questions.splice(+b.dataset.rq, 1);
+          if (!q.questions.length) q.questions.push({ q: "", code: "", options: ["", "", "", ""], answer: null, explanation: "" });
+          draw();
+        });
+        $$("[data-ao]", m).forEach((b) => b.onclick = () => {
+          read();
+          q.questions[+b.dataset.ao].options.push("");
+          draw();
+        });
+        $$("[data-ro]", m).forEach((b) => b.onclick = () => {
+          read();
+          const [i, j] = b.dataset.ro.split("-").map(Number);
+          const x = q.questions[i];
+          if (x.options.length <= 2) return toast2("A question needs at least 2 options.", true);
+          x.options.splice(j, 1);
+          if (x.answer === j) x.answer = null;
+          else if (x.answer > j) x.answer--;
+          draw();
+        });
+      };
+      draw();
+      $("#addq").onclick = () => {
+        read();
+        q.questions.push({ q: "", code: "", options: ["", "", "", ""], answer: null, explanation: "" });
+        draw();
+        $$(".qq", m).pop().focus();
+      };
+      $("#paste").onclick = () => {
+        const md_ = modal2("Paste questions", '<p class="small muted" style="margin-bottom:10px">Paste questions in this format. Put <b>*</b> after the correct option. Leave a blank line between questions.</p>\n      <div class="creds" style="margin-bottom:12px">Q: What is the denary value of binary 101?\nA) 3\nB) 5 *\nC) 6\nD) 7\nExplanation: 4 + 1 = 5\n\nQ: Which gate outputs 1 only when both inputs are 1?\nA) OR\nB) AND *\nC) XOR\nD) NOR</div>\n      <textarea class="in" id="pt" style="min-height:220px" placeholder="Paste here"></textarea>', { wide: true, footer: '<button class="btn btn-g" data-close>Cancel</button><button class="btn btn-o" id="pa">Add these questions</button>' });
+        $("#pa", md_).onclick = () => {
+          const parsed = parseQuestions2($("#pt").value);
+          if (!parsed.length) return toast2("No questions found. Check the format.", true);
+          read();
+          q.questions = q.questions.filter((x) => x.q.trim()).concat(parsed);
+          closeModal2();
+          draw();
+          toast2(parsed.length + " questions added");
+        };
+      };
+      $("#qsave").onclick = () => busy($("#qsave"), async () => {
+        read();
+        const item = {
+          id: q.id,
+          title: $("#qt").value.trim(),
+          level: $("#ql").value,
+          topic: $("#qp").value,
+          batch: $("#qb").value.trim(),
+          attempts: $("#qa").value,
+          published: $("#qv").checked,
+          questions: q.questions.filter((x) => x.q.trim()).map((x) => {
+            const opts = [];
+            let ans = null;
+            x.options.forEach((o, j) => {
+              if (o.trim()) {
+                if (j === x.answer) ans = opts.length;
+                opts.push(o.trim());
+              }
+            });
+            return { q: x.q.trim(), code: x.code, options: opts, answer: ans, explanation: x.explanation.trim() };
+          })
+        };
+        if (!item.title) throw new Error("Please give the quiz a title.");
+        const bad = item.questions.findIndex((x) => x.answer === null);
+        if (bad >= 0) throw new Error("Question " + (bad + 1) + ": tick the correct answer (green circle).");
+        const r = await api("quizSave", { item });
+        toast2("Quiz saved ✓" + (item.published ? "" : ' (hidden from students until you tick "Visible")'));
+        go2("#/admin/quizzes");
+      });
+      if (q.id) $("#qdel").onclick = async () => {
+        if (!await ask2("Delete this quiz?", "The quiz and all students' attempts and scores for it will be deleted.")) return;
+        try {
+          await api("quizDelete", { id: q.id });
+          toast2("Quiz deleted");
+          go2("#/admin/quizzes");
+        } catch (e) {
+          toast2(e.message, true);
+        }
+      };
+    } catch (e) {
+      m.innerHTML = '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function aQuizResults(id) {
+    const m = main();
+    m.innerHTML = loading;
+    try {
+      const r = await api("quizResults", { id });
+      document.title = "Results · " + r.quiz.title;
+      const avg = r.attempts.length ? Math.round(100 * r.attempts.reduce((s, a) => s + a.score / Math.max(1, a.total), 0) / r.attempts.length) : null;
+      m.innerHTML = '<p class="small" style="margin-bottom:10px"><a href="#/admin/quizzes">← All quizzes</a></p>' + head2("Results: " + esc(r.quiz.title), "".concat(r.attempts.length, " attempts").concat(avg === null ? "" : " · average " + avg + "%"), '<a class="btn btn-g" href="#/admin/quiz/'.concat(encodeURIComponent(id), '">Edit quiz</a>')) + '<div class="two"><div>'.concat(r.attempts.length ? '<div class="tbl-w"><table class="stack"><thead><tr><th>Student</th><th>Batch</th><th class="num">Score</th><th>When</th><th></th></tr></thead><tbody>'.concat(r.attempts.map((a) => '<tr><td data-l="Student"><b>'.concat(esc(a.student), '</b></td><td data-l="Batch">').concat(esc(a.batch || "–"), '</td><td class="num" data-l="Score"><span class="badge ').concat(pct(a.score, a.total) >= 70 ? "b-green" : pct(a.score, a.total) >= 50 ? "b-amber" : "b-red", '">').concat(a.score, "/").concat(a.total, '</span></td><td data-l="When">').concat(fmtDT(a.at), '</td><td data-l=""><div class="actions"><a class="btn btn-g btn-sm" href="#/result/').concat(encodeURIComponent(a.id), '">View</a></div></td></tr>')).join(""), "</tbody></table></div>") : '<div class="card empty"><b>No attempts yet</b></div>', '</div>\n     <div class="card"><h2 style="margin-bottom:6px">Question analysis</h2><p class="small muted" style="margin-bottom:8px">Questions most students got wrong are worth revisiting in class.</p>\n      ').concat(r.perQuestion.map((p, i) => '<div class="prow"><b>Q'.concat(i + 1, ". ").concat(esc(p.q.slice(0, 60))).concat(p.q.length > 60 ? "…" : "", '</b><div class="bar"><i style="width:').concat(pct(p.correct, p.of), "%;background:").concat(pct(p.correct, p.of) >= 70 ? "var(--green)" : pct(p.correct, p.of) >= 50 ? "#e0a000" : "var(--red)", '"></i></div><span>').concat(p.of ? pct(p.correct, p.of) + "%" : "–", "</span></div>")).join(""), "</div></div>");
+    } catch (e) {
+      m.innerHTML = '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function aHomework() {
+    document.title = "Homework · Teacher admin";
+    const m = main();
+    m.innerHTML = head2("Homework") + loading;
+    try {
+      const { homework } = await api("homeworkAll");
+      m.innerHTML = head2("Homework", "Set homework and mark what students submit.", '<button class="btn btn-o" id="nh">+ Set homework</button>') + (homework.length ? '<div class="tbl-w"><table class="stack"><thead><tr><th>Homework</th><th>For</th><th>Due</th><th class="num">Submitted</th><th class="num">Marked</th><th></th></tr></thead><tbody>\n      '.concat(homework.map((h) => '<tr><td data-l="Homework"><b>'.concat(esc(h.title), "</b> ").concat(h.published === "TRUE" ? "" : '<span class="badge b-grey">Hidden</span>', '</td><td data-l="For">').concat(esc(LEVELS[h.level] || h.level)).concat(h.batch ? " · " + esc(h.batch) : "", '</td><td data-l="Due">').concat(h.due ? fmtDT(h.due) : "–", '</td><td class="num" data-l="Submitted">').concat(h.submitted, '</td><td class="num" data-l="Marked">').concat(h.marked).concat(h.submitted > h.marked ? ' <span class="badge b-orange">'.concat(h.submitted - h.marked, " to mark</span>") : "", '</td>\n      <td data-l=""><div class="actions"><button class="btn btn-g btn-sm" data-e="').concat(esc(h.id), '">Edit</button><a class="btn btn-n btn-sm" href="#/admin/hw/').concat(encodeURIComponent(h.id), '">Submissions</a></div></td></tr>')).join(""), "</tbody></table></div>") : '<div class="card empty"><b>No homework yet</b>Set your first homework task.</div>');
+      $("#nh").onclick = () => hwForm({});
+      $$("[data-e]", m).forEach((b) => b.onclick = () => hwForm(homework.find((h) => h.id === b.dataset.e)));
+    } catch (e) {
+      m.innerHTML = head2("Homework") + '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function hwForm(h) {
+    const bs = await batches();
+    const isNew = !h.id;
+    h = Object.assign({ level: "OL", batch: "", title: "", instructions: "", attachUrl: "", due: "", maxMarks: "", published: "TRUE" }, h);
+    const md_ = modal2(
+      isNew ? "Set homework" : "Edit homework",
+      "".concat(batchList(bs), '\n   <div class="fld"><label class="f" for="hn">Title</label><input class="in" id="hn" value="').concat(esc(h.title), '" placeholder="e.g. Topic 3 worksheet"></div>\n   <div class="grid2"><div class="fld"><label class="f" for="hl">Course</label>').concat(lvlSelect("hl", h.level), '</div><div class="fld"><label class="f" for="hb">Only for batch (optional)</label><input class="in" id="hb" list="bl" value="').concat(esc(h.batch), '" placeholder="All batches"></div></div>\n   <div class="fld"><label class="f" for="hi">Instructions</label><textarea class="in" id="hi" placeholder="What should students do?">').concat(esc(h.instructions), '</textarea></div>\n   <div class="fld"><label class="f" for="hu">Worksheet link (optional)</label><input class="in" id="hu" value="').concat(esc(h.attachUrl), '" placeholder="Google Drive / PDF link"></div>\n   <div class="grid2"><div class="fld"><label class="f" for="hd">Due date & time</label><input class="in" type="datetime-local" id="hd" value="').concat(toLocalInput(h.due), '"></div><div class="fld"><label class="f" for="hm">Total marks (optional)</label><input class="in" type="number" id="hm" value="').concat(esc(h.maxMarks), '"></div></div>\n   <label class="check"><input type="checkbox" id="hp"').concat(h.published === "TRUE" ? " checked" : "", "> Visible to students</label>"),
+      { wide: true, footer: "".concat(isNew ? "" : '<button class="btn btn-r" id="hdel" style="margin-right:auto">Delete</button>', '<button class="btn btn-g" data-close>Cancel</button><button class="btn btn-o" id="hs">Save</button>') }
+    );
+    $("#hs", md_).onclick = () => busy($("#hs"), async () => {
+      const item = { id: h.id, title: $("#hn").value.trim(), level: $("#hl").value, batch: $("#hb").value.trim(), instructions: $("#hi").value, attachUrl: $("#hu").value.trim(), due: fromLocalInput($("#hd").value), maxMarks: $("#hm").value, published: $("#hp").checked };
+      if (item.attachUrl && !safeUrl2(item.attachUrl)) throw new Error("The worksheet link must start with https://");
+      await api("homeworkSave", { item });
+      closeModal2();
+      toast2("Homework saved ✓");
+      aHomework();
+    });
+    if (!isNew) $("#hdel", md_).onclick = async () => {
+      if (!await ask2("Delete this homework?", "The homework and all student submissions and marks for it will be removed from the portal. (Uploaded files stay in your Google Drive.)")) return;
+      try {
+        await api("homeworkDelete", { id: h.id });
+        toast2("Homework deleted");
+        aHomework();
+      } catch (e) {
+        toast2(e.message, true);
+      }
+    };
+  }
+  async function aHwMark(id) {
+    const m = main();
+    m.innerHTML = loading;
+    try {
+      const r = await api("submissions", { hwId: id });
+      const h = r.homework;
+      document.title = "Mark · " + h.title;
+      const sub = r.list.filter((x) => x.submission).length;
+      m.innerHTML = '<p class="small" style="margin-bottom:10px"><a href="#/admin/homework">← All homework</a></p>' + head2(esc(h.title), "".concat(esc(LEVELS[h.level] || h.level)).concat(h.batch ? " · " + esc(h.batch) : "", " · ").concat(sub, " of ").concat(r.list.length, " submitted").concat(h.due ? " · due " + fmtDT(h.due) : "")) + (r.list.length ? r.list.map((x) => {
+        const s = x.submission;
+        return '<div class="card"><div class="spread"><div><h3>'.concat(esc(x.student), '</h3><div class="small muted">').concat(esc(x.batch || ""), '</div></div>\n      <div class="row">').concat(s ? '<span class="badge b-navy">Submitted '.concat(fmtDT(s.at), "</span>").concat(s.late === "TRUE" ? '<span class="badge b-amber">Late</span>' : "").concat(s.markedAt ? '<span class="badge b-green">Marked</span>' : "") : '<span class="badge b-grey">Not submitted</span>', "</div></div>\n      ").concat(s ? '<div style="margin-top:12px">'.concat(s.fileUrl ? '<a class="btn btn-g btn-sm" href="'.concat(esc(safeUrl2(s.fileUrl)), '" target="_blank" rel="noopener">📄 Open ').concat(esc(s.fileName), " ↗</a>") : "").concat(s.text ? '<div class="expl" style="margin-top:10px;white-space:pre-wrap">'.concat(esc(s.text), "</div>") : "", '</div>\n      <div class="grid3" style="margin-top:12px;grid-template-columns:120px minmax(0,1fr) auto;align-items:end"><div><label class="f">Marks').concat(h.maxMarks ? " / " + esc(h.maxMarks) : "", '</label><input class="in" type="number" step="0.5" data-mk="').concat(esc(s.id), '" value="').concat(esc(s.marks), '"></div>\n       <div><label class="f">Feedback</label><input class="in" data-fb="').concat(esc(s.id), '" value="').concat(esc(s.feedback), '" placeholder="Feedback for the student"></div><button class="btn ').concat(s.markedAt ? "btn-g" : "btn-o", '" data-sv="').concat(esc(s.id), '">').concat(s.markedAt ? "Update" : "Save mark", "</button></div>") : "", "</div>");
+      }).join("") : '<div class="card empty"><b>No students in this course/batch yet</b></div>');
+      $$("[data-sv]", m).forEach((b) => b.onclick = () => busy(b, async () => {
+        const sid = b.dataset.sv;
+        await api("markSubmission", { id: sid, marks: $('[data-mk="'.concat(sid, '"]')).value, feedback: $('[data-fb="'.concat(sid, '"]')).value });
+        toast2("Mark saved ✓");
+        b.className = "btn btn-g";
+        b.dataset.t = "Update";
+      }));
+    } catch (e) {
+      m.innerHTML = '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function aAnn() {
+    document.title = "Announcements · Teacher admin";
+    const m = main();
+    m.innerHTML = head2("Announcements") + loading;
+    try {
+      const { announcements } = await api("announcementsAll");
+      const bs = await batches();
+      m.innerHTML = head2("Announcements", "Messages appear on students' home page.") + "".concat(batchList(bs), '<div class="two"><div class="card"><h2 style="margin-bottom:12px">New announcement</h2>\n      <div class="fld"><label class="f" for="an">Title</label><input class="in" id="an" placeholder="e.g. No class on Friday"></div>\n      <div class="grid2"><div class="fld"><label class="f" for="al">Who should see it</label>').concat(lvlSelect("al", "ALL", true), '</div><div class="fld"><label class="f" for="ab">Only batch (optional)</label><input class="in" id="ab" list="bl" placeholder="All batches"></div></div>\n      <div class="fld"><label class="f" for="ad">Message</label><textarea class="in" id="ad"></textarea></div><button class="btn btn-o" id="as">Post announcement</button></div>\n     <div class="card"><h2 style="margin-bottom:6px">Posted</h2>').concat(announcements.length ? announcements.map((a) => '<div class="list-i"><div style="flex:1"><b>'.concat(esc(a.title), '</b><div class="small muted">').concat(a.level === "ALL" ? "Everyone" : esc(LEVELS[a.level] || a.level)).concat(a.batch ? " · " + esc(a.batch) : "", " · ").concat(fmtDate(a.at), '</div><div class="small" style="margin-top:4px;white-space:pre-wrap">').concat(esc(a.body), '</div></div><button class="btn btn-g btn-sm" data-d="').concat(esc(a.id), '">Delete</button></div>')).join("") : '<p class="muted small">No announcements yet.</p>', "</div></div>");
+      $("#as").onclick = () => busy($("#as"), async () => {
+        const item = { title: $("#an").value.trim(), level: $("#al").value, batch: $("#ab").value.trim(), body: $("#ad").value };
+        await api("announcementSave", { item });
+        toast2("Announcement posted ✓");
+        aAnn();
+      });
+      $$("[data-d]", m).forEach((b) => b.onclick = async () => {
+        if (!await ask2("Delete announcement?", "Students will no longer see it.")) return;
+        try {
+          await api("announcementDelete", { id: b.dataset.d });
+          aAnn();
+        } catch (e) {
+          toast2(e.message, true);
+        }
+      });
+    } catch (e) {
+      m.innerHTML = head2("Announcements") + '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  let repLevel = "OL", repBatch = "";
+  async function aReport() {
+    document.title = "Progress report · Teacher admin";
+    const m = main();
+    m.innerHTML = head2("Progress report") + loading;
+    try {
+      const bs = await batches();
+      const r = await api("report", { level: repLevel, batch: repBatch });
+      const rows = r.rows;
+      m.innerHTML = head2("Progress report", "Lessons completed, quiz scores and homework for each student.", '<button class="btn btn-g" id="csv">Download (Excel / CSV)</button>') + '<div class="filters"><div class="seg">'.concat(Object.keys(LEVELS).map((k) => '<button data-l="'.concat(k, '" class="').concat(k === repLevel ? "on" : "", '">').concat(LEVELS[k], "</button>")).join(""), '</div><select class="in" id="rb"><option value="">All batches</option>').concat(bs.map((b) => "<option".concat(b === repBatch ? " selected" : "", ">").concat(esc(b), "</option>")).join(""), "</select></div>") + (rows.length ? '<div class="tbl-w"><table class="stack"><thead><tr><th>Student</th><th>Batch</th><th>Lessons</th><th class="num">Quizzes</th><th class="num">Quiz avg</th><th class="num">Homework</th><th>Last login</th></tr></thead><tbody>'.concat(rows.map((x) => '<tr>\n      <td data-l="Student"><b>'.concat(esc(x.name), '</b></td><td data-l="Batch">').concat(esc(x.batch || "–"), '</td><td data-l="Lessons"><div class="row" style="flex-wrap:nowrap"><div class="bar" style="width:90px"><i style="width:').concat(pct(x.lessonsDone, x.lessonsTotal), '%"></i></div><span class="small">').concat(x.lessonsDone, "/").concat(x.lessonsTotal, '</span></div></td>\n      <td class="num" data-l="Quizzes">').concat(x.quizzesTaken, "/").concat(x.quizzesTotal, '</td><td class="num" data-l="Quiz avg">').concat(x.quizAvg === null ? "–" : '<span class="badge '.concat(x.quizAvg >= 70 ? "b-green" : x.quizAvg >= 50 ? "b-amber" : "b-red", '">').concat(x.quizAvg, "%</span>"), '</td><td class="num" data-l="Homework">').concat(x.hwSubmitted, "/").concat(x.hwTotal, '</td><td data-l="Last login">').concat(ago(x.lastLogin), "</td></tr>")).join(""), "</tbody></table></div>") : '<div class="card empty"><b>No students in this course yet</b></div>');
+      $$(".seg button", m).forEach((b) => b.onclick = () => {
+        repLevel = b.dataset.l;
+        aReport();
+      });
+      $("#rb").onchange = (e) => {
+        repBatch = e.target.value;
+        aReport();
+      };
+      $("#csv").onclick = () => {
+        const q = (v) => '"' + String(v != null ? v : "").replace(/"/g, '""') + '"';
+        const csv = [["Name", "Username", "Batch", "Lessons done", "Lessons total", "Quizzes taken", "Quizzes total", "Quiz average %", "Homework submitted", "Homework total", "Last login"]].concat(rows.map((x) => {
+          var _a;
+          return [x.name, x.username, x.batch, x.lessonsDone, x.lessonsTotal, x.quizzesTaken, x.quizzesTotal, (_a = x.quizAvg) != null ? _a : "", x.hwSubmitted, x.hwTotal, x.lastLogin];
+        })).map((r2) => r2.map(q).join(",")).join("\r\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv" }));
+        a.download = "progress-".concat(repLevel).concat(repBatch ? "-" + repBatch : "", ".csv");
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+    } catch (e) {
+      m.innerHTML = head2("Progress report") + '<div class="err">'.concat(esc(e.message), "</div>");
+    }
+  }
+  async function aImport() {
+    document.title = "Import content · Teacher admin";
+    const m = main();
+    m.innerHTML = head2("Import lessons & quizzes", "Add the ready-made lessons and quizzes to the portal in one go.") + '\n   <div class="card" style="margin-bottom:16px"><h2 style="margin-bottom:8px">1. Load the content file</h2>\n    <p class="small muted" style="margin-bottom:12px">The file <b>content-bundle.json</b> is loaded from the website automatically. If that doesn\'t work, choose the file from your computer.</p>\n    <div class="row"><button class="btn btn-g" id="ib">Load from website</button><label class="btn btn-g" style="cursor:pointer">Choose file…<input type="file" id="if" accept=".json,application/json" style="display:none"></label></div>\n    <div id="isum" style="margin-top:14px"></div></div>\n   <div class="card" id="istep2" style="display:none;margin-bottom:16px"><h2 style="margin-bottom:8px">2. Choose what to import</h2>\n    <div class="row" style="gap:18px;margin-bottom:12px">'.concat(Object.keys(LEVELS).map((l) => '<label class="check"><input type="checkbox" class="ilv" value="'.concat(l, '" checked> ').concat(esc(LEVELS[l]), "</label>")).join(""), '</div>\n    <div class="row" style="gap:18px;margin-bottom:12px"><label class="check"><input type="checkbox" id="iL" checked> Lessons</label><label class="check"><input type="checkbox" id="iQ" checked> Quizzes</label></div>\n    <label class="check" style="margin-bottom:14px;display:block"><input type="checkbox" id="iP"> Show them to students straight away <span class="small muted">(leave unticked to check them first; they stay hidden)</span></label>\n    <p class="small muted" style="margin-bottom:12px">Anything already in the portal with the same title and course is skipped, so it is safe to run this again.</p>\n    <button class="btn btn-o" id="igo">Start import</button>\n    <div id="iprog" style="margin-top:16px"></div></div>\n   <div class="card"><h2 style="margin-bottom:8px">Show hidden content to students</h2>\n    <p class="small muted" style="margin-bottom:12px">When you have checked the imported items, use this to make every hidden lesson and quiz for a course visible in one go. (You can also show or hide them one at a time on the Lessons and Quizzes pages.)</p>\n    <div class="row"><select class="in" id="pl" style="max-width:220px">').concat(Object.keys(LEVELS).map((l) => '<option value="'.concat(l, '">').concat(esc(LEVELS[l]), "</option>")).join(""), '</select><button class="btn btn-g" id="pgo">Show all hidden items</button></div>\n    <div id="pprog" style="margin-top:14px"></div></div>');
+    let B = null;
+    const take = (b) => {
+      if (!b || !Array.isArray(b.lessons) || !Array.isArray(b.quizzes)) throw new Error("This is not a content file.");
+      B = b;
+      const c = (arr, l) => arr.filter((x) => x.level === l).length;
+      $("#isum").innerHTML = '<div class="ok">Content file loaded.</div><table class="tbl" style="margin-top:10px"><thead><tr><th>Course</th><th class="num">Lessons</th><th class="num">Quizzes</th><th class="num">Questions</th></tr></thead><tbody>'.concat(Object.keys(LEVELS).map((l) => '<tr><td data-l="Course">'.concat(esc(LEVELS[l]), '</td><td class="num" data-l="Lessons">').concat(c(b.lessons, l), '</td><td class="num" data-l="Quizzes">').concat(c(b.quizzes, l), '</td><td class="num" data-l="Questions">').concat(b.quizzes.filter((q) => q.level === l).reduce((a, q) => a + q.questions.length, 0), "</td></tr>")).join(""), "</tbody></table>");
+      $("#istep2").style.display = "";
+    };
+    const showErr = (el, e) => {
+      $(el).innerHTML = '<div class="err">'.concat(esc(e.message || e), "</div>");
+    };
+    $("#ib").onclick = async () => {
+      try {
+        const r = await fetch("content-bundle.json", { cache: "no-store" });
+        if (!r.ok) throw new Error("content-bundle.json was not found on the website. Upload it next to lms/index.html, or choose the file instead.");
+        take(await r.json());
+      } catch (e) {
+        showErr("#isum", e);
+      }
+    };
+    $("#if").onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        try {
+          take(JSON.parse(rd.result));
+        } catch (err) {
+          showErr("#isum", err);
+        }
+      };
+      rd.readAsText(f);
+    };
+    const bar = (el, done, tot, msg) => {
+      $(el).innerHTML = '<div class="small" style="margin-bottom:6px">'.concat(msg, " (").concat(done, " of ").concat(tot, ')</div><div class="bar"><i style="width:').concat(tot ? Math.round(done * 100 / tot) : 100, '%"></i></div>');
+    };
+    const runAll = async (jobs, el, label) => {
+      let done = 0, fails = [];
+      bar(el, 0, jobs.length, label);
+      let i = 0;
+      const worker = async () => {
+        while (i < jobs.length) {
+          const j = jobs[i++];
+          let tries = 0;
+          for (; ; ) {
+            try {
+              await j.fn();
+              break;
+            } catch (e) {
+              if (++tries >= 3) {
+                fails.push(j.name + ": " + e.message);
+                break;
+              }
+              await new Promise((r) => setTimeout(r, 1500 * tries));
+            }
+          }
+          bar(el, ++done, jobs.length, label);
+        }
+      };
+      await Promise.all([worker(), worker(), worker()]);
+      return fails;
+    };
+    $("#igo").onclick = () => busy($("#igo"), async () => {
+      const lv = $$(".ilv").filter((x) => x.checked).map((x) => x.value), pub = $("#iP").checked;
+      if (!lv.length) return showErr("#iprog", "Tick at least one course.");
+      $("#iprog").innerHTML = '<div class="small muted">Checking what is already in the portal…</div>';
+      const [{ lessons }, { quizzes }] = await Promise.all([api("lessonsAll"), api("quizzesAll")]);
+      const key = (x) => x.level + "|" + String(x.title).trim().toLowerCase();
+      const haveL = new Set(lessons.map(key)), haveQ = new Set(quizzes.map(key));
+      const jobs = [];
+      let skipped = 0;
+      if ($("#iL").checked) B.lessons.filter((l) => lv.includes(l.level)).forEach((l) => {
+        if (haveL.has(key(l))) {
+          skipped++;
+          return;
+        }
+        jobs.push({ name: l.title, fn: () => api("lessonSave", { item: Object.assign({}, l, { published: pub }) }) });
+      });
+      if ($("#iQ").checked) B.quizzes.filter((q) => lv.includes(q.level)).forEach((q) => {
+        if (haveQ.has(key(q))) {
+          skipped++;
+          return;
+        }
+        jobs.push({ name: q.title, fn: () => api("quizSave", { item: Object.assign({ batch: "", attempts: 0 }, q, { published: pub }) }) });
+      });
+      if (!jobs.length) {
+        $("#iprog").innerHTML = '<div class="ok">Nothing new to import — all '.concat(skipped, " items are already in the portal.</div>");
+        return;
+      }
+      const fails = await runAll(jobs, "#iprog", "Importing… please keep this page open");
+      $("#iprog").innerHTML = '<div class="ok">Done. Added '.concat(jobs.length - fails.length, " item").concat(jobs.length - fails.length === 1 ? "" : "s").concat(skipped ? ", skipped ".concat(skipped, " already in the portal") : "", ".").concat(pub ? "" : " They are hidden from students until you show them.", "</div>") + (fails.length ? '<div class="err" style="margin-top:10px">'.concat(fails.length, " item(s) could not be added. Press <b>Start import</b> again to retry them:<br>").concat(fails.slice(0, 10).map(esc).join("<br>"), "</div>") : "") + '<div class="row" style="margin-top:12px"><a class="btn btn-g btn-sm" href="#/admin/lessons">Go to Lessons</a><a class="btn btn-g btn-sm" href="#/admin/quizzes">Go to Quizzes</a></div>';
+    }).catch((e) => showErr("#iprog", e));
+    $("#pgo").onclick = () => busy($("#pgo"), async () => {
+      const l = $("#pl").value;
+      if (!await ask2("Show to students?", "Make every hidden lesson and quiz for ".concat(LEVELS[l], " visible to students?"), "Show them", false)) return;
+      const [{ lessons }, { quizzes }] = await Promise.all([api("lessonsAll"), api("quizzesAll")]);
+      const hid = (x) => x.level === l && !(x.published === true || String(x.published).toUpperCase() === "TRUE");
+      const jobs = [
+        ...lessons.filter(hid).map((x) => ({ name: x.title, fn: () => api("lessonSave", { item: { id: x.id, title: x.title, published: true } }) })),
+        ...quizzes.filter(hid).map((x) => ({ name: x.title, fn: () => api("quizSave", { item: Object.assign({}, x, { published: true }) }) }))
+      ];
+      if (!jobs.length) {
+        $("#pprog").innerHTML = '<div class="ok">There are no hidden items for this course.</div>';
+        return;
+      }
+      const fails = await runAll(jobs, "#pprog", "Updating…");
+      $("#pprog").innerHTML = '<div class="ok">'.concat(jobs.length - fails.length, " item(s) are now visible to ").concat(esc(LEVELS[l]), " students.</div>") + (fails.length ? '<div class="err" style="margin-top:10px">'.concat(fails.length, " could not be changed. Press the button again to retry.</div>") : "");
+    }).catch((e) => showErr("#pprog", e));
+  }
+  route();
 }
 </script>
 </body>
