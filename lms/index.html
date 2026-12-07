@@ -442,7 +442,7 @@ async function sLesson(id){
     else if(url)view=`<div class="card"><a class="btn btn-n" href="${esc(url)}" target="_blank" rel="noopener">Open ${l.type==='pdf'?'the PDF':'the link'} ↗</a></div>`;
     const isDone=c.done.includes(l.id);
     m.innerHTML=`<p class="small" style="margin-bottom:10px"><a href="#/course">← ${esc(l.topic)}. ${esc(topicName(S.user.level,l.topic))}</a></p>
-      <div class="page-h"><div><h1>${esc(l.title)}</h1><p>${(LTYPES[l.type]||LTYPES.link)[1]}</p></div><button class="btn ${isDone?'btn-g':'btn-o'}" id="md">${isDone?'✓ Done':'Mark as done'}</button></div>
+      <div class="page-h"><div><h1>${esc(l.title)}</h1><p>${(LTYPES[l.type]||LTYPES.link)[1]}</p></div><div class="row">${url&&l.type==='drive'?`<a class="btn btn-g" href="${esc(url)}" target="_blank" rel="noopener">Open file ↗</a>`:''}<button class="btn ${isDone?'btn-g':'btn-o'}" id="md">${isDone?'✓ Done':'Mark as done'}</button></div></div>
       ${view}${l.body?`<div class="card prose" style="margin-top:16px">${md(l.body)}</div>`:''}
       ${url&&view.includes('iframe')?`<p class="small" style="margin-top:10px"><a href="${esc(url)}" target="_blank" rel="noopener">Not loading? Open it in a new tab ↗</a></p>`:''}
       <div class="spread" style="margin-top:22px">${prev?`<a class="btn btn-g" href="#/lesson/${encodeURIComponent(prev.id)}">← ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn btn-n" href="#/lesson/${encodeURIComponent(next.id)}">${esc(next.title)} →</a>`:''}</div>`;
